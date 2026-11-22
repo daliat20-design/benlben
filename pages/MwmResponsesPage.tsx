@@ -9,6 +9,7 @@ import {
   deleteIntakeSubmission, 
   IntakeSubmission 
 } from '../utils/mwmStorage';
+import { autoExcludeTeamBrowser, isTeamEmail } from '../utils/analyticsStorage';
 import { 
   Users, Trash2, Phone, Calendar, Heart, HelpCircle, 
   Sparkles, ArrowRight, ShieldCheck, Download, Search, 
@@ -71,10 +72,11 @@ export const MwmResponsesPage: React.FC = () => {
     
     const unsubscribeAuth = onAuthStateChanged(auth, (user) => {
       setCurrentUser(user);
-      if (user?.email === 'daliat20@gmail.com') {
+      if (isTeamEmail(user?.email)) {
         setIsAuthenticated(true);
         sessionStorage.setItem(PIN_STORAGE_KEY, 'true');
         localStorage.setItem(PIN_STORAGE_KEY, 'true');
+        autoExcludeTeamBrowser();
       }
     });
 
@@ -89,6 +91,12 @@ export const MwmResponsesPage: React.FC = () => {
       unsubscribeData();
     };
   }, []);
+
+  useEffect(() => {
+    if (isAuthenticated) {
+      autoExcludeTeamBrowser();
+    }
+  }, [isAuthenticated]);
 
   const handleDigitChange = (index: number, val: string) => {
     setPinError(false);

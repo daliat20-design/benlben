@@ -324,13 +324,18 @@ export const MainWebsite: React.FC = () => {
   const [email, setEmail] = useState('');
   const [notes, setNotes] = useState('');
 
-  // שדות ספציפיים ללשונית נשים פרטיות
-  const [privateProgram, setPrivateProgram] = useState('אמצע החיים');
+  // שדות ספציפיים ללשונית נשים פרטיות (חובה לבחור תוכנית במפורש)
+  const [privateProgram, setPrivateProgram] = useState('');
 
-  // שדות ספציפיים ללשונית קהילות וארגונים
+  // שדות ספציפיים ללשונית קהילות וארגונים (חובה לבחור תחום במפורש)
   const [orgName, setOrgName] = useState('');
   const [orgRole, setOrgRole] = useState('');
-  const [orgInterest, setOrgInterest] = useState('היילייטס');
+  const [orgInterest, setOrgInterest] = useState('');
+
+  // חלון בחירת תוכנית לפני מעבר לוואטסאפ מאתר הבית
+  const [isWaPickerOpen, setIsWaPickerOpen] = useState(false);
+  const [waTargetContact, setWaTargetContact] = useState<'any' | 'dalit' | 'elsie'>('any');
+  const [waSelectedProgram, setWaSelectedProgram] = useState('');
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
@@ -486,6 +491,16 @@ export const MainWebsite: React.FC = () => {
       return;
     }
 
+    if (audienceType === 'private' && !privateProgram) {
+      setErrorMessage('נא לבחור קודם באיזו תוכנית את מתעניינת');
+      return;
+    }
+
+    if (audienceType === 'organization' && !orgInterest) {
+      setErrorMessage('נא לבחור קודם מה מעניין אתכן בארגון או בקהילה');
+      return;
+    }
+
     setIsSubmitting(true);
 
     try {
@@ -511,9 +526,18 @@ export const MainWebsite: React.FC = () => {
     }
   };
 
-  const whatsappGeneralUrl = `https://wa.me/972508353731?text=${encodeURIComponent('היי דלית ואלסי, הגעתי דרך אתר הבית של בין לבין ואשמח לשמוע פרטים נוספים.')}`;
-  const dalitWhatsappUrl = `https://wa.me/972508353731?text=${encodeURIComponent('היי דלית, הגעתי דרך אתר הבית של בין לבין ואשמח לשוחח איתך.')}`;
-  const elsieWhatsappUrl = `https://wa.me/972547458668?text=${encodeURIComponent('היי אלסי, הגעתי דרך אתר הבית של בין לבין ואשמח לשוחח איתך.')}`;
+  const openWaPicker = (contact: 'any' | 'dalit' | 'elsie' = 'any', preselectedProgram?: string) => {
+    setWaTargetContact(contact);
+    setWaSelectedProgram(preselectedProgram || '');
+    setIsWaPickerOpen(true);
+  };
+
+  const buildHomeWaUrl = (recipient: 'dalit' | 'elsie', programLabel: string) => {
+    const phoneNum = recipient === 'dalit' ? '972508353731' : '972547458668';
+    const greeting = recipient === 'dalit' ? 'היי דלית' : 'היי אלסי';
+    const msg = `${greeting}, הגעתי דרך אתר הבית של בין לבין, אני מתעניינת ב"${programLabel}" ואשמח לשמוע פרטים נוספים.`;
+    return `https://wa.me/${phoneNum}?text=${encodeURIComponent(msg)}`;
+  };
 
   return (
     <div className="min-h-screen bg-brand-cream text-gray-800 font-sans selection:bg-brand-orange/20 selection:text-brand-green" dir="rtl">
@@ -598,16 +622,15 @@ export const MainWebsite: React.FC = () => {
               <span>{isSharedCopied ? 'הקישור הועתק!' : 'שיתוף האתר'}</span>
             </button>
 
-            <a
-              href={whatsappGeneralUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+            <button
+              type="button"
+              onClick={() => openWaPicker('any')}
               className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold bg-[#25D366]/15 hover:bg-[#25D366] text-brand-green hover:text-white border border-[#25D366]/40 py-2 px-3.5 sm:px-4 rounded-full transition-all cursor-pointer shadow-2xs"
             >
               <WhatsAppIcon className="w-4 h-4 fill-current" />
               <span className="hidden xs:inline">שיחה בוואטסאפ</span>
               <span className="xs:hidden">וואטסאפ</span>
-            </a>
+            </button>
 
             {/* כפתור תפריט מובייל */}
             <button
@@ -748,15 +771,14 @@ export const MainWebsite: React.FC = () => {
               >
                 לתוכניות והמרחבים שלנו
               </button>
-              <a
-                href={whatsappGeneralUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+              <button
+                type="button"
+                onClick={() => openWaPicker('any')}
                 className="w-full sm:w-auto px-6 py-4 bg-white hover:bg-gray-50 text-gray-800 font-black text-base sm:text-lg rounded-2xl border border-gray-300 shadow-xs flex items-center justify-center gap-2 transition-all cursor-pointer"
               >
                 <MessageCircle className="w-5 h-5 text-emerald-600" />
                 <span>דברי איתנו בוואטסאפ</span>
-              </a>
+              </button>
               <button
                 type="button"
                 onClick={handleShareSite}
@@ -899,7 +921,7 @@ export const MainWebsite: React.FC = () => {
                 const prod = WOMEN_PROGRAMS[activeWomenProductIdx];
                 const prevIdx = activeWomenProductIdx === 0 ? WOMEN_PROGRAMS.length - 1 : activeWomenProductIdx - 1;
                 const nextIdx = activeWomenProductIdx === WOMEN_PROGRAMS.length - 1 ? 0 : activeWomenProductIdx + 1;
-                const productWhatsappUrl = `https://wa.me/972508353731?text=${encodeURIComponent(`שלום דלית ואלסי, הגעתי דרך אתר הבית ואשמח לקבל פרטים על ${prod.name}`)}`;
+                const productWhatsappUrl = `https://wa.me/972508353731?text=${encodeURIComponent(`היי דלית ואלסי, הגעתי דרך אתר הבית של בין לבין, אני מתעניינת בתוכנית "${prod.name}" ואשמח לשמוע פרטים נוספים.`)}`;
 
                 return (
                   <div className="relative animate-in fade-in duration-300 max-w-4xl mx-auto">
@@ -1097,7 +1119,7 @@ export const MainWebsite: React.FC = () => {
                 const prod = ORG_PROGRAMS[activeOrgProductIdx];
                 const prevIdx = activeOrgProductIdx === 0 ? ORG_PROGRAMS.length - 1 : activeOrgProductIdx - 1;
                 const nextIdx = activeOrgProductIdx === ORG_PROGRAMS.length - 1 ? 0 : activeOrgProductIdx + 1;
-                const productWhatsappUrl = `https://wa.me/972508353731?text=${encodeURIComponent(`שלום דלית ואלסי, הגעתי דרך אתר הבית ואשמח לקבל פרטים על ${prod.name}`)}`;
+                const productWhatsappUrl = `https://wa.me/972508353731?text=${encodeURIComponent(`היי דלית ואלסי, הגעתי דרך אתר הבית של בין לבין, אני מתעניינת בתוכנית "${prod.name}" ואשמח לשמוע פרטים נוספים.`)}`;
 
                 return (
                   <div className="relative animate-in fade-in duration-300 max-w-4xl mx-auto">
@@ -1293,15 +1315,14 @@ export const MainWebsite: React.FC = () => {
                 </div>
 
                 <div className="pt-4 border-t border-gray-100 flex items-center justify-center">
-                  <a
-                    href={dalitWhatsappUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                  <button
+                    type="button"
+                    onClick={() => openWaPicker('dalit')}
                     className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-brand-green hover:bg-[#1e3d31] text-white font-black text-xs sm:text-sm shadow-xs hover:shadow-md transition-all cursor-pointer"
                   >
                     <WhatsAppIcon className="w-4 h-4 fill-white" />
                     <span>שיחה ישירה עם דלית בוואטסאפ</span>
-                  </a>
+                  </button>
                 </div>
               </div>
 
@@ -1334,15 +1355,14 @@ export const MainWebsite: React.FC = () => {
                 </div>
 
                 <div className="pt-4 border-t border-gray-100 flex items-center justify-center">
-                  <a
-                    href={elsieWhatsappUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                  <button
+                    type="button"
+                    onClick={() => openWaPicker('elsie')}
                     className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-brand-orange hover:bg-[#a8582d] text-white font-black text-xs sm:text-sm shadow-xs hover:shadow-md transition-all cursor-pointer"
                   >
                     <WhatsAppIcon className="w-4 h-4 fill-white" />
                     <span>שיחה ישירה עם אלסי בוואטסאפ</span>
-                  </a>
+                  </button>
                 </div>
               </div>
 
@@ -1656,18 +1676,21 @@ export const MainWebsite: React.FC = () => {
                   />
                 </div>
 
-                {/* בחירת תוכנית בהתאם ללשונית */}
+                {/* בחירת תוכנית בהתאם ללשונית - חובה לבחור קודם */}
                 {audienceType === 'private' ? (
                   <div className="space-y-1.5 pt-1">
                     <label className="block text-sm font-bold text-gray-800">
-                      איזו תוכנית מעניינת אותך?
+                      איזו תוכנית מעניינת אותך? *
                     </label>
                     <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                       {['אמצע החיים', 'עוד לפנייך', 'עד 180°', 'FLOWTRIPS', 'עדיין לא החלטתי'].map((option) => (
                         <button
                           key={option}
                           type="button"
-                          onClick={() => setPrivateProgram(option)}
+                          onClick={() => {
+                            setPrivateProgram(option);
+                            setErrorMessage(null);
+                          }}
                           className={`py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold border transition-all text-center cursor-pointer ${
                             privateProgram === option
                               ? 'bg-brand-orange text-white border-brand-orange shadow-xs'
@@ -1682,14 +1705,17 @@ export const MainWebsite: React.FC = () => {
                 ) : (
                   <div className="space-y-1.5 pt-1">
                     <label className="block text-sm font-bold text-gray-800">
-                      מה מעניין אתכן?
+                      מה מעניין אתכן? *
                     </label>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                       {['היילייטס', 'האוהל', 'סדנה או תוכנית בהתאמה אישית', 'נשמח להתייעץ'].map((option) => (
                         <button
                           key={option}
                           type="button"
-                          onClick={() => setOrgInterest(option)}
+                          onClick={() => {
+                            setOrgInterest(option);
+                            setErrorMessage(null);
+                          }}
                           className={`py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold border transition-all text-right cursor-pointer flex items-center justify-between ${
                             orgInterest === option
                               ? 'bg-[#204c8e] text-white border-[#204c8e] shadow-xs'
@@ -1743,30 +1769,28 @@ export const MainWebsite: React.FC = () => {
               </form>
             )}
 
-            {/* פנייה ישירה בוואטסאפ לדלית או לאלסי מתחת לטופס */}
+            {/* פנייה ישירה בוואטסאפ לדלית או לאלסי מתחת לטופס - עוברת דרך בחירת תוכנית */}
             <div className="pt-4 border-t border-gray-100 flex flex-col sm:flex-row items-center justify-center gap-3 text-center">
               <span className="text-xs sm:text-sm font-bold text-gray-600">
                 מעדיפה פנייה ישירה בוואטסאפ?
               </span>
               <div className="flex items-center gap-2">
-                <a
-                  href={dalitWhatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <button
+                  type="button"
+                  onClick={() => openWaPicker('dalit', audienceType === 'private' ? privateProgram : orgInterest)}
                   className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs sm:text-sm font-bold border border-emerald-300 transition-colors cursor-pointer"
                 >
                   <WhatsAppIcon className="w-3.5 h-3.5 fill-emerald-600" />
                   <span>שיחה עם דלית</span>
-                </a>
-                <a
-                  href={elsieWhatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                </button>
+                <button
+                  type="button"
+                  onClick={() => openWaPicker('elsie', audienceType === 'private' ? privateProgram : orgInterest)}
                   className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs sm:text-sm font-bold border border-emerald-300 transition-colors cursor-pointer"
                 >
                   <WhatsAppIcon className="w-3.5 h-3.5 fill-emerald-600" />
                   <span>שיחה עם אלסי</span>
-                </a>
+                </button>
               </div>
             </div>
 
@@ -1845,17 +1869,152 @@ export const MainWebsite: React.FC = () => {
           <span className="text-[10px] font-black">צרי קשר</span>
         </button>
 
-        <a
-          href={whatsappGeneralUrl}
-          target="_blank"
-          rel="noopener noreferrer"
+        <button
+          type="button"
+          onClick={() => openWaPicker('any')}
           className="flex flex-col items-center gap-0.5 bg-[#25D366] text-white py-1 px-2.5 rounded-xl shadow-xs transition-transform active:scale-95 cursor-pointer"
           title="וואטסאפ"
         >
           <WhatsAppIcon className="w-4 h-4 fill-white" />
           <span className="text-[10px] font-black">וואטסאפ</span>
-        </a>
+        </button>
       </nav>
+
+      {/* מודאל בחירת תוכנית חובה לפני פנייה בוואטסאפ מאתר הבית */}
+      {isWaPickerOpen && (
+        <div
+          className="fixed inset-0 z-[160] bg-black/60 backdrop-blur-sm flex items-center justify-center p-4"
+          dir="rtl"
+          onClick={() => setIsWaPickerOpen(false)}
+        >
+          <div
+            className="bg-white rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl border-2 border-brand-orange/30 text-right space-y-5 relative animate-in fade-in duration-200"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              onClick={() => setIsWaPickerOpen(false)}
+              className="absolute top-4 left-4 p-2 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-600 transition-colors cursor-pointer"
+              aria-label="סגירה"
+            >
+              <X className="w-5 h-5" />
+            </button>
+
+            <div className="space-y-1.5 pt-1">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-black border border-emerald-200">
+                <WhatsAppIcon className="w-3.5 h-3.5 fill-emerald-600" />
+                <span>שיחה בוואטסאפ • אתר הבית בין לבין</span>
+              </div>
+              <h3 className="text-xl sm:text-2xl font-black text-brand-green">
+                באיזו תוכנית את מתעניינת?
+              </h3>
+              <p className="text-xs sm:text-sm text-gray-600">
+                בחרי קודם את התוכנית הרלוונטית כדי שנדע לענות לך בצורה המדויקת ביותר:
+              </p>
+            </div>
+
+            <div className="space-y-3">
+              <div>
+                <p className="text-[11px] font-black text-brand-orange mb-1.5">תוכניות לנשים פרטיות</p>
+                <div className="grid grid-cols-2 gap-2">
+                  {[
+                    'סדנת אמצע החיים (45–60)',
+                    'עוד לפנייך (60+)',
+                    'עד 180° (סדנת שינוי)',
+                    'FLOWTRIPS וריטריטים',
+                  ].map((prog) => {
+                    const active = waSelectedProgram === prog;
+                    return (
+                      <button
+                        key={prog}
+                        type="button"
+                        onClick={() => setWaSelectedProgram(prog)}
+                        className={`p-2.5 rounded-xl text-xs font-bold border transition-all text-right cursor-pointer flex items-center justify-between gap-1 ${
+                          active
+                            ? 'bg-brand-orange text-white border-brand-orange shadow-xs'
+                            : 'bg-[#FFF9F4] text-gray-800 border-gray-200 hover:border-brand-orange/50'
+                        }`}
+                      >
+                        <span>{prog}</span>
+                        {active && <Check className="w-3.5 h-3.5 shrink-0" />}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div>
+                <p className="text-[11px] font-black text-[#204c8e] mb-1.5">קהילות, ארגונים והתאמה אישית</p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  {[
+                    'היילייטס (לארגונים)',
+                    'האוהל (קהילות ויישובים)',
+                    'ייעוץ והתאמה כללית',
+                  ].map((prog) => {
+                    const active = waSelectedProgram === prog;
+                    return (
+                      <button
+                        key={prog}
+                        type="button"
+                        onClick={() => setWaSelectedProgram(prog)}
+                        className={`p-2.5 rounded-xl text-xs font-bold border transition-all text-right cursor-pointer flex items-center justify-between gap-1 ${
+                          active
+                            ? 'bg-[#204c8e] text-white border-[#204c8e] shadow-xs'
+                            : 'bg-[#F4F7FB] text-gray-800 border-gray-200 hover:border-[#204c8e]/50'
+                        }`}
+                      >
+                        <span>{prog}</span>
+                        {active && <Check className="w-3.5 h-3.5 shrink-0" />}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+
+            <div className="pt-3 border-t border-gray-100 space-y-2.5">
+              {!waSelectedProgram ? (
+                <p className="text-center text-xs font-bold text-amber-700 bg-amber-50 border border-amber-200 rounded-xl py-2.5 px-3">
+                  בחרי קודם תוכנית מהרשימה למעלה כדי לפתוח שיחה בוואטסאפ
+                </p>
+              ) : (
+                <div className="space-y-2">
+                  {(waTargetContact === 'any' || waTargetContact === 'dalit') && (
+                    <a
+                      href={buildHomeWaUrl('dalit', waSelectedProgram)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => setIsWaPickerOpen(false)}
+                      className="w-full py-3 px-4 rounded-2xl bg-[#25D366] hover:bg-[#1fb857] text-white font-black text-sm flex items-center justify-between shadow-sm transition-colors"
+                    >
+                      <span className="flex items-center gap-2">
+                        <WhatsAppIcon className="w-4 h-4 fill-white" />
+                        <span>שיחה עם דלית כורה בוואטסאפ</span>
+                      </span>
+                      <span className="text-xs opacity-90">←</span>
+                    </a>
+                  )}
+                  {(waTargetContact === 'any' || waTargetContact === 'elsie') && (
+                    <a
+                      href={buildHomeWaUrl('elsie', waSelectedProgram)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => setIsWaPickerOpen(false)}
+                      className="w-full py-3 px-4 rounded-2xl bg-brand-green hover:bg-[#1e3d31] text-white font-black text-sm flex items-center justify-between shadow-sm transition-colors"
+                    >
+                      <span className="flex items-center gap-2">
+                        <WhatsAppIcon className="w-4 h-4 fill-white" />
+                        <span>שיחה עם אלסי זיסלמן בוואטסאפ</span>
+                      </span>
+                      <span className="text-xs opacity-90">←</span>
+                    </a>
+                  )}
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
 
     </div>
   );

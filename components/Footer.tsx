@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { ButterflyIcon } from './Hero';
 import { MARKETING_CONTACTS } from '../constants';
 import { Share2, MessageCircle } from 'lucide-react';
@@ -8,6 +9,8 @@ interface FooterProps {
   onOpenPrivacy?: (e: React.MouseEvent) => void;
   hideCtaBox?: boolean;
   bgClassName?: string;
+  homeLink?: { label: string; to: string };
+  hideDecorativeIcons?: boolean;
 }
 
 export const Footer: React.FC<FooterProps> = ({
@@ -15,6 +18,8 @@ export const Footer: React.FC<FooterProps> = ({
   onOpenPrivacy,
   hideCtaBox = false,
   bgClassName = 'bg-gradient-to-b from-[#FFF9F4] to-[#FFF4EB]',
+  homeLink,
+  hideDecorativeIcons = false,
 }) => {
   const shareWhatsAppText = encodeURIComponent(
     "היי, מצאתי סדנה לנשים שנקראת 'אמצע החיים', מבית 'בין לבין | מרחבים לנשים'. נראה לי ששווה לך להציץ.\n" +
@@ -23,13 +28,15 @@ export const Footer: React.FC<FooterProps> = ({
   const whatsappShareUrl = `https://api.whatsapp.com/send?text=${shareWhatsAppText}`;
 
   return (
-    <footer id="footer-contact" className={`${bgClassName} pt-12 sm:pt-16 pb-24 sm:pb-12 px-4 md:px-6 relative overflow-hidden border-t border-[#C56B3E]/15 text-center`}>
-      {/* Decorative External Background Elements */}
-      <ButterflyIcon size={300} className="absolute -top-20 -right-20 animate-drift opacity-[0.03] hidden md:block" />
-      <ButterflyIcon size={200} className="absolute bottom-20 -left-10 animate-float opacity-[0.03]" />
-      
-      <div className="max-w-4xl mx-auto relative z-10 flex flex-col items-center gap-6 sm:gap-8">
-        {/* Call to Action Container */}
+    <footer id="footer-contact" className={`${bgClassName} pt-10 sm:pt-12 pb-20 sm:pb-10 px-4 md:px-6 relative overflow-hidden border-t border-[#C56B3E]/15 text-center`}>
+      {!hideDecorativeIcons && (
+        <>
+          <ButterflyIcon size={300} className="absolute -top-20 -right-20 animate-drift opacity-[0.03] hidden md:block" />
+          <ButterflyIcon size={200} className="absolute bottom-20 -left-10 animate-float opacity-[0.03]" />
+        </>
+      )}
+
+      <div className="max-w-4xl mx-auto relative z-10 flex flex-col items-center gap-5 sm:gap-6">
         {!hideCtaBox && (
           <div className="bg-white p-6 sm:p-8 md:p-10 rounded-3xl sm:rounded-[2.5rem] shadow-[0_15px_45px_rgba(197,107,62,0.08)] border-2 border-[#C56B3E]/20 w-full max-w-2xl transform hover:scale-[1.01] transition-transform duration-300">
             <div className="w-12 h-12 bg-gradient-to-tr from-[#C56B3E] to-[#B85D19] text-white rounded-full flex items-center justify-center mx-auto mb-4 animate-float shadow-md shadow-[#C56B3E]/20">
@@ -41,7 +48,7 @@ export const Footer: React.FC<FooterProps> = ({
             <p className="text-gray-600 font-medium text-sm sm:text-base md:text-lg mb-6 leading-relaxed">
               מזמינות אותך לשיחה אישית, לשמוע פרטים נוספים ולקבל מענה לכל שאלה.
             </p>
-            
+
             <div className="space-y-3 mb-6">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-lg mx-auto">
                 {MARKETING_CONTACTS.map((contact) => (
@@ -60,7 +67,7 @@ export const Footer: React.FC<FooterProps> = ({
             </div>
 
             <div className="flex justify-center">
-              <a 
+              <a
                 href={whatsappShareUrl}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -73,14 +80,20 @@ export const Footer: React.FC<FooterProps> = ({
           </div>
         )}
 
-        {/* Branding & Footer Bottom */}
-        <div className="flex flex-col items-center gap-4 mt-4 w-full">
-          <p className="text-sm md:text-base text-gray-500 font-medium">
-            © {new Date().getFullYear()} בין לבין. כל הזכויות שמורות.
-          </p>
-          <div className="flex gap-6 justify-center text-sm md:text-base text-[#2D5043]/80 font-bold">
+        {/* Branding & Footer Links */}
+        <div className="flex flex-col items-center gap-3.5 w-full">
+          <div className="flex flex-wrap gap-5 sm:gap-7 justify-center text-sm md:text-base text-[#2D5043] font-bold">
+            {homeLink && (
+              <Link
+                to={homeLink.to}
+                className="hover:text-[#C56B3E] hover:underline transition-all"
+              >
+                {homeLink.label}
+              </Link>
+            )}
             {onOpenTerms && (
-              <button 
+              <button
+                type="button"
                 onClick={onOpenTerms}
                 className="hover:text-[#C56B3E] hover:underline transition-all cursor-pointer"
               >
@@ -88,7 +101,8 @@ export const Footer: React.FC<FooterProps> = ({
               </button>
             )}
             {onOpenPrivacy && (
-              <button 
+              <button
+                type="button"
                 onClick={onOpenPrivacy}
                 className="hover:text-[#C56B3E] hover:underline transition-all cursor-pointer"
               >
@@ -96,6 +110,10 @@ export const Footer: React.FC<FooterProps> = ({
               </button>
             )}
           </div>
+
+          <p className="text-sm text-gray-600 font-medium">
+            © 2026 בין לבין. כל הזכויות שמורות.
+          </p>
         </div>
       </div>
     </footer>

@@ -58,7 +58,7 @@ export async function saveInquiry(
     const docRef = await addDoc(collection(db, 'inquiries'), {
       fullName: data.fullName,
       phone: data.phone,
-      email: data.email,
+      email: (data.email || '').trim() || 'לא הוזן',
       programs: data.programs || [],
       notes: data.notes || '',
       submittedAt: newInquiry.submittedAt,

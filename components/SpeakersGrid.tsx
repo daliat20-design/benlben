@@ -2,16 +2,41 @@ import React, { useState } from 'react';
 import { SPEAKERS } from '../constants';
 import { ChevronRight, ChevronLeft, ChevronDown } from 'lucide-react';
 
+const CONCISE_SPECIALIZATIONS: Record<string, string> = {
+  'מיה קדוש': 'מטפלת LICBT, מומחית בליווי תהליכי שינוי וחוסן.',
+  'חגית בן ארי': 'פסיכותרפיסטית, מומחית בליווי תקופות מעבר.',
+  'אנה בדוס ריכטר': 'נטורופתית, מומחית לתזונה ואורח חיים בגיל המעבר.',
+  'מיכל שביט': 'מנחת קבוצות ומאמנת אישית.',
+  'יעל ינאי אלי': 'מטפלת מוסמכת בתרפיה בנשימה.',
+  'גולדי אברהם': 'אומנית, מרצה ומומחית בסטיילינג תרפי.',
+  'סימה ביטון קצביץ': 'יועצת ארגונית ויועצת קריירה.',
+  'טליה גולן': 'יועצת זוגית ומינית.',
+};
+
+const ORDERED_MIDLIFE_SPEAKER_NAMES = [
+  'מיה קדוש',
+  'אנה בדוס ריכטר',
+  'טליה גולן',
+  'סימה ביטון קצביץ',
+  'מיכל שביט',
+  'יעל ינאי אלי',
+  'גולדי אברהם',
+];
+
 export const SpeakersGrid: React.FC<{ customSubtitle?: string; bgClassName?: string }> = ({
   customSubtitle,
-  bgClassName = 'bg-white',
+  bgClassName = 'bg-[#FFF9F4]',
 }) => {
+  const speakers = ORDERED_MIDLIFE_SPEAKER_NAMES
+    .map((name) => SPEAKERS.find((s) => s.name === name))
+    .filter((s): s is (typeof SPEAKERS)[number] => Boolean(s));
+
   const [activeSpeakerIdx, setActiveSpeakerIdx] = useState<number>(0);
   const [expandedBios, setExpandedBios] = useState<Record<number, boolean>>({});
   const [touchStart, setTouchStart] = useState<number | null>(null);
 
-  const nextSpeaker = () => setActiveSpeakerIdx((prev) => (prev + 1) % SPEAKERS.length);
-  const prevSpeaker = () => setActiveSpeakerIdx((prev) => (prev === 0 ? SPEAKERS.length - 1 : prev - 1));
+  const nextSpeaker = () => setActiveSpeakerIdx((prev) => (prev + 1) % speakers.length);
+  const prevSpeaker = () => setActiveSpeakerIdx((prev) => (prev === 0 ? speakers.length - 1 : prev - 1));
 
   const handleTouchStart = (e: React.TouchEvent) => setTouchStart(e.touches[0].clientX);
   const handleTouchEnd = (e: React.TouchEvent) => {
@@ -25,51 +50,61 @@ export const SpeakersGrid: React.FC<{ customSubtitle?: string; bgClassName?: str
   const toggleSpeakerBio = (idx: number) => {
     setExpandedBios((prev) => ({
       ...prev,
-      [idx]: !prev[idx]
+      [idx]: !prev[idx],
     }));
   };
 
-  const currentSpeaker = SPEAKERS[activeSpeakerIdx];
+  const currentSpeaker = speakers[activeSpeakerIdx];
   const isCurrentBioExpanded = !!expandedBios[activeSpeakerIdx];
   const cleanCurrentBio = currentSpeaker ? currentSpeaker.bio.replace(/<[^>]+>/g, '') : '';
-  const isCurrentBioLong = cleanCurrentBio.length > 150;
+  const specialization = currentSpeaker
+    ? CONCISE_SPECIALIZATIONS[currentSpeaker.name] || currentSpeaker.title
+    : '';
 
   return (
-    <section id="speakers" className={`pt-12 sm:pt-16 md:pt-20 pb-12 sm:pb-16 md:pb-20 ${bgClassName} px-4 sm:px-6 relative overflow-hidden text-right`} dir="rtl">
-      {/* Decorative background element */}
-      <div className="absolute top-0 left-0 w-full h-20 bg-gradient-to-b from-brand-beige/20 to-transparent pointer-events-none"></div>
-
-      <div className="max-w-5xl mx-auto relative">
-        {/* כותרת נבחרת מרצות הבית */}
-        <div className="text-center mb-8 sm:mb-12 max-w-3xl mx-auto space-y-3">
-          <div className="inline-block px-5 sm:px-6 py-1.5 sm:py-2 bg-[#C56B3E]/10 text-[#C56B3E] rounded-full text-xs sm:text-sm font-black mb-2 tracking-tight border border-[#C56B3E]/30">
-            נבחרת מרצות הבית של בין לבין
-          </div>
+    <section
+      id="speakers"
+      className={`py-10 sm:py-14 md:py-16 ${bgClassName} px-4 sm:px-6 text-right scroll-mt-20`}
+      dir="rtl"
+    >
+      <div className="max-w-5xl mx-auto">
+        {/* Heading */}
+        <div className="text-center mb-7 sm:mb-10 max-w-3xl mx-auto space-y-2.5">
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-[#C56B3E] tracking-tight">
             נבחרת מרצות הבית
           </h2>
-          <p className="text-gray-700 max-w-3xl mx-auto text-base sm:text-lg md:text-xl font-bold leading-relaxed">
-            {customSubtitle || 'צוות המומחיות ומרצות הבית שלנו מלווה את הסדנאות בידע, ניסיון וכלים לדרך. הרכב המרצות בכל מחזור נקבע ומתעדכן בהתאם לתכני המחזור, לזמינות ולצרכי הקבוצה.'}
+          {customSubtitle ? (
+            <p className="text-gray-700 text-base sm:text-lg font-medium leading-relaxed">
+              {customSubtitle}
+            </p>
+          ) : (
+            <div className="text-gray-700 text-base sm:text-lg font-medium leading-relaxed space-y-1">
+              <p>נשות מקצוע מתחומים שונים, שמביאות איתן ידע, ניסיון וכלים מעשיים.</p>
+              <p>הרכב המרצות משתנה ממחזור למחזור בהתאם לנושאים הנבחרים.</p>
+            </div>
+          )}
+          <p className="text-base sm:text-lg font-black text-[#93542B] pt-1">
+            גללי לצדדים להיכרות עם כל המרצות
           </p>
-          <div className="h-1.5 w-24 bg-gradient-to-r from-[#C56B3E] to-[#E28A58] mx-auto mt-4 rounded-full opacity-80"></div>
+          <div className="h-1 w-16 bg-[#C56B3E] mx-auto rounded-full opacity-80" />
         </div>
 
-        {/* חלון גלריה ממוקד (Focused Gallery Window) למרצות עם דפדוף ימינה/שמאלה */}
+        {/* Focused Speaker Card — Main View shows Photo, Name, Specialization; Click opens Full Bio */}
         {currentSpeaker && (
-          <div className="max-w-4xl mx-auto">
+          <div className="max-w-3xl mx-auto">
             <div
               onTouchStart={handleTouchStart}
               onTouchEnd={handleTouchEnd}
               style={{ touchAction: 'pan-y' }}
-              className="bg-gradient-to-b from-[#FFFDF9] via-white to-white rounded-3xl sm:rounded-[2.8rem] p-5 sm:p-8 md:p-10 border-2 border-[#C56B3E]/30 shadow-xl relative select-none animate-in fade-in duration-300"
+              className="bg-white rounded-3xl sm:rounded-[2.25rem] p-5 sm:p-8 border-2 border-[#C56B3E]/25 shadow-lg relative select-none"
             >
-              {/* סרגל ניווט עליון בתוך החלון */}
-              <div className="flex items-center justify-between pb-4 mb-6 border-b border-slate-100">
-                <span className="text-xs sm:text-sm font-black px-3.5 py-1.5 rounded-full bg-[#C56B3E]/10 text-[#C56B3E] border border-[#C56B3E]/20">
-                  מרצה {activeSpeakerIdx + 1} מתוך {SPEAKERS.length}
+              {/* Top Bar (No numbering, larger swipe hint + prev/next arrows) */}
+              <div className="flex items-center justify-between pb-4 mb-5 border-b border-slate-100">
+                <span className="text-sm sm:text-base font-black text-[#2D5043]">
+                  גללי לצדדים או עברי עם החצים
                 </span>
 
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-1.5">
                   <button
                     type="button"
                     onClick={prevSpeaker}
@@ -89,12 +124,23 @@ export const SpeakersGrid: React.FC<{ customSubtitle?: string; bgClassName?: str
                 </div>
               </div>
 
-              {/* כרטיס המרצה - 2 טורים במסכים רחבים, טור אחד בנייד */}
-              <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
-                
-                {/* עמודת תמונה */}
-                <div className="md:col-span-5 flex flex-col items-center">
-                  <div className="w-full max-w-[260px] aspect-[4/4.2] rounded-3xl overflow-hidden bg-[#FFF4EB] border-2 border-white shadow-md">
+              {/* Clickable Card Body */}
+              <div
+                onClick={() => toggleSpeakerBio(activeSpeakerIdx)}
+                className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center cursor-pointer group"
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    toggleSpeakerBio(activeSpeakerIdx);
+                  }
+                }}
+                aria-expanded={isCurrentBioExpanded}
+              >
+                {/* Photo */}
+                <div className="md:col-span-5 flex justify-center">
+                  <div className="w-full max-w-[230px] aspect-[4/4.2] rounded-3xl overflow-hidden bg-[#FFF4EB] border-2 border-[#C56B3E]/15 shadow-sm">
                     {currentSpeaker.image ? (
                       <img
                         src={currentSpeaker.image}
@@ -102,8 +148,7 @@ export const SpeakersGrid: React.FC<{ customSubtitle?: string; bgClassName?: str
                         className="w-full h-full object-cover"
                         style={{ objectPosition: currentSpeaker.imagePosition || 'top' }}
                         onError={(e) => {
-                          const target = e.currentTarget;
-                          target.style.display = 'none';
+                          e.currentTarget.style.display = 'none';
                         }}
                       />
                     ) : (
@@ -112,63 +157,48 @@ export const SpeakersGrid: React.FC<{ customSubtitle?: string; bgClassName?: str
                       </div>
                     )}
                   </div>
-
-                  {/* תגיות נושאי מומחיות */}
-                  {currentSpeaker.topics && currentSpeaker.topics.length > 0 && (
-                    <div className="flex flex-wrap justify-center gap-1.5 mt-3 max-w-[260px]">
-                      {currentSpeaker.topics.map((topic, i) => (
-                        <span key={i} className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#FFF4EB] text-[#93542B] border border-[#C56B3E]/20">
-                          {topic}
-                        </span>
-                      ))}
-                    </div>
-                  )}
                 </div>
 
-                {/* עמודת פרטי המרצה */}
-                <div className="md:col-span-7 space-y-3 text-right">
-                  <div>
-                    <h3 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
-                      {currentSpeaker.name}
-                    </h3>
-                    <p className="text-sm sm:text-base font-bold text-[#C56B3E] mt-1 leading-snug">
-                      {currentSpeaker.title}
-                    </p>
-                  </div>
-
-                  <div className="h-0.5 w-14 bg-[#C56B3E]/30 rounded-full my-2"></div>
-
-                  <p className={`text-sm sm:text-base text-slate-700 leading-relaxed font-normal whitespace-pre-line ${isCurrentBioExpanded ? '' : 'line-clamp-4'}`}>
-                    {cleanCurrentBio}
+                {/* Name, Concise Specialization, & Toggle */}
+                <div className="md:col-span-7 space-y-3 text-center md:text-right">
+                  <h3 className="text-2xl sm:text-3xl font-black text-[#2D5043] tracking-tight">
+                    {currentSpeaker.name}
+                  </h3>
+                  <p className="text-base sm:text-lg font-bold text-[#C56B3E] leading-relaxed">
+                    {specialization}
                   </p>
 
-                  {isCurrentBioLong && (
-                    <button
-                      type="button"
-                      onClick={() => toggleSpeakerBio(activeSpeakerIdx)}
-                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#C56B3E]/10 hover:bg-[#C56B3E]/20 text-[#C56B3E] text-xs sm:text-sm font-black transition-all cursor-pointer mt-1"
+                  {isCurrentBioExpanded && (
+                    <div
+                      onClick={(e) => e.stopPropagation()}
+                      className="pt-3 mt-3 border-t border-slate-200 text-right"
                     >
-                      <span>{isCurrentBioExpanded ? 'הסתר מידע נוסף' : 'קראי עוד על המרצה...'}</span>
-                      <ChevronDown size={14} className={`transition-transform duration-200 ${isCurrentBioExpanded ? 'rotate-180' : ''}`} />
-                    </button>
+                      <p className="text-sm sm:text-base text-gray-700 leading-relaxed font-normal whitespace-pre-line">
+                        {cleanCurrentBio}
+                      </p>
+                    </div>
                   )}
+
+                  <div className="pt-1">
+                    <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#FFF4EB] group-hover:bg-[#C56B3E] text-[#93542B] group-hover:text-white text-xs sm:text-sm font-black transition-all border border-[#C56B3E]/25">
+                      <span>{isCurrentBioExpanded ? 'סגירת הביוגרפיה' : 'עוד על המרצה'}</span>
+                      <ChevronDown
+                        size={14}
+                        className={`transition-transform duration-200 ${isCurrentBioExpanded ? 'rotate-180' : ''}`}
+                      />
+                    </span>
+                  </div>
                 </div>
               </div>
 
-              {/* רמז החלקה למובייל */}
-              <div className="flex sm:hidden items-center justify-center gap-2 text-xs text-slate-400 font-bold mt-5 pt-3 border-t border-slate-100">
-                <ChevronRight className="w-3.5 h-3.5 text-[#C56B3E]" />
-                <span>החליקי ימינה או שמאלה למעבר בין המרצות</span>
-                <ChevronLeft className="w-3.5 h-3.5 text-[#C56B3E]" />
-              </div>
-
-              {/* מחוון נקודות ניווט */}
-              <div className="flex items-center justify-center gap-2 pt-5 mt-4 border-t border-slate-100">
-                {SPEAKERS.map((_, dotIdx) => (
+              {/* Dots Indicator */}
+              <div className="flex items-center justify-center gap-2 pt-5 mt-5 border-t border-slate-100">
+                {speakers.map((sp, dotIdx) => (
                   <button
-                    key={dotIdx}
+                    key={sp.name}
+                    type="button"
                     onClick={() => setActiveSpeakerIdx(dotIdx)}
-                    aria-label={`עבור למרצה ${dotIdx + 1}`}
+                    aria-label={sp.name}
                     className={`h-2.5 rounded-full transition-all cursor-pointer ${
                       activeSpeakerIdx === dotIdx ? 'w-8 bg-[#C56B3E]' : 'w-2.5 bg-slate-200 hover:bg-slate-300'
                     }`}

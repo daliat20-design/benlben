@@ -284,8 +284,17 @@ export function resolveTrackedPageKey(pathname: string): TrackedPageKey | null {
 }
 
 const RECENT_MEMORY_CACHE: Record<string, number> = {};
+const IN_FLIGHT_TRACKING: Record<string, boolean> = {};
 const RECENT_UNIQUE_FALLBACK: Record<string, boolean> = {};
-const COOLDOWN_MS = 30 * 60 * 1000; // 30 minutes per page per session to avoid double-counting back/forth navigation
+const COOLDOWN_MS = 30 * 60 * 1000; // 30 minutes per page per browser to avoid double-counting across tabs
+const SELF_EXCLUDE_KEY = 'bein_levein_exclude_self_analytics';
+const SELF_EXCLUDE_OVERRIDE_KEY = 'bein_levein_exclude_self_override';
+
+export function isTeamEmail(email?: string | null): boolean {
+  if (!email) return false;
+  const lower = email.toLowerCase().trim();
+  return lower === 'daliat20@gmail.com' || lower.endsWith('@beinlevein.co.il');
+}
 
 export function isWorkspaceEnvironment(): boolean {
   if (typeof window === 'undefined') return false;
@@ -293,109 +302,194 @@ export function isWorkspaceEnvironment(): boolean {
   return host.includes('ais-dev') || host.includes('localhost') || host.includes('127.0.0.1');
 }
 
+export function isSelfExcludedFromAnalytics(): boolean {
+  if (typeof window === 'undefined') return false;
+  try {
+    return localStorage.getItem(SELF_EXCLUDE_KEY) === 'true';
+  } catch {
+    return false;
+  }
+}
+
+export function setSelfExcludedFromAnalytics(excluded: boolean): void {
+  if (typeof window === 'undefined') return;
+  try {
+    if (excluded) {
+      localStorage.removeItem(SELF_EXCLUDE_OVERRIDE_KEY);
+      localStorage.setItem(SELF_EXCLUDE_KEY, 'true');
+    } else {
+      localStorage.setItem(SELF_EXCLUDE_OVERRIDE_KEY, 'off');
+      localStorage.removeItem(SELF_EXCLUDE_KEY);
+    }
+  } catch {}
+}
+
+/**
+ * Automatically excludes any browser/device where Dalia/team opened an admin view
+ * or signed in with daliat20@gmail.com, unless explicitly turned off by the user.
+ */
+export function autoExcludeTeamBrowser(): boolean {
+  if (typeof window === 'undefined') return false;
+  try {
+    if (localStorage.getItem(SELF_EXCLUDE_OVERRIDE_KEY) === 'off') {
+      return false;
+    }
+    localStorage.setItem(SELF_EXCLUDE_KEY, 'true');
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 export async function trackPageVisit(pathname: string): Promise<void> {
   if (typeof window === 'undefined') return;
 
-  // Never count visits from the AI Studio editing/workspace environment
-  if (isWorkspaceEnvironment()) return;
+  // Never count visits from the AI Studio editing/workspace environment or excluded team browsers
+  if (isWorkspaceEnvironment() || isSelfExcludedFromAnalytics()) return;
+
+  // If browser hit a clean path like /ahead-of-you without #/, let App.tsx redirect first instead of counting '/' as home
+  const winPath = (window.location.pathname || '/').replace(/\/+$/, '') || '/';
+  const winHash = window.location.hash || '';
+  if ((pathname === '/' || pathname === '') && winPath !== '/' && (!winHash || winHash === '#' || winHash === '#/')) {
+    return;
+  }
 
   const pageKey = resolveTrackedPageKey(pathname);
   if (!pageKey) return;
 
-  const now = Date.now();
-  const sessionKey = `bein_levein_pv_ts_${pageKey}`;
-
-  // Check in-memory and sessionStorage cooldown
-  if (RECENT_MEMORY_CACHE[pageKey] && now - RECENT_MEMORY_CACHE[pageKey] < COOLDOWN_MS) {
+  // Synchronous pre-check + in-flight lock BEFORE awaiting auth so concurrent mounts never double-count
+  if (IN_FLIGHT_TRACKING[pageKey]) return;
+  const nowPre = Date.now();
+  const cooldownKey = `bein_levein_pv_ts_${pageKey}`;
+  if (RECENT_MEMORY_CACHE[pageKey] && nowPre - RECENT_MEMORY_CACHE[pageKey] < COOLDOWN_MS) {
     return;
   }
   try {
-    const lastTs = Number(sessionStorage.getItem(sessionKey) || '0');
-    if (lastTs && now - lastTs < COOLDOWN_MS) {
+    const localTs = Number(localStorage.getItem(cooldownKey) || '0');
+    const sessionTs = Number(sessionStorage.getItem(cooldownKey) || '0');
+    const lastTs = Math.max(localTs, sessionTs);
+    if (lastTs && nowPre - lastTs < COOLDOWN_MS) {
       RECENT_MEMORY_CACHE[pageKey] = lastTs;
       return;
     }
-    RECENT_MEMORY_CACHE[pageKey] = now;
-    sessionStorage.setItem(sessionKey, String(now));
-  } catch {
-    RECENT_MEMORY_CACHE[pageKey] = now;
-  }
+  } catch {}
 
-  const today = getTodayDateString();
-  const nowIso = new Date().toISOString();
-
-  // Check unique visitor per page (all-time in browser localStorage, with safe fallback)
-  let isUniqueAllTime = false;
-  const uniqueKey = `bein_levein_pv_uniq_${pageKey}`;
-  try {
-    if (!localStorage.getItem(uniqueKey)) {
-      isUniqueAllTime = true;
-      localStorage.setItem(uniqueKey, nowIso);
-    }
-  } catch {
-    if (!RECENT_UNIQUE_FALLBACK[pageKey]) {
-      isUniqueAllTime = true;
-      RECENT_UNIQUE_FALLBACK[pageKey] = true;
-    }
-  }
-
-  // Check unique visitor per page for today
-  let isUniqueToday = false;
-  const uniqueDayKey = `bein_levein_pv_uniq_${pageKey}_${today}`;
-  try {
-    if (!localStorage.getItem(uniqueDayKey)) {
-      isUniqueToday = true;
-      localStorage.setItem(uniqueDayKey, nowIso);
-    }
-  } catch {
-    const dayFallbackKey = `${pageKey}_${today}`;
-    if (!RECENT_UNIQUE_FALLBACK[dayFallbackKey]) {
-      isUniqueToday = true;
-      RECENT_UNIQUE_FALLBACK[dayFallbackKey] = true;
-    }
-  }
-
-  const summaryDocId = `live_summary__${pageKey}`;
-  const dailyDocId = `live_daily__${pageKey}__${today}`;
-  const isMobile =
-    typeof navigator !== 'undefined' &&
-    /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent || '');
-  const deviceType: 'mobile' | 'desktop' = isMobile ? 'mobile' : 'desktop';
+  IN_FLIGHT_TRACKING[pageKey] = true;
 
   try {
-    await Promise.all([
-      setDoc(
-        doc(db, 'page_stats', summaryDocId),
-        {
-          kind: 'live_summary',
+    // Wait briefly for Firebase Auth to restore cached session so daliat20@gmail.com is always caught
+    try {
+      await Promise.race([
+        auth.authStateReady(),
+        new Promise<void>((resolve) => setTimeout(resolve, 800)),
+      ]);
+    } catch {}
+
+    if (isTeamEmail(auth.currentUser?.email)) {
+      autoExcludeTeamBrowser();
+      return;
+    }
+    if (isSelfExcludedFromAnalytics()) return;
+
+    const now = Date.now();
+
+    // Check in-memory, localStorage (across tabs), and sessionStorage cooldown
+    if (RECENT_MEMORY_CACHE[pageKey] && now - RECENT_MEMORY_CACHE[pageKey] < COOLDOWN_MS) {
+      return;
+    }
+    try {
+      const localTs = Number(localStorage.getItem(cooldownKey) || '0');
+      const sessionTs = Number(sessionStorage.getItem(cooldownKey) || '0');
+      const lastTs = Math.max(localTs, sessionTs);
+      if (lastTs && now - lastTs < COOLDOWN_MS) {
+        RECENT_MEMORY_CACHE[pageKey] = lastTs;
+        return;
+      }
+      RECENT_MEMORY_CACHE[pageKey] = now;
+      localStorage.setItem(cooldownKey, String(now));
+      sessionStorage.setItem(cooldownKey, String(now));
+    } catch {
+      RECENT_MEMORY_CACHE[pageKey] = now;
+    }
+
+    const today = getTodayDateString();
+    const nowIso = new Date().toISOString();
+
+    // Check unique visitor per page (all-time in browser localStorage, with safe fallback)
+    let isUniqueAllTime = false;
+    const uniqueKey = `bein_levein_pv_uniq_${pageKey}`;
+    try {
+      if (!localStorage.getItem(uniqueKey)) {
+        isUniqueAllTime = true;
+        localStorage.setItem(uniqueKey, nowIso);
+      }
+    } catch {
+      if (!RECENT_UNIQUE_FALLBACK[pageKey]) {
+        isUniqueAllTime = true;
+        RECENT_UNIQUE_FALLBACK[pageKey] = true;
+      }
+    }
+
+    // Check unique visitor per page for today
+    let isUniqueToday = false;
+    const uniqueDayKey = `bein_levein_pv_uniq_${pageKey}_${today}`;
+    try {
+      if (!localStorage.getItem(uniqueDayKey)) {
+        isUniqueToday = true;
+        localStorage.setItem(uniqueDayKey, nowIso);
+      }
+    } catch {
+      const dayFallbackKey = `${pageKey}_${today}`;
+      if (!RECENT_UNIQUE_FALLBACK[dayFallbackKey]) {
+        isUniqueToday = true;
+        RECENT_UNIQUE_FALLBACK[dayFallbackKey] = true;
+      }
+    }
+
+    const summaryDocId = `live_summary__${pageKey}`;
+    const dailyDocId = `live_daily__${pageKey}__${today}`;
+    const isMobile =
+      typeof navigator !== 'undefined' &&
+      /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent || '');
+    const deviceType: 'mobile' | 'desktop' = isMobile ? 'mobile' : 'desktop';
+
+    try {
+      await Promise.all([
+        setDoc(
+          doc(db, 'page_stats', summaryDocId),
+          {
+            kind: 'live_summary',
+            pageKey,
+            totalVisits: increment(1),
+            uniqueVisits: increment(isUniqueAllTime ? 1 : 0),
+            lastVisitAt: nowIso,
+          },
+          { merge: true }
+        ),
+        setDoc(
+          doc(db, 'page_stats', dailyDocId),
+          {
+            kind: 'live_daily',
+            pageKey,
+            date: today,
+            totalVisits: increment(1),
+            uniqueVisits: increment(isUniqueToday ? 1 : 0),
+            lastVisitAt: nowIso,
+          },
+          { merge: true }
+        ),
+        addDoc(collection(db, 'page_visit_logs'), {
           pageKey,
-          totalVisits: increment(1),
-          uniqueVisits: increment(isUniqueAllTime ? 1 : 0),
-          lastVisitAt: nowIso,
-        },
-        { merge: true }
-      ),
-      setDoc(
-        doc(db, 'page_stats', dailyDocId),
-        {
-          kind: 'live_daily',
-          pageKey,
-          date: today,
-          totalVisits: increment(1),
-          uniqueVisits: increment(isUniqueToday ? 1 : 0),
-          lastVisitAt: nowIso,
-        },
-        { merge: true }
-      ),
-      addDoc(collection(db, 'page_visit_logs'), {
-        pageKey,
-        visitedAt: nowIso,
-        isUnique: isUniqueAllTime,
-        deviceType,
-      }),
-    ]);
-  } catch (err) {
-    logFirestoreError(err, OperationType.WRITE, `page_stats/${summaryDocId}`);
+          visitedAt: nowIso,
+          isUnique: isUniqueAllTime,
+          deviceType,
+        }),
+      ]);
+    } catch (err) {
+      logFirestoreError(err, OperationType.WRITE, `page_stats/${summaryDocId}`);
+    }
+  } finally {
+    delete IN_FLIGHT_TRACKING[pageKey];
   }
 }
 
@@ -480,15 +574,19 @@ export function subscribeToPageStats(
 
 export function subscribeToRecentVisitLogs(
   onUpdate: (logs: PageVisitLog[]) => void,
-  maxItems = 60
+  maxItems = 250,
+  pageKeyFilter: TrackedPageKey | 'all' = 'all'
 ): () => void {
   let unsub = () => {};
   try {
-    const qLogs = query(
-      collection(db, 'page_visit_logs'),
-      orderBy('visitedAt', 'desc'),
-      limit(maxItems)
-    );
+    const qLogs =
+      pageKeyFilter !== 'all'
+        ? query(collection(db, 'page_visit_logs'), where('pageKey', '==', pageKeyFilter))
+        : query(
+            collection(db, 'page_visit_logs'),
+            orderBy('visitedAt', 'desc'),
+            limit(maxItems)
+          );
     unsub = onSnapshot(
       qLogs,
       (snapshot) => {
@@ -499,7 +597,8 @@ export function subscribeToRecentVisitLogs(
             items.push({ id: d.id, ...data });
           }
         });
-        onUpdate(items);
+        items.sort((a, b) => b.visitedAt.localeCompare(a.visitedAt));
+        onUpdate(items.slice(0, maxItems));
       },
       (err) => {
         logFirestoreError(err, OperationType.GET, 'page_visit_logs');
@@ -515,3 +614,4 @@ export function subscribeToRecentVisitLogs(
     } catch {}
   };
 }
+

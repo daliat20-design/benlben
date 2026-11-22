@@ -100,7 +100,9 @@ export const Navbar: React.FC<{ hideLinks?: boolean }> = ({ hideLinks = false })
     setIsMenuOpen(false);
 
     const targetId = href.replace('#', '');
-    const element = document.getElementById(targetId);
+    const element =
+      document.getElementById(targetId) ||
+      (targetId === 'pricing' ? document.getElementById('midlife-region-choice') : null);
     if (element) {
       const yOffset = -85; // 80px navbar + padding
       const y = element.getBoundingClientRect().top + window.pageYOffset + yOffset;

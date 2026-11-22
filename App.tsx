@@ -406,6 +406,62 @@ const FallbackRoute: React.FC = () => {
   return <MainWebsite />;
 };
 
+const CLEAN_PATH_REDIRECTS = [
+  '/p/ahead-of-you',
+  '/ahead-of-you',
+  '/midlife-workshop',
+  '/midlife-full',
+  '/workshop',
+  '/marketing',
+  '/midlife-landing',
+  '/soul-training',
+  '/midlife-soul',
+  '/reut',
+  '/soul',
+  '/midlife-movement',
+  '/movement',
+  '/motion',
+  '/p/flowtrips',
+  '/flowtrips',
+  '/p/flow-trips',
+  '/flow-trips',
+  '/p/up-to-180',
+  '/up-to-180',
+  '/p/the-tent',
+  '/the-tent',
+  '/p/highlights',
+  '/highlights',
+  '/p/midlife',
+  '/midlife',
+  '/home-landing',
+  '/brand-landing',
+  '/women-programs',
+  '/all-programs',
+  '/programs',
+  '/mwm-form',
+  '/mwm-responses',
+  '/ky-responses',
+  '/mwm',
+  '/ky-mwm',
+  '/responses',
+  '/inquiries',
+  '/mini-admin',
+];
+
+function getCleanPathRedirectTarget(): string | null {
+  if (typeof window === 'undefined') return null;
+  const winHash = window.location.hash || '';
+  if (winHash && winHash !== '#' && winHash !== '#/') return null;
+  const rawPath = (window.location.pathname || '/').toLowerCase().replace(/\/+$/, '') || '/';
+  if (rawPath === '/' || rawPath === '/index.html') return null;
+  for (const route of CLEAN_PATH_REDIRECTS) {
+    if (rawPath === route || rawPath.startsWith(route + '/')) {
+      return route;
+    }
+  }
+  return null;
+}
+
 const RootPage: React.FC = () => {
   const isBenLvenMwmHost = typeof window !== 'undefined' && 
     window.location.hostname.toLowerCase().includes('ben-lven-mwm');
@@ -432,6 +488,11 @@ const RootPage: React.FC = () => {
 
     if (isSoulIntent) {
       return <SoulTrainingPage />;
+    }
+
+    // Avoid flashing MainWebsite while redirecting a clean URL like /ahead-of-you -> /#/ahead-of-you
+    if (getCleanPathRedirectTarget()) {
+      return null;
     }
   }
 
@@ -479,6 +540,12 @@ const AppContent: React.FC = () => {
 
     if (isSoulIntent && !location.pathname.includes('reut') && !location.pathname.includes('soul')) {
       navigate('/reut', { replace: true });
+      return;
+    }
+
+    const cleanTarget = getCleanPathRedirectTarget();
+    if (cleanTarget && location.pathname === '/') {
+      navigate(cleanTarget + (window.location.search || ''), { replace: true });
       return;
     }
 

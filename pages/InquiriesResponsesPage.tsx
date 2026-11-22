@@ -20,7 +20,11 @@ import {
   TRACKED_PAGES,
   TrackedPageKey,
   subscribeToPageStats,
-  subscribeToRecentVisitLogs
+  subscribeToRecentVisitLogs,
+  isSelfExcludedFromAnalytics,
+  setSelfExcludedFromAnalytics,
+  autoExcludeTeamBrowser,
+  isTeamEmail
 } from '../utils/analyticsStorage';
 import {
   SoulRegistration,
@@ -86,6 +90,22 @@ export const InquiriesResponsesPage: React.FC = () => {
   const [logPageFilter, setLogPageFilter] = useState<'all' | TrackedPageKey>('all');
   const [soulRegistrations, setSoulRegistrations] = useState<SoulRegistration[]>([]);
   const [activeSection, setActiveSection] = useState<'inquiries' | 'soul'>('inquiries');
+  const [isSelfExcluded, setIsSelfExcluded] = useState<boolean>(() => isSelfExcludedFromAnalytics());
+  const visitLogsRef = useRef<HTMLDivElement>(null);
+
+  const toggleSelfExclude = () => {
+    const next = !isSelfExcluded;
+    setSelfExcludedFromAnalytics(next);
+    setIsSelfExcluded(next);
+  };
+
+  const openVisitLogsForPage = (pageKey: 'all' | TrackedPageKey) => {
+    setLogPageFilter(pageKey);
+    setShowVisitLogs(true);
+    setTimeout(() => {
+      visitLogsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, 60);
+  };
 
   const getDirectLink = () => {
     // Shared public Cloud Run URL is universally accessible to Elsi and external users without dev login
@@ -127,7 +147,7 @@ export const InquiriesResponsesPage: React.FC = () => {
     // Check Firebase authentication
     const unsubscribeAuth = onAuthStateChanged(auth, (user) => {
       setCurrentUser(user);
-      if (user?.email === 'daliat20@gmail.com' || user?.email?.endsWith('@beinlevein.co.il')) {
+      if (isTeamEmail(user?.email)) {
         setIsAuthenticated(true);
         sessionStorage.setItem(PIN_STORAGE_KEY, 'true');
         localStorage.setItem(PIN_STORAGE_KEY, 'true');
@@ -143,10 +163,6 @@ export const InquiriesResponsesPage: React.FC = () => {
       setPageStats(stats);
     });
 
-    const unsubscribeLogs = subscribeToRecentVisitLogs((logs) => {
-      setVisitLogs(logs);
-    });
-
     const unsubscribeSoul = subscribeToSoulRegistrations((regs) => {
       setSoulRegistrations(regs);
     });
@@ -155,10 +171,28 @@ export const InquiriesResponsesPage: React.FC = () => {
       unsubscribeAuth();
       unsubscribeData();
       unsubscribeStats();
-      unsubscribeLogs();
       unsubscribeSoul();
     };
   }, []);
+
+  useEffect(() => {
+    if (isAuthenticated && autoExcludeTeamBrowser()) {
+      setIsSelfExcluded(true);
+    }
+  }, [isAuthenticated]);
+
+  useEffect(() => {
+    const unsubscribeLogs = subscribeToRecentVisitLogs(
+      (logs) => {
+        setVisitLogs(logs);
+      },
+      250,
+      logPageFilter
+    );
+    return () => {
+      unsubscribeLogs();
+    };
+  }, [logPageFilter]);
 
   const handleDigitChange = (index: number, val: string) => {
     setPinError(false);
@@ -522,6 +556,20 @@ export const InquiriesResponsesPage: React.FC = () => {
               <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
                 <button
                   type="button"
+                  onClick={toggleSelfExclude}
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold border transition-colors cursor-pointer ${
+                    isSelfExcluded
+                      ? 'bg-emerald-50 text-emerald-700 border-emerald-300'
+                      : 'bg-gray-50 hover:bg-gray-100 text-gray-600 border-gray-200'
+                  }`}
+                  title="כניסות מסביבת העבודה, מחשבון הגוגל daliat20@gmail.com ומדפדפן זה מוחרגות אוטומטית מהמונה"
+                >
+                  <ShieldCheck className={`w-3.5 h-3.5 ${isSelfExcluded ? 'text-emerald-600' : 'text-gray-400'}`} />
+                  <span>{isSelfExcluded ? 'מכשיר זה מוחרג מהספירה ✓' : 'ספירת בדיקות ממכשיר זה פעילה'}</span>
+                </button>
+
+                <button
+                  type="button"
                   onClick={() => setShowVisitLogs((prev) => !prev)}
                   className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold border transition-colors cursor-pointer ${
                     showVisitLogs
@@ -546,73 +594,88 @@ export const InquiriesResponsesPage: React.FC = () => {
               </div>
             </div>
 
-            {/* Primary 3 Pages Highlight */}
+            {/* Primary 3 Pages Highlight (Clickable to open hourly logs for each page) */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
               {pageStats
                 .filter((s) => s.meta.isPrimary)
-                .map((stat) => (
-                  <div
-                    key={stat.key}
-                    className="rounded-2xl border border-brand-beige bg-brand-cream/35 p-4 flex flex-col justify-between relative overflow-hidden"
-                  >
-                    <div
-                      className="absolute top-0 right-0 left-0 h-1"
-                      style={{ backgroundColor: stat.meta.accentColor }}
-                    />
-                    <div className="flex items-start justify-between gap-2 mb-2 pt-0.5">
-                      <div>
-                        <h4 className="font-black text-sm sm:text-base text-brand-green leading-snug">
-                          {stat.meta.title}
-                        </h4>
-                        <span className="text-[11px] text-gray-500 block">{stat.meta.subtitle}</span>
-                      </div>
-                      <span className="inline-flex items-center gap-1 text-[11px] font-black px-2 py-0.5 rounded-full bg-white border border-brand-beige text-gray-600 shrink-0">
-                        <Eye className="w-3 h-3 text-brand-orange" />
-                        היום: {stat.todayVisits}
-                      </span>
-                    </div>
-
-                    <div className="flex items-end justify-between gap-2 mt-2 pt-2 border-t border-brand-beige/70">
-                      <div>
-                        <span className="text-[11px] text-gray-500 block">סה״כ כניסות</span>
-                        <span
-                          className="text-2xl sm:text-3xl font-black leading-none"
-                          style={{ color: stat.meta.accentColor }}
-                        >
-                          {stat.totalVisits.toLocaleString('he-IL')}
+                .map((stat) => {
+                  const isActiveFilter = showVisitLogs && logPageFilter === stat.key;
+                  return (
+                    <button
+                      key={stat.key}
+                      type="button"
+                      onClick={() => openVisitLogsForPage(stat.key)}
+                      className={`text-right rounded-2xl border p-4 flex flex-col justify-between relative overflow-hidden transition-all cursor-pointer group ${
+                        isActiveFilter
+                          ? 'border-brand-orange bg-[#FFF9F4] ring-2 ring-brand-orange/25 shadow-md'
+                          : 'border-brand-beige bg-brand-cream/35 hover:border-brand-orange/60 hover:bg-brand-cream/60'
+                      }`}
+                    >
+                      <div
+                        className="absolute top-0 right-0 left-0 h-1"
+                        style={{ backgroundColor: stat.meta.accentColor }}
+                      />
+                      <div className="flex items-start justify-between gap-2 mb-2 pt-0.5 w-full">
+                        <div>
+                          <h4 className="font-black text-sm sm:text-base text-brand-green leading-snug group-hover:text-brand-orange transition-colors">
+                            {stat.meta.title}
+                          </h4>
+                          <span className="text-[11px] text-gray-500 block">{stat.meta.subtitle}</span>
+                        </div>
+                        <span className="inline-flex items-center gap-1 text-[11px] font-black px-2 py-0.5 rounded-full bg-white border border-brand-beige text-gray-600 shrink-0">
+                          <Eye className="w-3 h-3 text-brand-orange" />
+                          היום: {stat.todayVisits}
                         </span>
                       </div>
-                      <div className="text-left">
-                        <span className="text-[11px] text-gray-500 block">מבקרות ייחודיות</span>
-                        <span className="text-sm font-black text-gray-800">
-                          {stat.uniqueVisits.toLocaleString('he-IL')}
+
+                      <div className="flex items-end justify-between gap-2 mt-2 pt-2 border-t border-brand-beige/70 w-full">
+                        <div>
+                          <span className="text-[11px] text-gray-500 block">סה״כ כניסות</span>
+                          <span
+                            className="text-2xl sm:text-3xl font-black leading-none"
+                            style={{ color: stat.meta.accentColor }}
+                          >
+                            {stat.totalVisits.toLocaleString('he-IL')}
+                          </span>
+                        </div>
+                        <div className="text-left">
+                          <span className="text-[11px] text-gray-500 block">מבקרות ייחודיות</span>
+                          <span className="text-sm font-black text-gray-800">
+                            {stat.uniqueVisits.toLocaleString('he-IL')}
+                          </span>
+                        </div>
+                      </div>
+
+                      <div className="mt-2 pt-2 border-t border-brand-beige/50 flex items-center justify-between gap-2 w-full">
+                        <span className="text-[10px] text-gray-400 font-mono truncate">
+                          {stat.lastVisitAt
+                            ? `ביקור אחרון: ${new Date(stat.lastVisitAt).toLocaleString('he-IL', {
+                                timeZone: 'Asia/Jerusalem',
+                                day: 'numeric',
+                                month: 'short',
+                                hour: '2-digit',
+                                minute: '2-digit',
+                              })}`
+                            : 'טרם נרשמו כניסות מאז הפעלת המונה'}
+                        </span>
+                        <span className="inline-flex items-center gap-1 text-[11px] font-black text-brand-orange shrink-0">
+                          <Clock className="w-3 h-3" />
+                          <span>לפי שעה</span>
                         </span>
                       </div>
-                    </div>
-
-                    <div className="mt-2 text-[10px] text-gray-400 font-mono">
-                      {stat.lastVisitAt
-                        ? `ביקור אחרון: ${new Date(stat.lastVisitAt).toLocaleString('he-IL', {
-                            timeZone: 'Asia/Jerusalem',
-                            day: 'numeric',
-                            month: 'short',
-                            hour: '2-digit',
-                            minute: '2-digit',
-                          })}`
-                        : 'טרם נרשמו כניסות מאז הפעלת המונה'}
-                    </div>
-                  </div>
-                ))}
+                    </button>
+                  );
+                })}
             </div>
 
             {/* Hourly Visit Logs Panel */}
             {showVisitLogs && (
-              <div className="mt-4 pt-4 border-t border-brand-beige space-y-3">
+              <div ref={visitLogsRef} className="mt-4 pt-4 border-t border-brand-beige space-y-3 scroll-mt-24">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
                     <Clock className="w-4 h-4 text-brand-orange" />
                     <h4 className="text-xs sm:text-sm font-black text-brand-green">
-                      יומן שעות כניסה אחרונות (שעון ישראל)
+                      יומן שעות כניסה (שעון ישראל) • {visitLogs.length} רשומות
                     </h4>
                   </div>
 
@@ -623,7 +686,16 @@ export const InquiriesResponsesPage: React.FC = () => {
                         { key: 'home', label: 'אתר הבית' },
                         { key: 'midlife-workshop', label: 'אמצע החיים' },
                         { key: 'ahead-of-you', label: 'עוד לפנייך' },
-                      ] as const
+                        { key: 'soul-training', label: 'אימון לנשמה' },
+                        ...pageStats
+                          .filter(
+                            (s) =>
+                              !s.meta.isPrimary &&
+                              s.key !== 'soul-training' &&
+                              s.totalVisits > 0
+                          )
+                          .map((s) => ({ key: s.key, label: s.meta.title })),
+                      ] as { key: 'all' | TrackedPageKey; label: string }[]
                     ).map((f) => (
                       <button
                         key={f.key}
@@ -631,7 +703,7 @@ export const InquiriesResponsesPage: React.FC = () => {
                         onClick={() => setLogPageFilter(f.key)}
                         className={`px-2.5 py-1 rounded-full text-[11px] font-bold transition-colors cursor-pointer ${
                           logPageFilter === f.key
-                            ? 'bg-brand-orange text-white'
+                            ? 'bg-brand-orange text-white shadow-xs'
                             : 'bg-brand-cream text-gray-700 hover:bg-brand-beige'
                         }`}
                       >
@@ -650,90 +722,156 @@ export const InquiriesResponsesPage: React.FC = () => {
                   if (filteredLogs.length === 0) {
                     return (
                       <div className="text-center py-6 bg-brand-cream/30 rounded-2xl border border-dashed border-brand-beige text-xs text-gray-500">
-                        עדיין לא נרשמו כניסות מהקישורים הציבוריים מאז הפעלת יומן השעות.
+                        עדיין לא נרשמו כניסות מהקישורים הציבוריים עבור בחירה זו.
                       </div>
                     );
                   }
 
+                  // Group by hour bucket in Israel time so "לפי שעה" is immediately visible at a glance
+                  const hourBucketsMap = new Map<
+                    string,
+                    { label: string; count: number; uniqueCount: number }
+                  >();
+                  filteredLogs.forEach((log) => {
+                    const dt = new Date(log.visitedAt);
+                    const datePart = dt.toLocaleDateString('he-IL', {
+                      timeZone: 'Asia/Jerusalem',
+                      day: 'numeric',
+                      month: 'numeric',
+                    });
+                    const hourNum = Number(
+                      new Intl.DateTimeFormat('en-GB', {
+                        timeZone: 'Asia/Jerusalem',
+                        hour: '2-digit',
+                        hour12: false,
+                      }).format(dt)
+                    );
+                    const hourStart = `${String(hourNum).padStart(2, '0')}:00`;
+                    const bucketKey = `${datePart} ${hourStart}`;
+                    const existing = hourBucketsMap.get(bucketKey);
+                    if (existing) {
+                      existing.count += 1;
+                      if (log.isUnique) existing.uniqueCount += 1;
+                    } else {
+                      hourBucketsMap.set(bucketKey, {
+                        label: `${datePart} • ${hourStart}–${String(hourNum).padStart(2, '0')}:59`,
+                        count: 1,
+                        uniqueCount: log.isUnique ? 1 : 0,
+                      });
+                    }
+                  });
+                  const hourBuckets = Array.from(hourBucketsMap.values()).slice(0, 12);
+
                   return (
-                    <div className="max-h-64 overflow-y-auto divide-y divide-brand-beige/60 rounded-2xl border border-brand-beige bg-brand-cream/20">
-                      {filteredLogs.map((log) => {
-                        const meta = TRACKED_PAGES.find((p) => p.key === log.pageKey);
-                        const dt = new Date(log.visitedAt);
-                        const timeStr = dt.toLocaleTimeString('he-IL', {
-                          timeZone: 'Asia/Jerusalem',
-                          hour: '2-digit',
-                          minute: '2-digit',
-                        });
-                        const dateStr = dt.toLocaleDateString('he-IL', {
-                          timeZone: 'Asia/Jerusalem',
-                          day: 'numeric',
-                          month: 'numeric',
-                        });
-
-                        return (
-                          <div
-                            key={log.id}
-                            className="px-3.5 py-2.5 flex items-center justify-between gap-3 text-xs hover:bg-white/70 transition-colors"
-                          >
-                            <div className="flex items-center gap-2.5 min-w-0">
-                              <span className="font-mono font-black text-brand-green bg-white px-2 py-0.5 rounded-lg border border-brand-beige shrink-0">
-                                {timeStr}
+                    <div className="space-y-3">
+                      {/* Hourly summary strip */}
+                      <div className="bg-brand-cream/40 rounded-2xl p-3 border border-brand-beige/80">
+                        <div className="text-[11px] font-black text-brand-green mb-2">
+                          סיכום לפי שעה ({filteredLogs.length} כניסות):
+                        </div>
+                        <div className="flex flex-wrap gap-2">
+                          {hourBuckets.map((b, idx) => (
+                            <div
+                              key={idx}
+                              className="inline-flex items-center gap-2 bg-white px-3 py-1.5 rounded-xl border border-brand-beige text-xs shadow-2xs"
+                            >
+                              <span className="font-mono font-bold text-gray-700" dir="ltr">
+                                {b.label}
                               </span>
-                              <span className="text-[11px] text-gray-400 font-mono shrink-0">{dateStr}</span>
-                              <span
-                                className="font-black truncate px-2 py-0.5 rounded-full text-white text-[11px]"
-                                style={{ backgroundColor: meta?.accentColor || '#54634f' }}
-                              >
-                                {meta?.title || log.pageKey}
+                              <span className="bg-brand-orange/15 text-brand-orange font-black px-2 py-0.5 rounded-full text-[11px]">
+                                {b.count} {b.count === 1 ? 'כניסה' : 'כניסות'}
                               </span>
                             </div>
+                          ))}
+                        </div>
+                      </div>
 
-                            <div className="flex items-center gap-2 shrink-0 text-[11px]">
-                              <span
-                                className={`px-2 py-0.5 rounded-full font-bold ${
-                                  log.isUnique
-                                    ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                                    : 'bg-gray-100 text-gray-600'
-                                }`}
-                              >
-                                {log.isUnique ? 'מבקרת חדשה' : 'ביקור חוזר'}
-                              </span>
-                              <span
-                                className="inline-flex items-center gap-1 text-gray-500"
-                                title={log.deviceType === 'mobile' ? 'נייד' : 'מחשב'}
-                              >
-                                {log.deviceType === 'mobile' ? (
-                                  <>
-                                    <Smartphone className="w-3.5 h-3.5" />
-                                    <span className="hidden sm:inline">נייד</span>
-                                  </>
-                                ) : (
-                                  <>
-                                    <Monitor className="w-3.5 h-3.5" />
-                                    <span className="hidden sm:inline">מחשב</span>
-                                  </>
-                                )}
-                              </span>
+                      {/* Exact timestamped entries list */}
+                      <div className="max-h-96 overflow-y-auto divide-y divide-brand-beige/60 rounded-2xl border border-brand-beige bg-brand-cream/20">
+                        {filteredLogs.map((log) => {
+                          const meta = TRACKED_PAGES.find((p) => p.key === log.pageKey);
+                          const dt = new Date(log.visitedAt);
+                          const timeStr = dt.toLocaleTimeString('he-IL', {
+                            timeZone: 'Asia/Jerusalem',
+                            hour: '2-digit',
+                            minute: '2-digit',
+                          });
+                          const dateStr = dt.toLocaleDateString('he-IL', {
+                            timeZone: 'Asia/Jerusalem',
+                            day: 'numeric',
+                            month: 'numeric',
+                          });
+
+                          return (
+                            <div
+                              key={log.id}
+                              className="px-3.5 py-2.5 flex items-center justify-between gap-3 text-xs hover:bg-white/70 transition-colors"
+                            >
+                              <div className="flex items-center gap-2.5 min-w-0">
+                                <span className="font-mono font-black text-brand-green bg-white px-2 py-0.5 rounded-lg border border-brand-beige shrink-0">
+                                  {timeStr}
+                                </span>
+                                <span className="text-[11px] text-gray-400 font-mono shrink-0">{dateStr}</span>
+                                <span
+                                  className="font-black truncate px-2 py-0.5 rounded-full text-white text-[11px]"
+                                  style={{ backgroundColor: meta?.accentColor || '#54634f' }}
+                                >
+                                  {meta?.title || log.pageKey}
+                                </span>
+                              </div>
+
+                              <div className="flex items-center gap-2 shrink-0 text-[11px]">
+                                <span
+                                  className={`px-2 py-0.5 rounded-full font-bold ${
+                                    log.isUnique
+                                      ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                                      : 'bg-gray-100 text-gray-600'
+                                  }`}
+                                >
+                                  {log.isUnique ? 'מבקרת חדשה' : 'ביקור חוזר'}
+                                </span>
+                                <span
+                                  className="inline-flex items-center gap-1 text-gray-500"
+                                  title={log.deviceType === 'mobile' ? 'נייד' : 'מחשב'}
+                                >
+                                  {log.deviceType === 'mobile' ? (
+                                    <>
+                                      <Smartphone className="w-3.5 h-3.5" />
+                                      <span className="hidden sm:inline">נייד</span>
+                                    </>
+                                  ) : (
+                                    <>
+                                      <Monitor className="w-3.5 h-3.5" />
+                                      <span className="hidden sm:inline">מחשב</span>
+                                    </>
+                                  )}
+                                </span>
+                              </div>
                             </div>
-                          </div>
-                        );
-                      })}
+                          );
+                        })}
+                      </div>
                     </div>
                   );
                 })()}
               </div>
             )}
 
-            {/* Secondary Pages Collapsible Grid */}
+            {/* Secondary Pages Collapsible Grid (also clickable to view hourly logs) */}
             {showAllPageStats && (
               <div className="mt-4 pt-4 border-t border-brand-beige grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                 {pageStats
                   .filter((s) => !s.meta.isPrimary)
                   .map((stat) => (
-                    <div
+                    <button
                       key={stat.key}
-                      className="rounded-xl border border-brand-beige/80 bg-white p-3 flex items-center justify-between gap-2"
+                      type="button"
+                      onClick={() => openVisitLogsForPage(stat.key)}
+                      className={`text-right rounded-xl border p-3 flex items-center justify-between gap-2 cursor-pointer transition-all ${
+                        showVisitLogs && logPageFilter === stat.key
+                          ? 'border-brand-orange bg-[#FFF9F4] ring-1 ring-brand-orange/30'
+                          : 'border-brand-beige/80 bg-white hover:border-brand-orange/50'
+                      }`}
                     >
                       <div className="min-w-0">
                         <div className="font-black text-xs text-brand-green truncate">{stat.meta.title}</div>
@@ -747,7 +885,7 @@ export const InquiriesResponsesPage: React.FC = () => {
                           ייחודיות: {stat.uniqueVisits}
                         </div>
                       </div>
-                    </div>
+                    </button>
                   ))}
               </div>
             )}
