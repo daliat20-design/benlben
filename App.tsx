@@ -404,6 +404,18 @@ function hasAheadOfYouIntent(rawPath: string, rawSearch: string, rawHash: string
   );
 }
 
+function isAheadOfYouDedicatedHost(): boolean {
+  if (typeof window === 'undefined') return false;
+  const h = (window.location.hostname || '').toLowerCase();
+  return (
+    h.includes('ahedofyou') ||
+    h.includes('aheadofyou') ||
+    h.includes('ahead-of-you') ||
+    h.includes('od-lefanayich') ||
+    h.includes('odlefanayich')
+  );
+}
+
 const FallbackRoute: React.FC = () => {
   const location = useLocation();
   const currentPath = (location.pathname || '').toLowerCase();
@@ -441,7 +453,9 @@ const FallbackRoute: React.FC = () => {
     return <SoulTrainingPage />;
   }
 
-  if (hasAheadOfYouIntent(currentPath, currentSearch, rawHash, rawHref)) {
+  const hasSectionParam = currentSearch.includes('section=');
+
+  if (!hasSectionParam && (isAheadOfYouDedicatedHost() || hasAheadOfYouIntent(currentPath, currentSearch, rawHash, rawHref))) {
     return <AheadOfYouMiniPage />;
   }
 
@@ -542,7 +556,9 @@ const RootPage: React.FC = () => {
       return <SoulTrainingPage />;
     }
 
-    if (hasAheadOfYouIntent(rawPath, rawSearch, rawHash, rawHref)) {
+    const hasSectionParam = rawSearch.includes('section=');
+
+    if (!hasSectionParam && (isAheadOfYouDedicatedHost() || hasAheadOfYouIntent(rawPath, rawSearch, rawHash, rawHref))) {
       return <AheadOfYouMiniPage />;
     }
 
@@ -600,6 +616,7 @@ const AppContent: React.FC = () => {
     }
 
     if (
+      !isAheadOfYouDedicatedHost() &&
       hasAheadOfYouIntent(rawPath, rawSearch, rawHash, rawHref) &&
       !location.pathname.includes('ahead-of-you') &&
       !location.pathname.includes('od-lefanayich')

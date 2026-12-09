@@ -269,18 +269,23 @@ export function resolveTrackedPageKey(pathname: string): TrackedPageKey | null {
     return 'mwm';
   }
 
+  const host = typeof window !== 'undefined' ? window.location.hostname.toLowerCase() : '';
+  const isBenLvenMwmHost = host.includes('ben-lven-mwm');
+  const isAheadOfYouHost =
+    host.includes('ahedofyou') ||
+    host.includes('aheadofyou') ||
+    host.includes('ahead-of-you') ||
+    host.includes('od-lefanayich') ||
+    host.includes('odlefanayich');
+
   // Root / Home routes
   if (p === '/' || p === '/home' || p === '/site' || p === '/website' || p === '/index.html') {
-    const isBenLvenMwmHost =
-      typeof window !== 'undefined' &&
-      window.location.hostname.toLowerCase().includes('ben-lven-mwm');
+    if (isAheadOfYouHost) return 'ahead-of-you';
     return isBenLvenMwmHost ? 'midlife-workshop' : 'home';
   }
 
-  // FallbackRoute renders MainWebsite (or LandingPage on ben-lven-mwm)
-  const isBenLvenMwmHost =
-    typeof window !== 'undefined' &&
-    window.location.hostname.toLowerCase().includes('ben-lven-mwm');
+  // FallbackRoute renders MainWebsite (or LandingPage on ben-lven-mwm, or AheadOfYou on ahedofyou)
+  if (isAheadOfYouHost) return 'ahead-of-you';
   return isBenLvenMwmHost ? 'midlife-workshop' : 'home';
 }
 

@@ -167,11 +167,20 @@ const ShareButton: React.FC<{
   const [copied, setCopied] = useState(false);
 
   const publicBase = 'https://ais-pre-jttptouynfsjqnrg3kuoj3-29867443297.europe-west1.run.app';
+  const currentHost = typeof window !== 'undefined' ? window.location.hostname.toLowerCase() : '';
+  const isDedicatedAheadHost =
+    currentHost.includes('ahedofyou') ||
+    currentHost.includes('aheadofyou') ||
+    currentHost.includes('ahead-of-you') ||
+    currentHost.includes('od-lefanayich') ||
+    currentHost.includes('odlefanayich');
   const shareUrl =
     typeof window !== 'undefined' &&
-    !window.location.hostname.includes('ais-dev') &&
-    !window.location.hostname.includes('localhost')
-      ? `${window.location.origin}/?p=ahead-of-you`
+    !currentHost.includes('ais-dev') &&
+    !currentHost.includes('localhost')
+      ? isDedicatedAheadHost
+        ? `${window.location.origin}/`
+        : `${window.location.origin}/?p=ahead-of-you`
       : `${publicBase}/?p=ahead-of-you`;
 
   const shareText = `היי, נתקלתי ב״עוד לפנייך״, תוכנית לנשים 60+ מבית בין לבין, וחשבתי עלייך. 4 מפגשים של תוכן, מעגלי שיח, כלי NLP יישומיים וחברותא טובה, ומחיר מיוחד בהרשמה עם חברה (550 ₪ לכל אחת). שווה להציץ!\n\n${shareUrl}`;

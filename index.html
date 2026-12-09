@@ -64,6 +64,13 @@
             }
 
             try {
+                var host = (window.location.hostname || '').toLowerCase();
+                var isBenLvenMwm = host.includes('ben-lven-mwm');
+                var isAheadOfYouHost = host.includes('ahedofyou') ||
+                                       host.includes('aheadofyou') ||
+                                       host.includes('ahead-of-you') ||
+                                       host.includes('od-lefanayich') ||
+                                       host.includes('odlefanayich');
                 var p = (window.location.pathname || '').toLowerCase();
                 var s = window.location.search || '';
                 var h = (window.location.hash || '').toLowerCase();
@@ -148,7 +155,11 @@
                                    params.get('program') === 'ahead-of-you' ||
                                    (!hasExplicitOtherRoute && decodedRef.includes('ahead-of-you'));
 
-                if (isAheadOfYou) {
+                if (isAheadOfYou || (isAheadOfYouHost && !hasExplicitOtherRoute)) {
+                    document.title = 'עוֹד לְפָנַיִךְ | תוכנית לנשים 60+ | בין לבין';
+                }
+
+                if (isAheadOfYou && !isAheadOfYouHost) {
                     var aheadTargetHash = (decodedP.includes('/p/ahead-of-you') || decodedH.includes('/p/ahead-of-you'))
                         ? '#/p/ahead-of-you'
                         : '#/ahead-of-you';
@@ -186,9 +197,6 @@
                         return;
                     }
                 }
-
-                var host = (window.location.hostname || '').toLowerCase();
-                var isBenLvenMwm = host.includes('ben-lven-mwm');
 
                 // If user arrived with code=9672 on homepage of main site and specifically targeting responses
                 if (!isBenLvenMwm && code === '9672' && (!h || h === '#/' || h === '#') && (params.has('responses') || params.has('inquiries') || params.has('admin'))) {
