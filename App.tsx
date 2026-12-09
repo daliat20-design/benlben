@@ -1,30 +1,29 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import { HashRouter as Router, Routes, Route, NavLink, Navigate, useLocation, useNavigate } from 'react-router-dom';
-import Recipes from './pages/Recipes';
-import LandingPage from './pages/LandingPage';
-import PartTwo from './pages/PartTwo';
-import MarketingPage from './pages/MarketingPage';
-import MwmPage from './pages/MwmPage';
-import MwmIntakeFormPage from './pages/MwmIntakeFormPage';
-import MwmResponsesPage from './pages/MwmResponsesPage';
-import InquiriesResponsesPage from './pages/InquiriesResponsesPage';
-import MidlifeMiniPage from './pages/mini/MidlifeMiniPage';
-import UpTo180MiniPage from './pages/mini/UpTo180MiniPage';
-import HighlightsMiniPage from './pages/mini/HighlightsMiniPage';
-import TheTentMiniPage from './pages/mini/TheTentMiniPage';
-import AheadOfYouMiniPage from './pages/mini/AheadOfYouMiniPage';
-import FlowTripsMiniPage from './pages/mini/FlowTripsMiniPage';
-import MiniPagesManager from './pages/mini/MiniPagesManager';
-import BrandLandingPage from './pages/BrandLandingPage';
-import MainWebsite from './pages/MainWebsite';
-import MidlifeMovementPage from './pages/MidlifeMovementPage';
-import SoulTrainingPage from './pages/SoulTrainingPage';
-import PasscodeProtected from './components/PasscodeProtected';
 import { trackPageVisit } from './utils/analyticsStorage';
+
+const Recipes = lazy(() => import('./pages/Recipes'));
+const LandingPage = lazy(() => import('./pages/LandingPage'));
+const PartTwo = lazy(() => import('./pages/PartTwo'));
+const MarketingPage = lazy(() => import('./pages/MarketingPage'));
+const MwmPage = lazy(() => import('./pages/MwmPage'));
+const MwmIntakeFormPage = lazy(() => import('./pages/MwmIntakeFormPage'));
+const MwmResponsesPage = lazy(() => import('./pages/MwmResponsesPage'));
+const InquiriesResponsesPage = lazy(() => import('./pages/InquiriesResponsesPage'));
+const MidlifeMiniPage = lazy(() => import('./pages/mini/MidlifeMiniPage'));
+const UpTo180MiniPage = lazy(() => import('./pages/mini/UpTo180MiniPage'));
+const HighlightsMiniPage = lazy(() => import('./pages/mini/HighlightsMiniPage'));
+const TheTentMiniPage = lazy(() => import('./pages/mini/TheTentMiniPage'));
+const AheadOfYouMiniPage = lazy(() => import('./pages/mini/AheadOfYouMiniPage'));
+const FlowTripsMiniPage = lazy(() => import('./pages/mini/FlowTripsMiniPage'));
+const MiniPagesManager = lazy(() => import('./pages/mini/MiniPagesManager'));
+const BrandLandingPage = lazy(() => import('./pages/BrandLandingPage'));
+const MainWebsite = lazy(() => import('./pages/MainWebsite'));
+const MidlifeMovementPage = lazy(() => import('./pages/MidlifeMovementPage'));
+const SoulTrainingPage = lazy(() => import('./pages/SoulTrainingPage'));
 
 import { 
   Sparkles, 
-  ChevronDown, 
   Eye, 
   EyeOff, 
   Layers,
@@ -89,7 +88,6 @@ const FloatingReturnToWebsite: React.FC = () => {
 
 const InternalNav: React.FC = () => {
   const location = useLocation();
-  const [showMiniDropdown, setShowMiniDropdown] = React.useState(false);
 
   // Check strictly if we are in the development workspace on computer
   const isWorkspaceEnv = typeof window !== 'undefined' && (
@@ -98,24 +96,28 @@ const InternalNav: React.FC = () => {
     window.location.hostname.includes('127.0.0.1')
   );
 
+  const [isVisible, setIsVisible] = React.useState<boolean>(() => {
+    if (typeof window !== 'undefined') {
+      try {
+        const saved = localStorage.getItem('beinlevein_workspace_nav_visible');
+        if (saved !== null) return saved === 'true';
+      } catch {}
+    }
+    return true;
+  });
+
   // In the published page / preview / client link - DO NOT RENDER ANYTHING AT ALL!
   if (!isWorkspaceEnv) {
     return null;
   }
 
-  const [isVisible, setIsVisible] = React.useState<boolean>(() => {
-    if (typeof window !== 'undefined') {
-      const saved = localStorage.getItem('beinlevein_workspace_nav_visible');
-      if (saved !== null) return saved === 'true';
-    }
-    return true;
-  });
-
   const toggleVisibility = () => {
     setIsVisible(prev => {
       const next = !prev;
       if (typeof window !== 'undefined') {
-        localStorage.setItem('beinlevein_workspace_nav_visible', String(next));
+        try {
+          localStorage.setItem('beinlevein_workspace_nav_visible', String(next));
+        } catch {}
       }
       return next;
     });
@@ -186,20 +188,6 @@ const InternalNav: React.FC = () => {
       name: 'תשובות שאלון כיצ"י', 
       path: '/mwm-responses?code=9672' 
     },
-    { 
-      id: 'mini-admin', 
-      name: 'ניהול מיני-דפים', 
-      path: '/mini-admin' 
-    },
-  ];
-
-  const miniPages = [
-    { name: 'אמצע החיים (מיני דף)', path: '/p/midlife' },
-    { name: 'עוד לפנייך (60+)', path: '/p/ahead-of-you' },
-    { name: 'עד 180°', path: '/p/up-to-180' },
-    { name: 'FLOWTRIPS וריטריטים', path: '/p/flowtrips' },
-    { name: 'האוהל', path: '/p/the-tent' },
-    { name: 'היילייטס', path: '/p/highlights' },
   ];
 
   const currentPath = location.pathname;
@@ -293,43 +281,6 @@ const InternalNav: React.FC = () => {
                   );
                 })}
 
-                {/* Mini Pages Dropdown */}
-                <div className="relative">
-                  <button
-                    onClick={() => setShowMiniDropdown(!showMiniDropdown)}
-                    className="px-2.5 py-1 rounded-full text-xs font-bold bg-white/10 hover:bg-white/25 text-gray-200 hover:text-white border border-white/15 flex items-center gap-1 cursor-pointer"
-                  >
-                    <span>עוד מיני-דפים</span>
-                    <ChevronDown className={`w-3 h-3 transition-transform ${showMiniDropdown ? 'rotate-180' : ''}`} />
-                  </button>
-
-                  {showMiniDropdown && (
-                    <div 
-                      className="absolute right-0 top-full mt-2 w-56 bg-white text-gray-800 rounded-2xl shadow-2xl border-2 border-brand-beige p-2 z-[10000] text-right animate-in fade-in"
-                      onMouseLeave={() => setShowMiniDropdown(false)}
-                    >
-                      <div className="text-[10px] font-black text-gray-400 px-2 py-1 uppercase border-b border-gray-100 mb-1">
-                        מיני-דפים עצמאיים:
-                      </div>
-                      {miniPages.map(page => (
-                        <NavLink
-                          key={page.path}
-                          to={page.path}
-                          onClick={() => setShowMiniDropdown(false)}
-                          className={({ isActive }) =>
-                            `block px-3 py-1.5 rounded-xl text-xs font-bold transition-colors ${
-                              isActive 
-                                ? 'bg-[#C56B3E] text-white font-black' 
-                                : 'text-gray-700 hover:bg-gray-100 hover:text-[#C56B3E]'
-                            }`
-                          }
-                        >
-                          {page.name}
-                        </NavLink>
-                      ))}
-                    </div>
-                  )}
-                </div>
               </div>
             </div>
 
@@ -354,10 +305,104 @@ const InternalNav: React.FC = () => {
 const ScrollToTop: React.FC = () => {
   const { pathname } = useLocation();
   React.useEffect(() => {
-    window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
+    try {
+      window.scrollTo(0, 0);
+    } catch {}
   }, [pathname]);
   return null;
 };
+
+const PageLoader: React.FC = () => (
+  <div
+    dir="rtl"
+    className="min-h-screen bg-[#F9F1EA] flex flex-col items-center justify-center p-6 text-center font-sans"
+  >
+    <div className="w-10 h-10 rounded-full border-4 border-[#982D49]/20 border-t-[#982D49] animate-spin mb-3" />
+    <p className="text-base font-bold text-[#982D49]">טוען את הדף...</p>
+  </div>
+);
+
+interface ErrorBoundaryState {
+  hasError: boolean;
+}
+
+class AppErrorBoundary extends React.Component<{ children: React.ReactNode }, ErrorBoundaryState> {
+  constructor(props: { children: React.ReactNode }) {
+    super(props);
+    this.state = { hasError: false };
+  }
+
+  static getDerivedStateFromError(): ErrorBoundaryState {
+    return { hasError: true };
+  }
+
+  componentDidCatch(error: unknown) {
+    console.warn('App render fallback triggered:', error);
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div
+          dir="rtl"
+          className="min-h-screen bg-[#F9F1EA] text-[#2C2422] flex items-center justify-center p-5 font-sans"
+        >
+          <div className="max-w-md w-full bg-white rounded-3xl p-6 sm:p-8 shadow-xl border border-[#D68B98]/35 text-center space-y-4">
+            <h1 className="text-2xl font-bold text-[#982D49]">רגע קטן...</h1>
+            <p className="text-base text-[#2C2422]/85 leading-relaxed">
+              משהו השתבש בטעינת הדף בדפדפן זה. ניתן לנסות לרענן או לפנות אלינו ישירות בוואטסאפ:
+            </p>
+            <button
+              type="button"
+              onClick={() => window.location.reload()}
+              className="w-full py-3.5 px-6 rounded-full bg-[#982D49] text-white font-bold text-base cursor-pointer"
+            >
+              טעינה מחדש של הדף
+            </button>
+            <div className="flex flex-col sm:flex-row gap-2.5 pt-2">
+              <a
+                href="https://wa.me/972508353731"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex-1 py-3 px-4 rounded-full bg-[#476653] text-white font-bold text-sm"
+              >
+                וואטסאפ לדלית (050-8353731)
+              </a>
+              <a
+                href="https://wa.me/972547458668"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex-1 py-3 px-4 rounded-full bg-[#476653] text-white font-bold text-sm"
+              >
+                וואטסאפ לאלסי (054-7458668)
+              </a>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    return this.props.children;
+  }
+}
+
+function safeDecode(str: string): string {
+  try {
+    return decodeURIComponent(str);
+  } catch {
+    return str;
+  }
+}
+
+function hasAheadOfYouIntent(rawPath: string, rawSearch: string, rawHash: string, rawHref: string): boolean {
+  const combined = [rawPath, rawSearch, rawHash, rawHref].map((v) => safeDecode(v || '').toLowerCase()).join(' ');
+  return (
+    combined.includes('ahead-of-you') ||
+    combined.includes('od-lefanayich') ||
+    combined.includes('od_lefanayich') ||
+    combined.includes('עוד-לפנייך')
+  );
+}
 
 const FallbackRoute: React.FC = () => {
   const location = useLocation();
@@ -396,6 +441,10 @@ const FallbackRoute: React.FC = () => {
     return <SoulTrainingPage />;
   }
 
+  if (hasAheadOfYouIntent(currentPath, currentSearch, rawHash, rawHref)) {
+    return <AheadOfYouMiniPage />;
+  }
+
   const isBenLvenMwmHost = typeof window !== 'undefined' && 
     window.location.hostname.toLowerCase().includes('ben-lven-mwm');
 
@@ -409,6 +458,9 @@ const FallbackRoute: React.FC = () => {
 const CLEAN_PATH_REDIRECTS = [
   '/p/ahead-of-you',
   '/ahead-of-you',
+  '/p/od-lefanayich',
+  '/od-lefanayich',
+  '/עוד-לפנייך',
   '/midlife-workshop',
   '/midlife-full',
   '/workshop',
@@ -451,8 +503,8 @@ const CLEAN_PATH_REDIRECTS = [
 function getCleanPathRedirectTarget(): string | null {
   if (typeof window === 'undefined') return null;
   const winHash = window.location.hash || '';
-  if (winHash && winHash !== '#' && winHash !== '#/') return null;
-  const rawPath = (window.location.pathname || '/').toLowerCase().replace(/\/+$/, '') || '/';
+  if (winHash && winHash !== '#' && winHash !== '#/' && winHash !== '#_=_') return null;
+  const rawPath = safeDecode(window.location.pathname || '/').toLowerCase().replace(/\/+$/, '') || '/';
   if (rawPath === '/' || rawPath === '/index.html') return null;
   for (const route of CLEAN_PATH_REDIRECTS) {
     if (rawPath === route || rawPath.startsWith(route + '/')) {
@@ -488,6 +540,10 @@ const RootPage: React.FC = () => {
 
     if (isSoulIntent) {
       return <SoulTrainingPage />;
+    }
+
+    if (hasAheadOfYouIntent(rawPath, rawSearch, rawHash, rawHref)) {
+      return <AheadOfYouMiniPage />;
     }
 
     // Avoid flashing MainWebsite while redirecting a clean URL like /ahead-of-you -> /#/ahead-of-you
@@ -543,6 +599,15 @@ const AppContent: React.FC = () => {
       return;
     }
 
+    if (
+      hasAheadOfYouIntent(rawPath, rawSearch, rawHash, rawHref) &&
+      !location.pathname.includes('ahead-of-you') &&
+      !location.pathname.includes('od-lefanayich')
+    ) {
+      navigate('/ahead-of-you', { replace: true });
+      return;
+    }
+
     const cleanTarget = getCleanPathRedirectTarget();
     if (cleanTarget && location.pathname === '/') {
       navigate(cleanTarget + (window.location.search || ''), { replace: true });
@@ -558,106 +623,115 @@ const AppContent: React.FC = () => {
       <ScrollToTop />
       <InternalNav />
       <FloatingReturnToWebsite />
-      <Routes>
-        {/* אתר הבית החדש של בין לבין - בית נשי לתוכן, חוויה ומפגש */}
-        <Route path="/" element={<RootPage />} />
-        <Route path="/home" element={<MainWebsite />} />
-        <Route path="/site" element={<MainWebsite />} />
-        <Route path="/website" element={<MainWebsite />} />
+      <Suspense fallback={<PageLoader />}>
+        <Routes>
+          {/* אתר הבית החדש של בין לבין - בית נשי לתוכן, חוויה ומפגש */}
+          <Route path="/" element={<RootPage />} />
+          <Route path="/home" element={<MainWebsite />} />
+          <Route path="/site" element={<MainWebsite />} />
+          <Route path="/website" element={<MainWebsite />} />
 
-        {/* דף הבית נחיתה - הדף הקודם שנשמר במלואו כפי שביקשה */}
-        <Route path="/home-landing" element={<BrandLandingPage />} />
-        <Route path="/brand-landing" element={<BrandLandingPage />} />
-        <Route path="/women-programs" element={<BrandLandingPage />} />
-        <Route path="/all-programs" element={<BrandLandingPage />} />
-        <Route path="/programs" element={<BrandLandingPage />} />
-        <Route path="/brand" element={<BrandLandingPage />} />
-        <Route path="/hub" element={<BrandLandingPage />} />
-        <Route path="/index.html" element={<RootPage />} />
-        
-        {/* Full Landing Page - סדנת אמצע החיים - סדנת הדגל של בין לבין */}
-        <Route path="/midlife-workshop" element={<LandingPage />} />
-        <Route path="/midlife-full" element={<LandingPage />} />
-        <Route path="/workshop" element={<LandingPage />} />
-        <Route path="/marketing" element={<MarketingPage />} />
-        <Route path="/midlife-landing" element={<MarketingPage />} />
-        
-        {/* אמצע החיים: אימון לנשמה - דף נחיתה ייעודי בשיתוף מכון הכושר של רעות */}
-        <Route path="/soul-training" element={<SoulTrainingPage />} />
-        <Route path="/midlife-soul" element={<SoulTrainingPage />} />
-        <Route path="/reut" element={<SoulTrainingPage />} />
-        <Route path="/soul" element={<SoulTrainingPage />} />
-        
-        {/* אמצע החיים: מרעיון לתנועה - דף נחיתה עצמאי */}
-        <Route path="/midlife-movement" element={<MidlifeMovementPage />} />
-        <Route path="/movement" element={<MidlifeMovementPage />} />
-        <Route path="/motion" element={<MidlifeMovementPage />} />
-        
-        {/* Independent Product Mini Landing Pages */}
-        <Route path="/p/alchemy" element={<Navigate to="/women-programs" replace />} />
-        <Route path="/alchemy" element={<Navigate to="/women-programs" replace />} />
-        <Route path="/p/midlife" element={<MidlifeMiniPage />} />
-        <Route path="/midlife" element={<MidlifeMiniPage />} />
-        <Route path="/p/up-to-180" element={<UpTo180MiniPage />} />
-        <Route path="/up-to-180" element={<UpTo180MiniPage />} />
-        <Route path="/p/highlights" element={<HighlightsMiniPage />} />
-        <Route path="/highlights" element={<HighlightsMiniPage />} />
-        <Route path="/p/the-tent" element={<TheTentMiniPage />} />
-        <Route path="/the-tent" element={<TheTentMiniPage />} />
-        <Route path="/p/ahead-of-you" element={<AheadOfYouMiniPage />} />
-        <Route path="/ahead-of-you" element={<AheadOfYouMiniPage />} />
-        <Route path="/p/flowtrips" element={<FlowTripsMiniPage />} />
-        <Route path="/flowtrips" element={<FlowTripsMiniPage />} />
-        <Route path="/p/flow-trips" element={<FlowTripsMiniPage />} />
-        <Route path="/flow-trips" element={<FlowTripsMiniPage />} />
+          {/* דף הבית נחיתה - הדף הקודם שנשמר במלואו כפי שביקשה */}
+          <Route path="/home-landing" element={<BrandLandingPage />} />
+          <Route path="/brand-landing" element={<BrandLandingPage />} />
+          <Route path="/women-programs" element={<BrandLandingPage />} />
+          <Route path="/all-programs" element={<BrandLandingPage />} />
+          <Route path="/programs" element={<BrandLandingPage />} />
+          <Route path="/brand" element={<BrandLandingPage />} />
+          <Route path="/hub" element={<BrandLandingPage />} />
+          <Route path="/index.html" element={<RootPage />} />
+          
+          {/* Full Landing Page - סדנת אמצע החיים - סדנת הדגל של בין לבין */}
+          <Route path="/midlife-workshop" element={<LandingPage />} />
+          <Route path="/midlife-full" element={<LandingPage />} />
+          <Route path="/workshop" element={<LandingPage />} />
+          <Route path="/marketing" element={<MarketingPage />} />
+          <Route path="/midlife-landing" element={<MarketingPage />} />
+          
+          {/* אמצע החיים: אימון לנשמה - דף נחיתה ייעודי בשיתוף מכון הכושר של רעות */}
+          <Route path="/soul-training" element={<SoulTrainingPage />} />
+          <Route path="/midlife-soul" element={<SoulTrainingPage />} />
+          <Route path="/reut" element={<SoulTrainingPage />} />
+          <Route path="/soul" element={<SoulTrainingPage />} />
+          
+          {/* אמצע החיים: מרעיון לתנועה - דף נחיתה עצמאי */}
+          <Route path="/midlife-movement" element={<MidlifeMovementPage />} />
+          <Route path="/movement" element={<MidlifeMovementPage />} />
+          <Route path="/motion" element={<MidlifeMovementPage />} />
+          
+          {/* Independent Product Mini Landing Pages */}
+          <Route path="/p/alchemy" element={<Navigate to="/women-programs" replace />} />
+          <Route path="/alchemy" element={<Navigate to="/women-programs" replace />} />
+          <Route path="/p/midlife" element={<MidlifeMiniPage />} />
+          <Route path="/midlife" element={<MidlifeMiniPage />} />
+          <Route path="/p/up-to-180" element={<UpTo180MiniPage />} />
+          <Route path="/up-to-180" element={<UpTo180MiniPage />} />
+          <Route path="/p/highlights" element={<HighlightsMiniPage />} />
+          <Route path="/highlights" element={<HighlightsMiniPage />} />
+          <Route path="/p/the-tent" element={<TheTentMiniPage />} />
+          <Route path="/the-tent" element={<TheTentMiniPage />} />
+          <Route path="/p/ahead-of-you" element={<AheadOfYouMiniPage />} />
+          <Route path="/p/ahead-of-you/*" element={<AheadOfYouMiniPage />} />
+          <Route path="/ahead-of-you" element={<AheadOfYouMiniPage />} />
+          <Route path="/ahead-of-you/*" element={<AheadOfYouMiniPage />} />
+          <Route path="/p/od-lefanayich" element={<AheadOfYouMiniPage />} />
+          <Route path="/od-lefanayich" element={<AheadOfYouMiniPage />} />
+          <Route path="/עוד-לפנייך" element={<AheadOfYouMiniPage />} />
+          <Route path="/p/flowtrips" element={<FlowTripsMiniPage />} />
+          <Route path="/flowtrips" element={<FlowTripsMiniPage />} />
+          <Route path="/p/flow-trips" element={<FlowTripsMiniPage />} />
+          <Route path="/flow-trips" element={<FlowTripsMiniPage />} />
 
-        {/* Central Management Workspace (Internal Operational Hub Only) */}
-        <Route path="/mini-admin" element={<MiniPagesManager />} />
-        <Route path="/mini-hub" element={<MiniPagesManager />} />
-        <Route path="/mini" element={<MiniPagesManager />} />
+          {/* Central Management Workspace (Internal Operational Hub Only) */}
+          <Route path="/mini-admin" element={<MiniPagesManager />} />
+          <Route path="/mini-hub" element={<MiniPagesManager />} />
+          <Route path="/mini" element={<MiniPagesManager />} />
 
-        {/* כוכב יאיר צור יגאל - כיצ"י MWM - פתוח וחופשי לכולם */}
-        <Route path="/mwm" element={<MwmPage />} />
-        <Route path="/ky-mwm" element={<MwmPage />} />
-        <Route path="/mwm-form" element={<MwmIntakeFormPage />} />
-        <Route path="/form" element={<MwmIntakeFormPage />} />
-        <Route path="/mwm-responses" element={<MwmResponsesPage />} />
-        <Route path="/ky-responses" element={<MwmResponsesPage />} />
+          {/* כוכב יאיר צור יגאל - כיצ"י MWM - פתוח וחופשי לכולם */}
+          <Route path="/mwm" element={<MwmPage />} />
+          <Route path="/ky-mwm" element={<MwmPage />} />
+          <Route path="/mwm-form" element={<MwmIntakeFormPage />} />
+          <Route path="/form" element={<MwmIntakeFormPage />} />
+          <Route path="/mwm-responses" element={<MwmResponsesPage />} />
+          <Route path="/ky-responses" element={<MwmResponsesPage />} />
 
-        {/* בין לבין - פניות התעניינות מהאתר הראשי */}
-        <Route path="/inquiries" element={<InquiriesResponsesPage />} />
-        <Route path="/responses" element={<InquiriesResponsesPage />} />
-        <Route path="/admin" element={<InquiriesResponsesPage />} />
-        
-        {/* בין לבין - ספר המתכונים - עצמאי לחלוטין וללא תלות בדף הנחיתה */}
-        <Route path="/recipes" element={<Recipes />} />
-        <Route path="/recipes/*" element={<Recipes />} />
-        <Route path="/recipe" element={<Recipes />} />
-        <Route path="/recipe/*" element={<Recipes />} />
-        <Route path="/cookbook" element={<Recipes />} />
-        <Route path="/cookbook/*" element={<Recipes />} />
-        <Route path="/book" element={<Recipes />} />
-        <Route path="/matkonim" element={<Recipes />} />
-        <Route path="/מתכונים" element={<Recipes />} />
-        <Route path="/מתכונים/*" element={<Recipes />} />
-        <Route path="/מתכון" element={<Recipes />} />
-        <Route path="/ספר-מתכונים" element={<Recipes />} />
+          {/* בין לבין - פניות התעניינות מהאתר הראשי */}
+          <Route path="/inquiries" element={<InquiriesResponsesPage />} />
+          <Route path="/responses" element={<InquiriesResponsesPage />} />
+          <Route path="/admin" element={<InquiriesResponsesPage />} />
+          
+          {/* בין לבין - ספר המתכונים - עצמאי לחלוטין וללא תלות בדף הנחיתה */}
+          <Route path="/recipes" element={<Recipes />} />
+          <Route path="/recipes/*" element={<Recipes />} />
+          <Route path="/recipe" element={<Recipes />} />
+          <Route path="/recipe/*" element={<Recipes />} />
+          <Route path="/cookbook" element={<Recipes />} />
+          <Route path="/cookbook/*" element={<Recipes />} />
+          <Route path="/book" element={<Recipes />} />
+          <Route path="/matkonim" element={<Recipes />} />
+          <Route path="/מתכונים" element={<Recipes />} />
+          <Route path="/מתכונים/*" element={<Recipes />} />
+          <Route path="/מתכון" element={<Recipes />} />
+          <Route path="/ספר-מתכונים" element={<Recipes />} />
 
-        <Route path="/landing" element={<BrandLandingPage />} />
-        <Route path="/part2" element={<PartTwo />} />
+          <Route path="/landing" element={<BrandLandingPage />} />
+          <Route path="/part2" element={<PartTwo />} />
 
-        {/* Fallback route - if any recipe intent is detected, render Recipes, else FallbackRoute */}
-        <Route path="*" element={<FallbackRoute />} />
-      </Routes>
+          {/* Fallback route - if any recipe intent is detected, render Recipes, else FallbackRoute */}
+          <Route path="*" element={<FallbackRoute />} />
+        </Routes>
+      </Suspense>
     </>
   );
 };
 
 const App: React.FC = () => {
   return (
-    <Router>
-      <AppContent />
-    </Router>
+    <AppErrorBoundary>
+      <Router>
+        <AppContent />
+      </Router>
+    </AppErrorBoundary>
   );
 };
 

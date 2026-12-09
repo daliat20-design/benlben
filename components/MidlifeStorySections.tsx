@@ -123,7 +123,7 @@ export const MidlifeBenefitsSection: React.FC = () => {
       <div className="max-w-5xl mx-auto">
         <div className="text-center mb-7 sm:mb-9">
           <h2 className="text-3xl sm:text-4xl font-black text-[#2D5043] tracking-tight">
-            אז מה את לוקחת ?
+            מה תרוויחי ?
           </h2>
           <div className="h-1 w-16 bg-[#C56B3E] mx-auto mt-3 rounded-full opacity-80" />
         </div>

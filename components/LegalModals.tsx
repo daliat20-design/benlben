@@ -48,7 +48,7 @@ const Modal: React.FC<ModalProps> = ({ isOpen, onClose, title, children }) => {
 export const LegalModals: React.FC<{ 
   activeModal: 'terms' | 'privacy' | null; 
   closeModal: () => void; 
-  variant?: 'default' | 'soul';
+  variant?: 'default' | 'soul' | 'ahead-of-you';
 }> = ({ activeModal, closeModal, variant = 'default' }) => {
   return (
     <>
@@ -58,7 +58,71 @@ export const LegalModals: React.FC<{
         onClose={closeModal} 
         title="תקנון התוכנית ותנאי הרשמה"
       >
-        {variant === 'soul' ? (
+        {variant === 'ahead-of-you' ? (
+          <div className="space-y-6">
+            <section>
+              <h3 className="text-xl font-black text-brand-orange mb-3">1. כללי</h3>
+              <p>התוכנית &quot;עוד לפנייך (60+)&quot; מופעלת על ידי &quot;בין לבין | מרחבים לנשים&quot; (דלית כורה ואלסי זיסלמן). ההרשמה וההשתתפות במפגשים מותנות בקריאת תקנון זה ואישורו.</p>
+            </section>
+
+            <section>
+              <h3 className="text-xl font-black text-brand-orange mb-3">2. מועדים ועלות הסדרה</h3>
+              <p>התוכנית כוללת סדרה של 4 מפגשים בכפר סבא בימי רביעי בשעות 19:00–22:00 בתאריכים: 13.1, 20.1, 27.1, 3.2. עלות ההשתתפות בסדרה המלאה: 600 ₪ בהרשמה אישית, או 550 ₪ לכל אחת בהרשמה עם חברה.</p>
+            </section>
+
+            <section>
+              <h3 className="text-xl font-black text-brand-orange mb-3">3. הרשמה ותשלום</h3>
+              <ul className="list-disc pr-5 space-y-2">
+                <li>ההרשמה היא לסדרה מלאה של ארבעה מפגשים.</li>
+                <li>מילוי טופס הפרטים כשלעצמו אינו משריין מקום; המקום משוריין רק לאחר השלמת התשלום בפייבוקס ואימותו.</li>
+                <li>יש להקפיד לרשום את השם בטופס ההרשמה ובפייבוקס באותה צורה כדי שניתן יהיה לשייך את התשלום.</li>
+              </ul>
+            </section>
+
+            <section>
+              <h3 className="text-xl font-black text-brand-orange mb-3">4. פתיחת הקבוצה והחזר מלא במקרה של אי־קיום</h3>
+              <p>פתיחת התוכנית מותנית בגיבוש קבוצה עם מספר מינימלי של נרשמות. <strong>במידה ולא תתגבש קבוצה עם מינימום נרשמות והמחזור לא ייפתח – הכסף יוחזר במלואו (100%).</strong> הודעה על אישור פתיחת הקבוצה תימסר עד שבוע לפני מועד הפתיחה (6.1).</p>
+            </section>
+
+            <section>
+              <h3 className="text-xl font-black text-brand-orange mb-3">5. מדיניות ביטולים והחלפות</h3>
+              <ul className="list-disc pr-5 space-y-2">
+                <li><strong>ביטול עד חודש לפני מועד הפתיחה (עד 13.12 כולל):</strong> החזר כספי מלא (100%).</li>
+                <li><strong>ביטול עד שבועיים לפני מועד הפתיחה (בין 14.12 ל־30.12 כולל):</strong> החזר של 50% מהתשלום.</li>
+                <li><strong>ביטול בשבועיים האחרונים שלפני הפתיחה (החל מ־31.12) או לאחר תחילת התוכנית:</strong> לא יינתן החזר כספי, בכפוף להוראות הדין.</li>
+                <li><strong>העברת מקום:</strong> בכל מקרה של ביטול, ובפרט בשבועיים האחרונים, ניתן להעביר את ההשתתפות בסדרה במלואה לחברה / למשתתפת אחרת (שאינה רשומה) בתיאום מראש מול צוות התוכנית.</li>
+                <li><strong>בהרשמה עם חברה (550 ₪ לכל אחת):</strong> אם אחת מהשתיים מבטלת והשנייה ממשיכה לבדה, ההשתתפות של הממשיכה תחושב לפי תעריף הרשמה אישית (600 ₪ – השלמת הפרש של 50 ₪), אלא אם תירשם חברה חלופית במקומה.</li>
+                <li><strong>מפגש בודד:</strong> לא יינתן החזר כספי או זיכוי בגין היעדרות ממפגש בודד.</li>
+              </ul>
+            </section>
+
+            <section>
+              <h3 className="text-xl font-black text-brand-orange mb-3">6. זכויות ביטול על פי חוק</h3>
+              <div className="space-y-2">
+                <p>תנאי הביטול כפופים לחוק הגנת הצרכן. בכל מקרה שבו עומדת למשתתפת זכות ביטול על פי חוק, יחולו הוראות החוק גם אם הן מיטיבות עמה ביחס לתנאים המפורטים לעיל.</p>
+                <p>בקשות ביטול יימסרו בכתב בוואטסאפ או במייל לצוות התוכנית.</p>
+              </div>
+            </section>
+
+            <section>
+              <h3 className="text-xl font-black text-brand-orange mb-3">7. שינויים בתוכנית</h3>
+              <p>הנהלת התוכנית שומרת לעצמה את הזכות לבצע התאמות במועדים, במיקום (באזור כפר סבא), בתכנים או בזהות המנחות במידת הצורך ובמקרים בלתי צפויים, תוך עדכון המשתתפות מראש ככל הניתן.</p>
+            </section>
+
+            <section>
+              <h3 className="text-xl font-black text-brand-orange mb-3">8. סודיות, כבוד הדדי וקניין רוחני</h3>
+              <ul className="list-disc pr-5 space-y-2">
+                <li>המפגשים מתקיימים במרחב נשי בטוח ומכבד — מה שנאמר בקבוצה נשאר בקבוצה, והמשתתפות מתחייבות לשמור על פרטיות חברות הקבוצה.</li>
+                <li>חל איסור מוחלט על הקלטה, צילום או הפצה של חומרי התוכן, המצגות והמפגשים ללא אישור מראש ובכתב מהנהלת &quot;בין לבין&quot;.</li>
+              </ul>
+            </section>
+
+            <section>
+              <h3 className="text-xl font-black text-brand-orange mb-3">9. אופי המפגשים</h3>
+              <p>התוכנית הינה סדרת מפגשי תוכן, היכרות והתפתחות אישית, ואינה מהווה טיפול רפואי, פסיכולוגי או ייעוץ מקצועי מכל סוג שהוא. ההשתתפות הינה באחריות המשתתפת בלבד.</p>
+            </section>
+          </div>
+        ) : variant === 'soul' ? (
           <div className="space-y-6">
             <section>
               <h3 className="text-xl font-black text-brand-orange mb-3">1. כללי ושיתוף הפעולה</h3>

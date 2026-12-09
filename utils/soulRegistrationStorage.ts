@@ -10,6 +10,14 @@ import {
 } from 'firebase/firestore';
 import { db, auth } from '../firebase';
 
+export type PaymentMethod = 'bit' | 'paybox';
+
+export function getSoulPaymentMethodLabel(method?: PaymentMethod | ''): string {
+  if (method === 'bit') return 'ביט';
+  if (method === 'paybox') return 'פייבוקס';
+  return '';
+}
+
 export interface SoulRegistration {
   id: string;
   fullName: string;
@@ -31,6 +39,7 @@ export interface SoulRegistration {
   stayInTouchConsent: boolean;
   paid?: boolean;
   paidAt?: string;
+  paymentMethod?: PaymentMethod | '';
   submittedAt: string;
   source: string;
 }
@@ -104,6 +113,7 @@ export async function saveSoulRegistration(
     stayInTouchConsent: Boolean(data.stayInTouchConsent),
     paid: Boolean(data.paid),
     ...(data.paidAt ? { paidAt: data.paidAt.slice(0, 100) } : {}),
+    ...(data.paymentMethod ? { paymentMethod: data.paymentMethod } : {}),
     submittedAt: data.submittedAt || new Date().toISOString(),
     source: (data.source || 'אמצע החיים - אימון לנשמה (רעות)').slice(0, 100),
   };
@@ -139,35 +149,44 @@ export async function saveSoulRegistration(
 
 export async function updateSoulRegistrationPayment(
   id: string,
-  paid: boolean
-): Promise<{ paid: boolean; paidAt: string }> {
+  paid: boolean,
+  paymentMethod?: PaymentMethod | ''
+): Promise<{ paid: boolean; paidAt: string; paymentMethod: PaymentMethod | '' }> {
   const paidAt = paid ? new Date().toISOString() : '';
+  const resolvedMethod: PaymentMethod | '' = paid ? (paymentMethod || '') : '';
   const current = getLocalSoulRegistrations();
   saveLocalSoulRegistrations(
-    current.map((item) => (item.id === id ? { ...item, paid, paidAt } : item))
+    current.map((item) =>
+      item.id === id ? { ...item, paid, paidAt, paymentMethod: resolvedMethod } : item
+    )
   );
 
   if (!id.startsWith('local_soul_')) {
     try {
-      await updateDoc(doc(db, 'soul_registrations', id), { paid, paidAt });
+      await updateDoc(doc(db, 'soul_registrations', id), {
+        paid,
+        paidAt,
+        paymentMethod: resolvedMethod,
+      });
     } catch (err) {
       logFirestoreError(err, OperationType.UPDATE, `soul_registrations/${id}`);
     }
   }
-  return { paid, paidAt };
+  return { paid, paidAt, paymentMethod: resolvedMethod };
 }
 
 export async function deleteSoulRegistration(id: string): Promise<boolean> {
-  const current = getLocalSoulRegistrations();
-  saveLocalSoulRegistrations(current.filter((item) => item.id !== id));
-
   if (!id.startsWith('local_soul_')) {
     try {
       await deleteDoc(doc(db, 'soul_registrations', id));
     } catch (err) {
       logFirestoreError(err, OperationType.DELETE, `soul_registrations/${id}`);
+      throw err;
     }
   }
+
+  const current = getLocalSoulRegistrations();
+  saveLocalSoulRegistrations(current.filter((item) => item.id !== id));
   return true;
 }
 

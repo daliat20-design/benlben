@@ -6,12 +6,16 @@ import {
   Trash2, Search, Copy, Check, Sparkles,
   Layers, Lock, KeyRound, AlertCircle, ArrowRight,
   ShieldCheck, RefreshCw, LogOut, CheckCircle2, Share2, Smartphone, X,
-  BarChart3, Eye, ChevronDown, ChevronUp, Globe, Clock, Monitor
+  BarChart3, Eye, ChevronDown, ChevronUp, Globe, Clock, Monitor, CreditCard, FileText
 } from 'lucide-react';
 import { ButterflyIcon } from '../components/Hero';
 import { 
   InquirySubmission, 
+  PaymentMethod,
+  getPaymentMethodLabel,
   subscribeToInquiries, 
+  updateInquiryPayment,
+  updateInquiryStatusNote,
   deleteInquiry 
 } from '../utils/inquiryStorage';
 import {
@@ -75,11 +79,16 @@ export const InquiriesResponsesPage: React.FC = () => {
   const [inquiries, setInquiries] = useState<InquirySubmission[]>([]);
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState('');
-  const [categoryFilter, setCategoryFilter] = useState<'all' | 'midlife' | 'general'>('all');
+  const [categoryFilter, setCategoryFilter] = useState<'all' | 'ahead-of-you' | 'midlife' | 'general' | 'paid'>('all');
   const [selectedInquiry, setSelectedInquiry] = useState<InquirySubmission | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [deletingId, setDeletingId] = useState<string | null>(null);
   const [deleteConfirmId, setDeleteConfirmId] = useState<string | null>(null);
+  const [updatingPaidId, setUpdatingPaidId] = useState<string | null>(null);
+  const [statusDrafts, setStatusDrafts] = useState<Record<string, string>>({});
+  const [savingStatusId, setSavingStatusId] = useState<string | null>(null);
+  const [savedStatusId, setSavedStatusId] = useState<string | null>(null);
+  const [statusSaveErrors, setStatusSaveErrors] = useState<Record<string, string>>({});
   const [isSigningInGoogle, setIsSigningInGoogle] = useState(false);
   const [copiedDirectLink, setCopiedDirectLink] = useState(false);
   const [showShareModal, setShowShareModal] = useState(false);
@@ -92,6 +101,9 @@ export const InquiriesResponsesPage: React.FC = () => {
   const [activeSection, setActiveSection] = useState<'inquiries' | 'soul'>('inquiries');
   const [isSelfExcluded, setIsSelfExcluded] = useState<boolean>(() => isSelfExcludedFromAnalytics());
   const visitLogsRef = useRef<HTMLDivElement>(null);
+  const inquiryDetailRef = useRef<HTMLDivElement>(null);
+  const statusNoteInputRef = useRef<HTMLTextAreaElement>(null);
+  const savingStatusSetRef = useRef<Set<string>>(new Set());
 
   const toggleSelfExclude = () => {
     const next = !isSelfExcluded;
@@ -266,26 +278,137 @@ export const InquiriesResponsesPage: React.FC = () => {
     }
   };
 
+  const handleSetInquiryPaid = async (
+    inq: InquirySubmission,
+    nextPaid: boolean,
+    method?: PaymentMethod | ''
+  ) => {
+    setUpdatingPaidId(inq.id);
+    try {
+      const resolvedMethod = nextPaid ? (method ?? inq.paymentMethod ?? '') : '';
+      const { paidAt, paymentMethod } = await updateInquiryPayment(inq.id, nextPaid, resolvedMethod);
+      setInquiries((prev) =>
+        prev.map((item) =>
+          item.id === inq.id ? { ...item, paid: nextPaid, paidAt, paymentMethod } : item
+        )
+      );
+      setSelectedInquiry((prev) =>
+        prev?.id === inq.id ? { ...prev, paid: nextPaid, paidAt, paymentMethod } : prev
+      );
+    } finally {
+      setUpdatingPaidId(null);
+    }
+  };
+
+  const handleSaveStatusNote = async (inq: InquirySubmission, overrideText?: string) => {
+    if (savingStatusSetRef.current.has(inq.id)) return;
+    const rawDraft =
+      overrideText !== undefined
+        ? overrideText
+        : statusDrafts[inq.id] !== undefined
+          ? statusDrafts[inq.id]
+          : inq.statusNote || '';
+    const nextText = rawDraft.trim();
+    const currentText = (inq.statusNote || '').trim();
+    if (nextText === currentText) return;
+
+    savingStatusSetRef.current.add(inq.id);
+    setSavingStatusId(inq.id);
+    setStatusSaveErrors((prev) => {
+      if (!prev[inq.id]) return prev;
+      const copy = { ...prev };
+      delete copy[inq.id];
+      return copy;
+    });
+
+    try {
+      const { statusNote, statusUpdatedAt, savedFirestore, errorMessage } =
+        await updateInquiryStatusNote(inq.id, nextText);
+
+      if (!savedFirestore) {
+        setStatusSaveErrors((prev) => ({
+          ...prev,
+          [inq.id]: `לא נשמר בענן (${errorMessage || 'שגיאת חיבור או הרשאה'}). נסי שוב.`,
+        }));
+        return;
+      }
+
+      setInquiries((prev) =>
+        prev.map((item) =>
+          item.id === inq.id ? { ...item, statusNote, statusUpdatedAt } : item
+        )
+      );
+      setSelectedInquiry((prev) =>
+        prev?.id === inq.id ? { ...prev, statusNote, statusUpdatedAt } : prev
+      );
+      setStatusDrafts((prev) => {
+        const copy = { ...prev };
+        delete copy[inq.id];
+        return copy;
+      });
+      setSavedStatusId(inq.id);
+      setTimeout(() => {
+        setSavedStatusId((prev) => (prev === inq.id ? null : prev));
+      }, 2500);
+    } finally {
+      savingStatusSetRef.current.delete(inq.id);
+      setSavingStatusId(null);
+    }
+  };
+
+  const handleSelectInquiry = (inq: InquirySubmission, focusStatus = false) => {
+    setSelectedInquiry(inq);
+    setTimeout(() => {
+      if (focusStatus) {
+        statusNoteInputRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        statusNoteInputRef.current?.focus();
+      } else if (typeof window !== 'undefined' && window.innerWidth < 1024) {
+        inquiryDetailRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }, 60);
+  };
+
   const copyInquiryDetails = (inq: InquirySubmission) => {
-    const text = `🌸 פניית התעניינות - בין לבין\nשם: ${inq.fullName}\nטלפון: ${inq.phone}\nאימייל: ${inq.email}\nתוכניות שמעניינות: ${(inq.programs || []).join(', ') || 'לא צוין'}\nכמה מילים: ${inq.notes || 'אין'}\nתאריך: ${new Date(inq.submittedAt).toLocaleDateString('he-IL')}`;
+    const paymentLabel = inq.paid
+      ? `שולם ✓${inq.paymentMethod ? ` (${getPaymentMethodLabel(inq.paymentMethod)})` : ''}`
+      : 'טרם שולם';
+    const text = `🌸 פניית התעניינות - בין לבין\nשם: ${inq.fullName}\nטלפון: ${inq.phone}\nאימייל: ${inq.email}\nסטטוס תשלום: ${paymentLabel}${inq.statusNote ? `\nסטטוס ההתעניינות: ${inq.statusNote}` : ''}\nתוכניות שמעניינות: ${(inq.programs || []).join(', ') || 'לא צוין'}\nכמה מילים: ${inq.notes || 'אין'}\nתאריך: ${new Date(inq.submittedAt).toLocaleDateString('he-IL')}`;
     navigator.clipboard.writeText(text);
     setCopiedId(inq.id);
     setTimeout(() => setCopiedId(null), 2500);
   };
 
-  const midlifeCount = inquiries.filter(
-    (inq) =>
+  const isAheadOfYouInquiry = (inq: InquirySubmission) =>
+    Boolean(
+      (inq.source && inq.source.includes('עוד לפנייך')) ||
+        (inq.programs && inq.programs.some((p) => p.includes('עוד לפנייך')))
+    );
+
+  const isMidlifeInquiry = (inq: InquirySubmission) =>
+    Boolean(
       (inq.source && inq.source.includes('אמצע החיים')) ||
-      (inq.programs && inq.programs.some((p) => p.includes('אמצע החיים')))
+        (inq.programs && inq.programs.some((p) => p.includes('אמצע החיים')))
+    );
+
+  const aheadOfYouCount = inquiries.filter(isAheadOfYouInquiry).length;
+  const midlifeCount = inquiries.filter(isMidlifeInquiry).length;
+  const paidInquiriesCount = inquiries.filter((inq) => Boolean(inq.paid)).length;
+  const generalCount = inquiries.filter(
+    (inq) => !isMidlifeInquiry(inq) && !isAheadOfYouInquiry(inq)
   ).length;
 
-  const filteredInquiries = inquiries.filter((inq) => {
-    const isMidlife =
-      (inq.source && inq.source.includes('אמצע החיים')) ||
-      (inq.programs && inq.programs.some((p) => p.includes('אמצע החיים')));
+  const activeSelectedInquiry = selectedInquiry
+    ? inquiries.find((item) => item.id === selectedInquiry.id) || selectedInquiry
+    : null;
 
+  const filteredInquiries = inquiries.filter((inq) => {
+    const isMidlife = isMidlifeInquiry(inq);
+    const isAhead = isAheadOfYouInquiry(inq);
+
+    if (categoryFilter === 'ahead-of-you' && !isAhead) return false;
     if (categoryFilter === 'midlife' && !isMidlife) return false;
-    if (categoryFilter === 'general' && isMidlife) return false;
+    if (categoryFilter === 'general' && (isMidlife || isAhead)) return false;
+    if (categoryFilter === 'paid' && !inq.paid) return false;
 
     if (!searchTerm.trim()) return true;
     const term = searchTerm.toLowerCase();
@@ -294,7 +417,8 @@ export const InquiriesResponsesPage: React.FC = () => {
       inq.phone.includes(term) ||
       inq.email.toLowerCase().includes(term) ||
       (inq.programs && inq.programs.some((p) => p.toLowerCase().includes(term))) ||
-      (inq.notes && inq.notes.toLowerCase().includes(term))
+      (inq.notes && inq.notes.toLowerCase().includes(term)) ||
+      (inq.statusNote && inq.statusNote.toLowerCase().includes(term))
     );
   });
 
@@ -594,8 +718,8 @@ export const InquiriesResponsesPage: React.FC = () => {
               </div>
             </div>
 
-            {/* Primary 3 Pages Highlight (Clickable to open hourly logs for each page) */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+            {/* Primary Pages Highlight (Clickable to open hourly logs for each page) */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
               {pageStats
                 .filter((s) => s.meta.isPrimary)
                 .map((stat) => {
@@ -937,6 +1061,18 @@ export const InquiriesResponsesPage: React.FC = () => {
           >
             כל הפניות ({inquiries.length})
           </button>
+
+          <button
+            onClick={() => setCategoryFilter('ahead-of-you')}
+            className={`px-4 py-2 rounded-full text-xs sm:text-sm font-black transition-all flex items-center gap-1.5 cursor-pointer ${
+              categoryFilter === 'ahead-of-you'
+                ? 'bg-[#982D49] text-white shadow-sm ring-2 ring-pink-200'
+                : 'bg-white text-[#982D49] border border-[#982D49]/30 hover:bg-[#FAF1F3]'
+            }`}
+          >
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>עוד לפנייך ({aheadOfYouCount})</span>
+          </button>
           
           <button
             onClick={() => setCategoryFilter('midlife')}
@@ -958,7 +1094,19 @@ export const InquiriesResponsesPage: React.FC = () => {
                 : 'bg-white text-gray-700 border border-brand-beige hover:bg-brand-cream'
             }`}
           >
-            פניות כלליות מהאתר ({inquiries.length - midlifeCount})
+            פניות כלליות מהאתר ({generalCount})
+          </button>
+
+          <button
+            onClick={() => setCategoryFilter('paid')}
+            className={`px-4 py-2 rounded-full text-xs sm:text-sm font-black transition-all flex items-center gap-1.5 cursor-pointer ${
+              categoryFilter === 'paid'
+                ? 'bg-emerald-600 text-white shadow-sm ring-2 ring-emerald-200'
+                : 'bg-emerald-50 text-emerald-800 border border-emerald-300 hover:bg-emerald-100'
+            }`}
+          >
+            <CreditCard className="w-3.5 h-3.5" />
+            <span>שילמו ({paidInquiriesCount})</span>
           </button>
         </div>
 
@@ -1004,7 +1152,7 @@ export const InquiriesResponsesPage: React.FC = () => {
                   <motion.div
                     key={inq.id}
                     layout
-                    onClick={() => setSelectedInquiry(inq)}
+                    onClick={() => handleSelectInquiry(inq)}
                     className={`bg-white p-4 sm:p-5 rounded-2xl border transition-all cursor-pointer shadow-xs hover:shadow-md ${
                       isSelected
                         ? 'border-brand-orange ring-2 ring-brand-orange/20'
@@ -1041,8 +1189,48 @@ export const InquiriesResponsesPage: React.FC = () => {
                         >
                           <Phone className="w-4 h-4" />
                         </a>
+
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setDeleteConfirmId((prev) => (prev === inq.id ? null : inq.id))
+                          }
+                          className="w-9 h-9 rounded-full bg-red-50 text-red-500 hover:bg-red-600 hover:text-white flex items-center justify-center transition-colors shadow-xs cursor-pointer"
+                          title="מחיקת פנייה"
+                          aria-label={`מחיקת ${inq.fullName}`}
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </button>
                       </div>
                     </div>
+
+                    {deleteConfirmId === inq.id && (
+                      <div
+                        onClick={(e) => e.stopPropagation()}
+                        className="mb-3 p-2.5 rounded-xl bg-red-50 border border-red-200 flex items-center justify-between gap-2 flex-wrap"
+                      >
+                        <span className="text-xs text-red-700 font-bold">
+                          בטוחה שברצונך למחוק את {inq.fullName}?
+                        </span>
+                        <div className="flex items-center gap-1.5">
+                          <button
+                            type="button"
+                            onClick={() => handleDelete(inq.id)}
+                            disabled={deletingId === inq.id}
+                            className="bg-red-600 hover:bg-red-700 disabled:opacity-60 text-white text-xs font-bold px-3 py-1 rounded-lg cursor-pointer"
+                          >
+                            {deletingId === inq.id ? 'מוחקת...' : 'כן, מחקי'}
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setDeleteConfirmId(null)}
+                            className="bg-white border border-gray-200 text-gray-700 text-xs font-bold px-3 py-1 rounded-lg cursor-pointer"
+                          >
+                            ביטול
+                          </button>
+                        </div>
+                      </div>
+                    )}
 
                     <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-gray-600 mb-3">
                       <span className="font-bold text-gray-800 font-mono">{inq.phone}</span>
@@ -1063,37 +1251,215 @@ export const InquiriesResponsesPage: React.FC = () => {
                       </div>
                     )}
 
+                    {/* Payment Status & Media (Bit / PayBox) Quick Toggle */}
+                    <div
+                      className="mt-2.5 pt-2.5 border-t border-brand-beige/60 flex flex-wrap items-center gap-1.5"
+                      onClick={(e) => e.stopPropagation()}
+                    >
+                      {inq.paid ? (
+                        <>
+                          <span className="inline-flex items-center gap-1 text-[11px] font-black px-2.5 py-1 rounded-full bg-emerald-600 text-white shadow-2xs">
+                            <CheckCircle2 className="w-3 h-3" />
+                            <span>
+                              שולם
+                              {inq.paymentMethod
+                                ? ` ב${getPaymentMethodLabel(inq.paymentMethod)}`
+                                : ''}{' '}
+                              ✓
+                            </span>
+                          </span>
+                          <button
+                            type="button"
+                            disabled={updatingPaidId === inq.id}
+                            onClick={() => handleSetInquiryPaid(inq, true, 'bit')}
+                            className={`text-[11px] font-black px-2.5 py-0.5 rounded-full border transition-all cursor-pointer ${
+                              inq.paymentMethod === 'bit'
+                                ? 'bg-cyan-600 text-white border-cyan-600'
+                                : 'bg-white text-cyan-800 border-cyan-200 hover:bg-cyan-50'
+                            }`}
+                          >
+                            ביט
+                          </button>
+                          <button
+                            type="button"
+                            disabled={updatingPaidId === inq.id}
+                            onClick={() => handleSetInquiryPaid(inq, true, 'paybox')}
+                            className={`text-[11px] font-black px-2.5 py-0.5 rounded-full border transition-all cursor-pointer ${
+                              inq.paymentMethod === 'paybox'
+                                ? 'bg-indigo-600 text-white border-indigo-600'
+                                : 'bg-white text-indigo-800 border-indigo-200 hover:bg-indigo-50'
+                            }`}
+                          >
+                            פייבוקס
+                          </button>
+                          <button
+                            type="button"
+                            disabled={updatingPaidId === inq.id}
+                            onClick={() => handleSetInquiryPaid(inq, false, '')}
+                            className="text-[11px] font-bold px-2 py-0.5 rounded-full text-gray-500 hover:text-red-600 hover:bg-red-50 transition-colors cursor-pointer mr-auto"
+                            title="ביטול סימון תשלום"
+                          >
+                            ביטול
+                          </button>
+                        </>
+                      ) : (
+                        <>
+                          <span className="text-[11px] font-bold text-gray-500 flex items-center gap-1">
+                            <CreditCard className="w-3 h-3 text-brand-orange" />
+                            <span>סימון תשלום:</span>
+                          </span>
+                          <button
+                            type="button"
+                            disabled={updatingPaidId === inq.id}
+                            onClick={() => handleSetInquiryPaid(inq, true, 'bit')}
+                            className="inline-flex items-center gap-1 text-[11px] font-black px-2.5 py-0.5 rounded-full border bg-cyan-50 text-cyan-800 border-cyan-300 hover:bg-cyan-600 hover:text-white hover:border-cyan-600 transition-all cursor-pointer"
+                          >
+                            <span>✓ שולם בביט</span>
+                          </button>
+                          <button
+                            type="button"
+                            disabled={updatingPaidId === inq.id}
+                            onClick={() => handleSetInquiryPaid(inq, true, 'paybox')}
+                            className="inline-flex items-center gap-1 text-[11px] font-black px-2.5 py-0.5 rounded-full border bg-indigo-50 text-indigo-800 border-indigo-300 hover:bg-indigo-600 hover:text-white hover:border-indigo-600 transition-all cursor-pointer"
+                          >
+                            <span>✓ שולם בפייבוקס</span>
+                          </button>
+                        </>
+                      )}
+                    </div>
+
                     {inq.notes && (
                       <p className="text-xs text-gray-500 mt-2 bg-brand-cream/30 p-2 rounded-lg line-clamp-2">
                         "{inq.notes}"
                       </p>
                     )}
+
+                    {/* Always-Visible Status Note Directly in Preview Card */}
+                    {(() => {
+                      const draftVal =
+                        statusDrafts[inq.id] !== undefined
+                          ? statusDrafts[inq.id]
+                          : inq.statusNote || '';
+                      const isDirty = draftVal.trim() !== (inq.statusNote || '').trim();
+                      const lineCount = Math.max(
+                        2,
+                        Math.min(5, Math.ceil((draftVal.length || 1) / 48) + (draftVal.split('\n').length - 1))
+                      );
+                      return (
+                        <div
+                          className="mt-2.5 p-3 rounded-xl bg-amber-50/70 border border-amber-200/90 space-y-2"
+                          onClick={(e) => e.stopPropagation()}
+                        >
+                          <div className="flex items-center justify-between gap-2 flex-wrap">
+                            <span className="text-xs font-black text-amber-900 flex items-center gap-1.5">
+                              <FileText className="w-3.5 h-3.5 text-brand-orange shrink-0" />
+                              <span>סטטוס ההתעניינות:</span>
+                            </span>
+                            {inq.statusUpdatedAt && (
+                              <span className="text-[10px] font-mono text-gray-500">
+                                עודכן:{' '}
+                                {new Date(inq.statusUpdatedAt).toLocaleString('he-IL', {
+                                  timeZone: 'Asia/Jerusalem',
+                                  day: '2-digit',
+                                  month: '2-digit',
+                                  hour: '2-digit',
+                                  minute: '2-digit',
+                                })}
+                              </span>
+                            )}
+                          </div>
+
+                          <textarea
+                            rows={lineCount}
+                            maxLength={2000}
+                            value={draftVal}
+                            onChange={(e) =>
+                              setStatusDrafts((prev) => ({
+                                ...prev,
+                                [inq.id]: e.target.value,
+                              }))
+                            }
+                            onBlur={() => {
+                              if (isDirty) handleSaveStatusNote(inq);
+                            }}
+                            placeholder="כתבי כאן כמה מילים על סטטוס ההתעניינות (נשמר אוטומטית ביציאה מהשדה או בלחיצה על שמירה)..."
+                            className="w-full rounded-lg border border-amber-200 bg-white px-3 py-2 text-xs sm:text-sm text-slate-900 focus:outline-none focus:border-brand-orange focus:ring-2 focus:ring-brand-orange/20 transition-all resize-y leading-relaxed"
+                          />
+
+                          <div className="flex items-center justify-between gap-2 flex-wrap">
+                            <div className="flex items-center gap-2">
+                              <button
+                                type="button"
+                                disabled={savingStatusId === inq.id || !isDirty}
+                                onClick={() => handleSaveStatusNote(inq)}
+                                className={`inline-flex items-center gap-1 text-[11px] font-black px-3 py-1 rounded-full transition-all cursor-pointer ${
+                                  isDirty
+                                    ? 'bg-brand-orange hover:bg-brand-green text-white shadow-xs'
+                                    : 'bg-brand-green/80 text-white opacity-60 cursor-not-allowed'
+                                }`}
+                              >
+                                <Check className="w-3 h-3" />
+                                <span>{savingStatusId === inq.id ? 'שומר...' : 'שמירת סטטוס'}</span>
+                              </button>
+
+                              {(inq.statusNote || draftVal) && (
+                                <button
+                                  type="button"
+                                  disabled={savingStatusId === inq.id}
+                                  onMouseDown={(e) => e.preventDefault()}
+                                  onClick={() => {
+                                    setStatusDrafts((prev) => ({ ...prev, [inq.id]: '' }));
+                                    handleSaveStatusNote(inq, '');
+                                  }}
+                                  className="text-[11px] font-bold text-gray-500 hover:text-red-600 px-2 py-0.5 rounded-full hover:bg-red-50 transition-colors cursor-pointer"
+                                >
+                                  ניקוי
+                                </button>
+                              )}
+                            </div>
+
+                            {savedStatusId === inq.id && (
+                              <span className="inline-flex items-center gap-1 text-[11px] font-black text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">
+                                <CheckCircle2 className="w-3 h-3" />
+                                <span>נשמר ✓</span>
+                              </span>
+                            )}
+                          </div>
+
+                          {statusSaveErrors[inq.id] && (
+                            <p className="text-[11px] font-bold text-red-700 bg-red-50 border border-red-200 rounded-lg px-2.5 py-1.5">
+                              {statusSaveErrors[inq.id]}
+                            </p>
+                          )}
+                        </div>
+                      );
+                    })()}
                   </motion.div>
                 );
               })}
             </div>
 
             {/* Inquiry Details Panel */}
-            <div className="lg:col-span-5">
-              {selectedInquiry ? (
+            <div ref={inquiryDetailRef} className="lg:col-span-5 scroll-mt-24">
+              {activeSelectedInquiry ? (
                 <div className="bg-white p-6 rounded-3xl border border-brand-beige shadow-sm sticky top-28 space-y-6">
                   <div className="flex items-start justify-between gap-3 border-b border-brand-beige pb-4">
                     <div>
                       <span className="text-[11px] font-bold text-brand-orange bg-brand-orange/10 px-2.5 py-0.5 rounded-full">
                         פרטי פנייה
                       </span>
-                      <h3 className="text-xl font-black text-brand-green mt-1">{selectedInquiry.fullName}</h3>
+                      <h3 className="text-xl font-black text-brand-green mt-1">{activeSelectedInquiry.fullName}</h3>
                       <p className="text-xs text-gray-400 font-mono">
-                        {new Date(selectedInquiry.submittedAt).toLocaleString('he-IL')}
+                        {new Date(activeSelectedInquiry.submittedAt).toLocaleString('he-IL')}
                       </p>
                     </div>
 
                     <button
-                      onClick={() => copyInquiryDetails(selectedInquiry)}
+                      onClick={() => copyInquiryDetails(activeSelectedInquiry)}
                       className="inline-flex items-center gap-1.5 text-xs font-bold text-gray-600 hover:text-brand-green bg-gray-100 hover:bg-gray-200 px-3 py-1.5 rounded-full transition-all cursor-pointer"
                       title="העתקת כל הפרטים"
                     >
-                      {copiedId === selectedInquiry.id ? (
+                      {copiedId === activeSelectedInquiry.id ? (
                         <>
                           <Check className="w-3.5 h-3.5 text-green-600" />
                           <span className="text-green-700 font-bold">הועתק!</span>
@@ -1110,8 +1476,8 @@ export const InquiriesResponsesPage: React.FC = () => {
                   {/* Actions Buttons */}
                   <div className="grid grid-cols-2 gap-3">
                     <a
-                      href={`https://api.whatsapp.com/send?phone=972${selectedInquiry.phone.replace(/\D/g, '').replace(/^0/, '')}&text=${encodeURIComponent(
-                        `היי ${selectedInquiry.fullName}, שמחנו מאוד שפנית והתעניינת בתוכניות של "בין לבין"! 🌸 איזה כיף, נשמח לתת לך את כל הפרטים.`
+                      href={`https://api.whatsapp.com/send?phone=972${activeSelectedInquiry.phone.replace(/\D/g, '').replace(/^0/, '')}&text=${encodeURIComponent(
+                        `היי ${activeSelectedInquiry.fullName}, שמחנו מאוד שפנית והתעניינת בתוכניות של "בין לבין"! 🌸 איזה כיף, נשמח לתת לך את כל הפרטים.`
                       )}`}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -1122,7 +1488,7 @@ export const InquiriesResponsesPage: React.FC = () => {
                     </a>
 
                     <a
-                      href={`tel:${selectedInquiry.phone}`}
+                      href={`tel:${activeSelectedInquiry.phone}`}
                       className="flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white py-3 px-4 rounded-xl font-black text-sm transition-all shadow-xs"
                     >
                       <Phone className="w-4 h-4" />
@@ -1130,29 +1496,227 @@ export const InquiriesResponsesPage: React.FC = () => {
                     </a>
                   </div>
 
+                  {/* Payment Tracking & Media Selector (Bit / PayBox) */}
+                  <div
+                    className={`p-4 rounded-2xl border-2 space-y-3 transition-all ${
+                      activeSelectedInquiry.paid
+                        ? 'bg-emerald-50/75 border-emerald-300'
+                        : 'bg-amber-50/60 border-amber-300'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-2 flex-wrap">
+                      <label className="flex items-center gap-2.5 cursor-pointer select-none">
+                        <input
+                          type="checkbox"
+                          checked={Boolean(activeSelectedInquiry.paid)}
+                          disabled={updatingPaidId === activeSelectedInquiry.id}
+                          onChange={(e) =>
+                            handleSetInquiryPaid(
+                              activeSelectedInquiry,
+                              e.target.checked,
+                              e.target.checked
+                                ? activeSelectedInquiry.paymentMethod || 'paybox'
+                                : ''
+                            )
+                          }
+                          className="w-5 h-5 rounded accent-emerald-600 cursor-pointer"
+                        />
+                        <span className="text-sm font-black text-slate-900">
+                          {activeSelectedInquiry.paid
+                            ? `שילמה ואושרה${
+                                activeSelectedInquiry.paymentMethod
+                                  ? ` (${getPaymentMethodLabel(activeSelectedInquiry.paymentMethod)})`
+                                  : ''
+                              }`
+                            : 'סמני ✓ לאחר קבלת תשלום'}
+                        </span>
+                      </label>
+
+                      {activeSelectedInquiry.paid && activeSelectedInquiry.paidAt && (
+                        <span className="text-[11px] font-mono text-emerald-700 font-bold">
+                          {new Date(activeSelectedInquiry.paidAt).toLocaleString('he-IL', {
+                            timeZone: 'Asia/Jerusalem',
+                            day: '2-digit',
+                            month: '2-digit',
+                            hour: '2-digit',
+                            minute: '2-digit',
+                          })}
+                        </span>
+                      )}
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <span className="text-xs font-bold text-gray-600 block">
+                        אמצעי תשלום (בחרי ביט או פייבוקס):
+                      </span>
+                      <div className="grid grid-cols-2 gap-2">
+                        <button
+                          type="button"
+                          disabled={updatingPaidId === activeSelectedInquiry.id}
+                          onClick={() => handleSetInquiryPaid(activeSelectedInquiry, true, 'bit')}
+                          className={`py-2.5 px-3 rounded-xl font-black text-xs sm:text-sm border transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+                            activeSelectedInquiry.paid && activeSelectedInquiry.paymentMethod === 'bit'
+                              ? 'bg-cyan-600 text-white border-cyan-600 shadow-sm ring-2 ring-cyan-200'
+                              : 'bg-white text-cyan-800 border-cyan-300 hover:bg-cyan-50'
+                          }`}
+                        >
+                          {activeSelectedInquiry.paid && activeSelectedInquiry.paymentMethod === 'bit' && (
+                            <Check className="w-4 h-4" />
+                          )}
+                          <span>ביט (Bit)</span>
+                        </button>
+
+                        <button
+                          type="button"
+                          disabled={updatingPaidId === activeSelectedInquiry.id}
+                          onClick={() =>
+                            handleSetInquiryPaid(activeSelectedInquiry, true, 'paybox')
+                          }
+                          className={`py-2.5 px-3 rounded-xl font-black text-xs sm:text-sm border transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+                            activeSelectedInquiry.paid &&
+                            activeSelectedInquiry.paymentMethod === 'paybox'
+                              ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm ring-2 ring-indigo-200'
+                              : 'bg-white text-indigo-800 border-indigo-300 hover:bg-indigo-50'
+                          }`}
+                        >
+                          {activeSelectedInquiry.paid &&
+                            activeSelectedInquiry.paymentMethod === 'paybox' && (
+                              <Check className="w-4 h-4" />
+                            )}
+                          <span>פייבוקס (PayBox)</span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Inquiry Follow-up Status Note Editor */}
+                  {(() => {
+                    const detailDraft =
+                      statusDrafts[activeSelectedInquiry.id] !== undefined
+                        ? statusDrafts[activeSelectedInquiry.id]
+                        : activeSelectedInquiry.statusNote || '';
+                    const isDetailDirty =
+                      detailDraft.trim() !== (activeSelectedInquiry.statusNote || '').trim();
+                    return (
+                      <div className="p-4 rounded-2xl border border-amber-300/80 bg-amber-50/40 space-y-2.5">
+                        <div className="flex items-center justify-between gap-2 flex-wrap">
+                          <label
+                            htmlFor="inquiry-status-note-input"
+                            className="text-xs sm:text-sm font-black text-brand-green flex items-center gap-1.5"
+                          >
+                            <FileText className="w-4 h-4 text-brand-orange" />
+                            <span>סטטוס ההתעניינות</span>
+                          </label>
+                          {activeSelectedInquiry.statusUpdatedAt && (
+                            <span className="text-[11px] font-mono text-gray-500">
+                              עודכן:{' '}
+                              {new Date(activeSelectedInquiry.statusUpdatedAt).toLocaleString('he-IL', {
+                                timeZone: 'Asia/Jerusalem',
+                                day: '2-digit',
+                                month: '2-digit',
+                                hour: '2-digit',
+                                minute: '2-digit',
+                              })}
+                            </span>
+                          )}
+                        </div>
+
+                        <textarea
+                          id="inquiry-status-note-input"
+                          ref={statusNoteInputRef}
+                          rows={3}
+                          maxLength={2000}
+                          value={detailDraft}
+                          onChange={(e) =>
+                            setStatusDrafts((prev) => ({
+                              ...prev,
+                              [activeSelectedInquiry.id]: e.target.value,
+                            }))
+                          }
+                          onBlur={() => {
+                            if (isDetailDirty) handleSaveStatusNote(activeSelectedInquiry);
+                          }}
+                          placeholder="כתבי כאן כמה מילים על סטטוס ההתעניינות (לדוגמה: דיברנו בטלפון, רוצה להצטרף לסדנה הבאה, מתלבטת לגבי השעה...)"
+                          className="w-full rounded-xl border border-brand-beige bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-brand-orange focus:ring-2 focus:ring-brand-orange/20 transition-all resize-y leading-relaxed"
+                        />
+
+                        <div className="flex items-center justify-between gap-2 flex-wrap">
+                          <div className="flex items-center gap-2">
+                            <button
+                              type="button"
+                              disabled={savingStatusId === activeSelectedInquiry.id || !isDetailDirty}
+                              onClick={() => handleSaveStatusNote(activeSelectedInquiry)}
+                              className="inline-flex items-center gap-1.5 bg-brand-green hover:bg-brand-orange disabled:opacity-50 disabled:cursor-not-allowed text-white text-xs font-black px-4 py-2 rounded-full transition-all cursor-pointer shadow-xs"
+                            >
+                              {savingStatusId === activeSelectedInquiry.id ? (
+                                <span>שומר...</span>
+                              ) : (
+                                <>
+                                  <Check className="w-3.5 h-3.5" />
+                                  <span>שמירת סטטוס</span>
+                                </>
+                              )}
+                            </button>
+
+                            {(activeSelectedInquiry.statusNote || detailDraft) && (
+                              <button
+                                type="button"
+                                disabled={savingStatusId === activeSelectedInquiry.id}
+                                onMouseDown={(e) => e.preventDefault()}
+                                onClick={() => {
+                                  setStatusDrafts((prev) => ({
+                                    ...prev,
+                                    [activeSelectedInquiry.id]: '',
+                                  }));
+                                  handleSaveStatusNote(activeSelectedInquiry, '');
+                                }}
+                                className="text-xs font-bold text-gray-500 hover:text-red-600 px-2.5 py-1.5 rounded-full hover:bg-red-50 transition-colors cursor-pointer"
+                              >
+                                מחיקת הערה
+                              </button>
+                            )}
+                          </div>
+
+                          {savedStatusId === activeSelectedInquiry.id && (
+                            <span className="inline-flex items-center gap-1 text-xs font-black text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full">
+                              <CheckCircle2 className="w-3.5 h-3.5" />
+                              <span>הסטטוס נשמר ✓</span>
+                            </span>
+                          )}
+                        </div>
+
+                        {statusSaveErrors[activeSelectedInquiry.id] && (
+                          <p className="text-xs font-bold text-red-700 bg-red-50 border border-red-200 rounded-xl px-3 py-2">
+                            {statusSaveErrors[activeSelectedInquiry.id]}
+                          </p>
+                        )}
+                      </div>
+                    );
+                  })()}
+
                   {/* Info details */}
                   <div className="space-y-4 text-sm">
                     <div className="bg-brand-cream/30 p-3.5 rounded-2xl border border-brand-beige/60">
                       <span className="text-xs text-gray-500 block mb-0.5">מספר טלפון</span>
-                      <a href={`tel:${selectedInquiry.phone}`} className="font-mono font-bold text-base text-brand-green">
-                        {selectedInquiry.phone}
+                      <a href={`tel:${activeSelectedInquiry.phone}`} className="font-mono font-bold text-base text-brand-green">
+                        {activeSelectedInquiry.phone}
                       </a>
                     </div>
 
-                    {selectedInquiry.email && (
+                    {activeSelectedInquiry.email && (
                       <div className="bg-brand-cream/30 p-3.5 rounded-2xl border border-brand-beige/60">
                         <span className="text-xs text-gray-500 block mb-0.5">כתובת אימייל</span>
-                        <a href={`mailto:${selectedInquiry.email}`} className="font-mono text-sm text-brand-green hover:underline">
-                          {selectedInquiry.email}
+                        <a href={`mailto:${activeSelectedInquiry.email}`} className="font-mono text-sm text-brand-green hover:underline">
+                          {activeSelectedInquiry.email}
                         </a>
                       </div>
                     )}
 
-                    {selectedInquiry.programs && selectedInquiry.programs.length > 0 && (
+                    {activeSelectedInquiry.programs && activeSelectedInquiry.programs.length > 0 && (
                       <div className="bg-brand-cream/30 p-3.5 rounded-2xl border border-brand-beige/60">
                         <span className="text-xs text-gray-500 block mb-2 font-bold">תוכניות שמעניינות אותה:</span>
                         <div className="flex flex-wrap gap-2">
-                          {selectedInquiry.programs.map((p, i) => (
+                          {activeSelectedInquiry.programs.map((p, i) => (
                             <span
                               key={i}
                               className="bg-brand-orange/15 text-brand-orange border border-brand-orange/30 text-xs font-black px-3 py-1 rounded-full"
@@ -1164,22 +1728,22 @@ export const InquiriesResponsesPage: React.FC = () => {
                       </div>
                     )}
 
-                    {selectedInquiry.notes && (
+                    {activeSelectedInquiry.notes && (
                       <div className="bg-brand-cream/30 p-3.5 rounded-2xl border border-brand-beige/60">
                         <span className="text-xs text-gray-500 block mb-1 font-bold">כמה מילים נוספות:</span>
-                        <p className="text-gray-700 leading-relaxed whitespace-pre-wrap">{selectedInquiry.notes}</p>
+                        <p className="text-gray-700 leading-relaxed whitespace-pre-wrap">{activeSelectedInquiry.notes}</p>
                       </div>
                     )}
                   </div>
 
                   {/* Delete button */}
                   <div className="pt-4 border-t border-brand-beige flex justify-end">
-                    {deleteConfirmId === selectedInquiry.id ? (
+                    {deleteConfirmId === activeSelectedInquiry.id ? (
                       <div className="flex items-center gap-2">
                         <span className="text-xs text-red-600 font-bold">בטוחה שברצונך למחוק?</span>
                         <button
-                          onClick={() => handleDelete(selectedInquiry.id)}
-                          disabled={deletingId === selectedInquiry.id}
+                          onClick={() => handleDelete(activeSelectedInquiry.id)}
+                          disabled={deletingId === activeSelectedInquiry.id}
                           className="bg-red-600 hover:bg-red-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg"
                         >
                           כן, מחקי
@@ -1193,7 +1757,7 @@ export const InquiriesResponsesPage: React.FC = () => {
                       </div>
                     ) : (
                       <button
-                        onClick={() => setDeleteConfirmId(selectedInquiry.id)}
+                        onClick={() => setDeleteConfirmId(activeSelectedInquiry.id)}
                         className="text-xs text-red-500 hover:text-red-700 flex items-center gap-1 font-bold cursor-pointer"
                       >
                         <Trash2 className="w-3.5 h-3.5" />

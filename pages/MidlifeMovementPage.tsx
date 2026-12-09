@@ -36,7 +36,9 @@ export const MidlifeMovementPage: React.FC = () => {
 
   useEffect(() => {
     document.title = "אמצע החיים | מרעיון לתנועה";
-    window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
+    try {
+      window.scrollTo(0, 0);
+    } catch {}
   }, []);
 
   const nextPhoto = () => {

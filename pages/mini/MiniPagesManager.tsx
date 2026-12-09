@@ -48,6 +48,7 @@ export const MiniPagesManager: React.FC = () => {
   const getPublicUrl = (item: ProductMeta) => {
     if (item.externalUrl) return item.externalUrl;
     const base = isLocalOrCustom ? origin : PUBLIC_APP_BASE;
+    if (item.id === 'ahead-of-you') return `${base}/?p=ahead-of-you`;
     return item.slug === '/' ? `${base}/` : `${base}/#${item.slug}`;
   };
 

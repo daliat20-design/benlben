@@ -66,6 +66,7 @@ export const TRACKED_PAGES: TrackedPageMeta[] = [
     title: 'אימון לנשמה (רעות)',
     subtitle: 'אמצע החיים × מכון הכושר',
     routePath: '/reut',
+    isPrimary: true,
     accentColor: '#0E7490',
   },
   {

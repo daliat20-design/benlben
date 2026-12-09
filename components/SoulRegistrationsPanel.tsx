@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import {
   Users,
   Phone,
@@ -20,6 +20,8 @@ import {
 } from 'lucide-react';
 import {
   SoulRegistration,
+  PaymentMethod,
+  getSoulPaymentMethodLabel,
   deleteSoulRegistration,
   updateSoulRegistrationPayment,
 } from '../utils/soulRegistrationStorage';
@@ -76,7 +78,9 @@ export const SoulRegistrationsPanel: React.FC<SoulRegistrationsPanelProps> = ({
   const [copiedSheetsTable, setCopiedSheetsTable] = useState(false);
   const [deleteConfirmId, setDeleteConfirmId] = useState<string | null>(null);
   const [deletingId, setDeletingId] = useState<string | null>(null);
+  const [deleteError, setDeleteError] = useState<string | null>(null);
   const [updatingPaidId, setUpdatingPaidId] = useState<string | null>(null);
+  const detailPanelRef = useRef<HTMLDivElement>(null);
 
   const paidCount = registrations.filter((r) => Boolean(r.paid)).length;
   const photoYesCount = registrations.filter((r) => r.photoConsent).length;
@@ -113,7 +117,8 @@ export const SoulRegistrationsPanel: React.FC<SoulRegistrationsPanelProps> = ({
       '13. אישור תקנון ותנאי הרשמה',
       '14. אישור צילום ופרסום',
       '15. הסכמה להישאר בקשר (עדכונים)',
-      'סטטוס תשלום (פייבוקס)',
+      'סטטוס תשלום',
+      'אמצעי תשלום (ביט / פייבוקס)',
       'תאריך אישור תשלום',
     ];
 
@@ -172,6 +177,7 @@ export const SoulRegistrationsPanel: React.FC<SoulRegistrationsPanelProps> = ({
         r.photoConsent ? 'מאשרת צילום ופרסום' : 'איני מאשרת צילום ופרסום',
         r.stayInTouchConsent ? 'כן, אשמח לעדכונים' : 'לא מעוניינת בעדכונים',
         r.paid ? 'שולם ✓' : 'ממתין לתשלום',
+        r.paid ? getSoulPaymentMethodLabel(r.paymentMethod) || 'לא צוין' : '',
         paidDtStr,
       ];
     });
@@ -218,21 +224,43 @@ export const SoulRegistrationsPanel: React.FC<SoulRegistrationsPanelProps> = ({
 
   const handleDelete = async (id: string) => {
     setDeletingId(id);
+    setDeleteError(null);
     try {
       await deleteSoulRegistration(id);
       if (selectedReg?.id === id) setSelectedReg(null);
       setDeleteConfirmId(null);
+    } catch (err) {
+      console.error('Error deleting soul registration:', err);
+      setDeleteError('לא ניתן למחוק כרגע מהשרת. נסי לרענן את הדף ולנסות שוב.');
     } finally {
       setDeletingId(null);
     }
   };
 
-  const handleSetPaid = async (reg: SoulRegistration, nextPaid: boolean) => {
+  const handleSelectReg = (reg: SoulRegistration) => {
+    setSelectedReg(reg);
+    if (typeof window !== 'undefined' && window.innerWidth < 1024) {
+      setTimeout(() => {
+        detailPanelRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 60);
+    }
+  };
+
+  const handleSetPaid = async (
+    reg: SoulRegistration,
+    nextPaid: boolean,
+    method?: PaymentMethod | ''
+  ) => {
     setUpdatingPaidId(reg.id);
     try {
-      const { paidAt } = await updateSoulRegistrationPayment(reg.id, nextPaid);
+      const resolvedMethod = nextPaid ? (method ?? reg.paymentMethod ?? '') : '';
+      const { paidAt, paymentMethod } = await updateSoulRegistrationPayment(
+        reg.id,
+        nextPaid,
+        resolvedMethod
+      );
       setSelectedReg((prev) =>
-        prev?.id === reg.id ? { ...prev, paid: nextPaid, paidAt } : prev
+        prev?.id === reg.id ? { ...prev, paid: nextPaid, paidAt, paymentMethod } : prev
       );
     } finally {
       setUpdatingPaidId(null);
@@ -252,9 +280,12 @@ export const SoulRegistrationsPanel: React.FC<SoulRegistrationsPanelProps> = ({
   };
 
   const copyAllDetails = (reg: SoulRegistration) => {
+    const paymentLabel = reg.paid
+      ? `שולם ושוריין ✓${reg.paymentMethod ? ` (${getSoulPaymentMethodLabel(reg.paymentMethod)})` : ''}`
+      : 'ממתין לתשלום';
     const text = [
       `🌸 הרשמה לאימון לנשמה - ${reg.fullName}`,
-      `סטטוס תשלום: ${reg.paid ? 'שולם ושוריין ✓' : 'ממתין לתשלום'}`,
+      `סטטוס תשלום: ${paymentLabel}`,
       `טלפון: ${reg.phone} | אימייל: ${reg.email} | גיל: ${reg.age}`,
       `מצב משפחתי: ${reg.maritalStatus}`,
       `גילאי ילדים: ${(reg.childrenAges || []).join(', ')}`,
@@ -333,16 +364,24 @@ export const SoulRegistrationsPanel: React.FC<SoulRegistrationsPanelProps> = ({
         </div>
       </div>
 
-      {/* Search */}
-      <div className="relative max-w-md">
-        <input
-          type="text"
-          value={searchTerm}
-          onChange={(e) => setSearchTerm(e.target.value)}
-          placeholder="חיפוש נרשמת לפי שם, טלפון, נושא או תשובה..."
-          className="w-full pr-10 pl-4 py-2.5 rounded-full border border-brand-beige bg-white text-sm focus:outline-none focus:border-[#0E7490] text-right shadow-2xs"
-        />
-        <Search className="w-4 h-4 text-gray-400 absolute right-3.5 top-1/2 -translate-y-1/2" />
+      {/* Search & Error Banner */}
+      <div className="space-y-3">
+        <div className="relative max-w-md">
+          <input
+            type="text"
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+            placeholder="חיפוש נרשמת לפי שם, טלפון, נושא או תשובה..."
+            className="w-full pr-10 pl-4 py-2.5 rounded-full border border-brand-beige bg-white text-sm focus:outline-none focus:border-[#0E7490] text-right shadow-2xs"
+          />
+          <Search className="w-4 h-4 text-gray-400 absolute right-3.5 top-1/2 -translate-y-1/2" />
+        </div>
+
+        {deleteError && (
+          <div className="bg-red-50 border border-red-200 text-red-700 text-xs sm:text-sm font-bold px-4 py-2.5 rounded-2xl">
+            {deleteError}
+          </div>
+        )}
       </div>
 
       {/* Content */}
@@ -375,7 +414,7 @@ export const SoulRegistrationsPanel: React.FC<SoulRegistrationsPanelProps> = ({
               return (
                 <div
                   key={reg.id}
-                  onClick={() => setSelectedReg(reg)}
+                  onClick={() => handleSelectReg(reg)}
                   className={`bg-white p-4 sm:p-5 rounded-2xl border transition-all cursor-pointer shadow-xs hover:shadow-md ${
                     isSelected
                       ? 'border-[#0E7490] ring-2 ring-[#0E7490]/20'
@@ -415,8 +454,47 @@ export const SoulRegistrationsPanel: React.FC<SoulRegistrationsPanelProps> = ({
                       >
                         <Phone className="w-4 h-4" />
                       </a>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setDeleteConfirmId((prev) => (prev === reg.id ? null : reg.id))
+                        }
+                        className="w-9 h-9 rounded-full bg-red-50 text-red-500 hover:bg-red-600 hover:text-white flex items-center justify-center transition-colors shadow-xs cursor-pointer"
+                        title="מחיקת נרשמת"
+                        aria-label={`מחיקת ${reg.fullName}`}
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
                     </div>
                   </div>
+
+                  {deleteConfirmId === reg.id && (
+                    <div
+                      onClick={(e) => e.stopPropagation()}
+                      className="mb-3 p-2.5 rounded-xl bg-red-50 border border-red-200 flex items-center justify-between gap-2 flex-wrap"
+                    >
+                      <span className="text-xs text-red-700 font-bold">
+                        למחוק את {reg.fullName} מרשימת הנרשמות?
+                      </span>
+                      <div className="flex items-center gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => handleDelete(reg.id)}
+                          disabled={deletingId === reg.id}
+                          className="bg-red-600 hover:bg-red-700 disabled:opacity-60 text-white text-xs font-bold px-3 py-1 rounded-lg cursor-pointer"
+                        >
+                          {deletingId === reg.id ? 'מוחקת...' : 'כן, מחקי'}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setDeleteConfirmId(null)}
+                          className="bg-white border border-gray-200 text-gray-700 text-xs font-bold px-3 py-1 rounded-lg cursor-pointer"
+                        >
+                          ביטול
+                        </button>
+                      </div>
+                    </div>
+                  )}
 
                   <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-gray-600 mb-2.5">
                     <span className="font-bold text-gray-800 font-mono">{reg.phone}</span>
@@ -429,28 +507,69 @@ export const SoulRegistrationsPanel: React.FC<SoulRegistrationsPanelProps> = ({
                     onClick={(e) => e.stopPropagation()}
                   >
                     {reg.paid ? (
-                      <button
-                        type="button"
-                        onClick={() => handleSetPaid(reg, false)}
-                        disabled={updatingPaidId === reg.id}
-                        title="לחצי לביטול סימון תשלום"
-                        className="inline-flex items-center gap-1 text-[11px] font-black px-2.5 py-0.5 rounded-full border bg-emerald-600 text-white border-emerald-600 hover:bg-emerald-700 transition-colors cursor-pointer"
-                      >
-                        <Check className="w-3 h-3" />
-                        <span>שולם ושוריין ✓</span>
-                      </button>
+                      <>
+                        <button
+                          type="button"
+                          onClick={() => handleSetPaid(reg, false, '')}
+                          disabled={updatingPaidId === reg.id}
+                          title="לחצי לביטול סימון תשלום"
+                          className="inline-flex items-center gap-1 text-[11px] font-black px-2.5 py-0.5 rounded-full border bg-emerald-600 text-white border-emerald-600 hover:bg-emerald-700 transition-colors cursor-pointer"
+                        >
+                          <Check className="w-3 h-3" />
+                          <span>
+                            שולם
+                            {reg.paymentMethod
+                              ? ` ב${getSoulPaymentMethodLabel(reg.paymentMethod)}`
+                              : ' ושוריין'}{' '}
+                            ✓
+                          </span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleSetPaid(reg, true, 'bit')}
+                          disabled={updatingPaidId === reg.id}
+                          className={`text-[11px] font-black px-2 py-0.5 rounded-full border transition-colors cursor-pointer ${
+                            reg.paymentMethod === 'bit'
+                              ? 'bg-cyan-600 text-white border-cyan-600'
+                              : 'bg-white text-cyan-800 border-cyan-200 hover:bg-cyan-50'
+                          }`}
+                        >
+                          ביט
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleSetPaid(reg, true, 'paybox')}
+                          disabled={updatingPaidId === reg.id}
+                          className={`text-[11px] font-black px-2 py-0.5 rounded-full border transition-colors cursor-pointer ${
+                            reg.paymentMethod === 'paybox'
+                              ? 'bg-indigo-600 text-white border-indigo-600'
+                              : 'bg-white text-indigo-800 border-indigo-200 hover:bg-indigo-50'
+                          }`}
+                        >
+                          פייבוקס
+                        </button>
+                      </>
                     ) : (
-                      <a
-                        href={buildPaymentWhatsAppUrl(reg)}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={() => handleSetPaid(reg, true)}
-                        className="inline-flex items-center gap-1 text-[11px] font-black px-2.5 py-0.5 rounded-full border bg-amber-50 text-amber-900 border-amber-300 hover:bg-emerald-600 hover:text-white hover:border-emerald-600 transition-all cursor-pointer shadow-2xs"
-                        title="לחיצה מסמנת ✓ שולם ופותחת הודעת אישור תשלום ושריון מקום בווטסאפ"
-                      >
-                        <CheckCircle2 className="w-3 h-3" />
-                        <span>סמני ✓ שולם + שלחי ווטסאפ</span>
-                      </a>
+                      <>
+                        <button
+                          type="button"
+                          onClick={() => handleSetPaid(reg, true, 'bit')}
+                          disabled={updatingPaidId === reg.id}
+                          className="inline-flex items-center gap-1 text-[11px] font-black px-2.5 py-0.5 rounded-full border bg-cyan-50 text-cyan-900 border-cyan-300 hover:bg-cyan-600 hover:text-white hover:border-cyan-600 transition-all cursor-pointer"
+                        >
+                          <CheckCircle2 className="w-3 h-3" />
+                          <span>שולם בביט</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleSetPaid(reg, true, 'paybox')}
+                          disabled={updatingPaidId === reg.id}
+                          className="inline-flex items-center gap-1 text-[11px] font-black px-2.5 py-0.5 rounded-full border bg-indigo-50 text-indigo-900 border-indigo-300 hover:bg-indigo-600 hover:text-white hover:border-indigo-600 transition-all cursor-pointer"
+                        >
+                          <CheckCircle2 className="w-3 h-3" />
+                          <span>שולם בפייבוקס</span>
+                        </button>
+                      </>
                     )}
 
                     <span
@@ -488,7 +607,7 @@ export const SoulRegistrationsPanel: React.FC<SoulRegistrationsPanelProps> = ({
           </div>
 
           {/* Detail Panel */}
-          <div className="lg:col-span-6">
+          <div ref={detailPanelRef} className="lg:col-span-6 scroll-mt-24">
             {selectedReg ? (
               <div className="bg-white p-6 rounded-3xl border border-[#0E7490]/25 shadow-sm sticky top-24 space-y-5">
                 <div className="flex items-start justify-between gap-3 border-b border-brand-beige pb-4">
@@ -539,13 +658,23 @@ export const SoulRegistrationsPanel: React.FC<SoulRegistrationsPanelProps> = ({
                         type="checkbox"
                         checked={Boolean(selectedReg.paid)}
                         disabled={updatingPaidId === selectedReg.id}
-                        onChange={(e) => handleSetPaid(selectedReg, e.target.checked)}
+                        onChange={(e) =>
+                          handleSetPaid(
+                            selectedReg,
+                            e.target.checked,
+                            e.target.checked ? selectedReg.paymentMethod || 'paybox' : ''
+                          )
+                        }
                         className="w-5 h-5 rounded accent-emerald-600 cursor-pointer"
                       />
                       <span className="text-sm font-black text-slate-900">
                         {selectedReg.paid
-                          ? `תשלום אושר ומקום שוריין עבור ${selectedReg.fullName}`
-                          : 'סמני ✓ לאחר קבלת תשלום בפייבוקס'}
+                          ? `תשלום אושר ומקום שוריין עבור ${selectedReg.fullName}${
+                              selectedReg.paymentMethod
+                                ? ` (${getSoulPaymentMethodLabel(selectedReg.paymentMethod)})`
+                                : ''
+                            }`
+                          : 'סמני ✓ לאחר קבלת תשלום'}
                       </span>
                     </label>
                     {selectedReg.paid && selectedReg.paidAt && (
@@ -561,13 +690,59 @@ export const SoulRegistrationsPanel: React.FC<SoulRegistrationsPanelProps> = ({
                     )}
                   </div>
 
+                  {/* Bit / PayBox Media Selector */}
+                  <div className="space-y-1.5">
+                    <span className="text-xs font-bold text-slate-600 block">
+                      אמצעי תשלום (בחרי ביט או פייבוקס):
+                    </span>
+                    <div className="grid grid-cols-2 gap-2">
+                      <button
+                        type="button"
+                        disabled={updatingPaidId === selectedReg.id}
+                        onClick={() => handleSetPaid(selectedReg, true, 'bit')}
+                        className={`py-2 px-3 rounded-xl font-black text-xs sm:text-sm border transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+                          selectedReg.paid && selectedReg.paymentMethod === 'bit'
+                            ? 'bg-cyan-600 text-white border-cyan-600 shadow-sm ring-2 ring-cyan-200'
+                            : 'bg-white text-cyan-800 border-cyan-300 hover:bg-cyan-50'
+                        }`}
+                      >
+                        {selectedReg.paid && selectedReg.paymentMethod === 'bit' && (
+                          <Check className="w-4 h-4" />
+                        )}
+                        <span>ביט (Bit)</span>
+                      </button>
+
+                      <button
+                        type="button"
+                        disabled={updatingPaidId === selectedReg.id}
+                        onClick={() => handleSetPaid(selectedReg, true, 'paybox')}
+                        className={`py-2 px-3 rounded-xl font-black text-xs sm:text-sm border transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+                          selectedReg.paid && selectedReg.paymentMethod === 'paybox'
+                            ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm ring-2 ring-indigo-200'
+                            : 'bg-white text-indigo-800 border-indigo-300 hover:bg-indigo-50'
+                        }`}
+                      >
+                        {selectedReg.paid && selectedReg.paymentMethod === 'paybox' && (
+                          <Check className="w-4 h-4" />
+                        )}
+                        <span>פייבוקס (PayBox)</span>
+                      </button>
+                    </div>
+                  </div>
+
                   <div className="flex flex-wrap items-center gap-2">
                     <a
                       href={buildPaymentWhatsAppUrl(selectedReg)}
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={() => {
-                        if (!selectedReg.paid) handleSetPaid(selectedReg, true);
+                        if (!selectedReg.paid) {
+                          handleSetPaid(
+                            selectedReg,
+                            true,
+                            selectedReg.paymentMethod || 'paybox'
+                          );
+                        }
                       }}
                       className="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-black px-4 py-2.5 rounded-full shadow-xs transition-all"
                     >

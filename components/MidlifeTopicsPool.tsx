@@ -108,7 +108,7 @@ export const MidlifeTopicsPool: React.FC = () => {
             על מה נדבר?
           </h2>
           <p className="text-base sm:text-lg font-bold text-[#2D5043] leading-relaxed">
-            נושאים שנוגעים בגוף, ביחסים, בבחירות ובהזדמנויות שמביא איתו אמצע החיים.
+            נושאים שנוגעים בגוף, ביחסים, בבחירות ובהזדמנויות שמביא איתו גיל המעבר.
           </p>
           <p className="text-base sm:text-lg font-black text-[#2D5043] bg-[#EBF4EE] border border-[#2D5043]/25 rounded-2xl px-5 py-3 inline-block leading-relaxed">
             התכנים המקצועיים מלווים בכלים מעולם ה־NLP ובהתנסויות חווייתיות.

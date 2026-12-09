@@ -43,6 +43,11 @@
         "email": { "type": "string", "description": "Email address", "maxLength": 150 },
         "programs": { "type": "array", "description": "Selected programs of interest" },
         "notes": { "type": "string", "description": "Optional notes or message", "maxLength": 2000 },
+        "paid": { "type": "boolean", "description": "Whether payment was verified by admin" },
+        "paidAt": { "type": "string", "description": "ISO timestamp when payment was recorded", "maxLength": 100 },
+        "paymentMethod": { "type": "string", "enum": ["bit", "paybox", ""], "description": "Payment media used (Bit or PayBox)", "maxLength": 20 },
+        "statusNote": { "type": "string", "description": "Follow-up status notes written by admin for the inquiry", "maxLength": 2000 },
+        "statusUpdatedAt": { "type": "string", "description": "ISO timestamp when statusNote was last updated", "maxLength": 100 },
         "submittedAt": { "type": "string", "description": "ISO timestamp of submission" },
         "source": { "type": "string", "description": "Originating page or CTA", "maxLength": 100 }
       },
@@ -96,8 +101,9 @@
         "termsAccepted": { "type": "boolean" },
         "photoConsent": { "type": "boolean" },
         "stayInTouchConsent": { "type": "boolean" },
-        "paid": { "type": "boolean", "description": "Whether PayBox payment was verified by admin" },
+        "paid": { "type": "boolean", "description": "Whether payment was verified by admin" },
         "paidAt": { "type": "string", "maxLength": 100 },
+        "paymentMethod": { "type": "string", "enum": ["bit", "paybox", ""], "description": "Payment media used (Bit or PayBox)", "maxLength": 20 },
         "submittedAt": { "type": "string", "maxLength": 100 },
         "source": { "type": "string", "maxLength": 100 }
       },

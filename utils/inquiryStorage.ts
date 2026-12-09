@@ -1,5 +1,13 @@
-import { collection, addDoc, onSnapshot, deleteDoc, doc, query, orderBy } from 'firebase/firestore';
-import { db } from '../firebase';
+import { collection, addDoc, onSnapshot, deleteDoc, updateDoc, doc, query, orderBy } from 'firebase/firestore';
+import { db, auth } from '../firebase';
+
+export type PaymentMethod = 'bit' | 'paybox';
+
+export function getPaymentMethodLabel(method?: PaymentMethod | ''): string {
+  if (method === 'bit') return 'ביט';
+  if (method === 'paybox') return 'פייבוקס';
+  return '';
+}
 
 export interface InquirySubmission {
   id: string;
@@ -8,6 +16,11 @@ export interface InquirySubmission {
   email: string;
   programs: string[];
   notes?: string;
+  paid?: boolean;
+  paidAt?: string;
+  paymentMethod?: PaymentMethod | '';
+  statusNote?: string;
+  statusUpdatedAt?: string;
   submittedAt: string;
   source?: string;
   audienceType?: 'private' | 'organization';
@@ -16,6 +29,28 @@ export interface InquirySubmission {
 }
 
 const LOCAL_STORAGE_KEY = 'bein_levein_interest_inquiries_cache';
+
+enum OperationType {
+  CREATE = 'create',
+  UPDATE = 'update',
+  DELETE = 'delete',
+  LIST = 'list',
+  GET = 'get',
+}
+
+function logFirestoreInquiryError(error: unknown, operationType: OperationType, path: string | null) {
+  const errInfo = {
+    error: error instanceof Error ? error.message : String(error),
+    authInfo: {
+      userId: auth.currentUser?.uid ?? null,
+      email: auth.currentUser?.email ?? null,
+      emailVerified: auth.currentUser?.emailVerified ?? null,
+    },
+    operationType,
+    path,
+  };
+  console.warn('Firestore Inquiry Error:', JSON.stringify(errInfo));
+}
 
 export function getLocalInquiries(): InquirySubmission[] {
   try {
@@ -43,6 +78,9 @@ export async function saveInquiry(
   const newInquiry: InquirySubmission = {
     id: localId,
     ...data,
+    paid: Boolean(data.paid),
+    paymentMethod: data.paymentMethod || '',
+    statusNote: data.statusNote || '',
     submittedAt: data.submittedAt || new Date().toISOString(),
   };
 
@@ -61,6 +99,10 @@ export async function saveInquiry(
       email: (data.email || '').trim() || 'לא הוזן',
       programs: data.programs || [],
       notes: data.notes || '',
+      paid: Boolean(data.paid),
+      ...(data.paidAt ? { paidAt: data.paidAt } : {}),
+      paymentMethod: data.paymentMethod || '',
+      statusNote: data.statusNote || '',
       submittedAt: newInquiry.submittedAt,
       source: data.source || 'website',
       audienceType: data.audienceType || 'private',
@@ -76,10 +118,80 @@ export async function saveInquiry(
     );
     saveLocalInquiries(updated);
   } catch (err: any) {
-    console.warn('Firestore inquiry write warning (local backup preserved):', err?.message || err);
+    logFirestoreInquiryError(err, OperationType.CREATE, 'inquiries');
   }
 
   return { id: finalId, savedLocally: true, savedFirestore: firestoreSaved };
+}
+
+export async function updateInquiryPayment(
+  id: string,
+  paid: boolean,
+  paymentMethod?: PaymentMethod | ''
+): Promise<{ paid: boolean; paidAt: string; paymentMethod: PaymentMethod | '' }> {
+  const paidAt = paid ? new Date().toISOString() : '';
+  const resolvedMethod: PaymentMethod | '' = paid ? (paymentMethod || '') : '';
+
+  const current = getLocalInquiries();
+  saveLocalInquiries(
+    current.map((item) =>
+      item.id === id ? { ...item, paid, paidAt, paymentMethod: resolvedMethod } : item
+    )
+  );
+
+  if (!id.startsWith('local_inq_')) {
+    try {
+      await updateDoc(doc(db, 'inquiries', id), {
+        paid,
+        paidAt,
+        paymentMethod: resolvedMethod,
+      });
+    } catch (err: any) {
+      logFirestoreInquiryError(err, OperationType.UPDATE, `inquiries/${id}`);
+    }
+  }
+
+  return { paid, paidAt, paymentMethod: resolvedMethod };
+}
+
+export async function updateInquiryStatusNote(
+  id: string,
+  statusNote: string
+): Promise<{
+  statusNote: string;
+  statusUpdatedAt: string;
+  savedFirestore: boolean;
+  errorMessage?: string;
+}> {
+  const cleanNote = statusNote.trim().slice(0, 2000);
+  const statusUpdatedAt = cleanNote ? new Date().toISOString() : '';
+
+  let savedFirestore = false;
+  let errorMessage: string | undefined;
+
+  if (!id.startsWith('local_inq_')) {
+    try {
+      await updateDoc(doc(db, 'inquiries', id), {
+        statusNote: cleanNote,
+        statusUpdatedAt,
+      });
+      savedFirestore = true;
+    } catch (err: any) {
+      logFirestoreInquiryError(err, OperationType.UPDATE, `inquiries/${id}`);
+      errorMessage = err instanceof Error ? err.message : String(err);
+    }
+  } else {
+    savedFirestore = true;
+  }
+
+  const current = getLocalInquiries();
+  saveLocalInquiries(
+    current.map((item) =>
+      item.id === id ? { ...item, statusNote: cleanNote, statusUpdatedAt } : item
+    )
+  );
+
+  return { statusNote: cleanNote, statusUpdatedAt, savedFirestore, errorMessage };
 }
 
 export async function deleteInquiry(id: string): Promise<boolean> {
@@ -93,7 +205,7 @@ export async function deleteInquiry(id: string): Promise<boolean> {
     try {
       await deleteDoc(doc(db, 'inquiries', id));
     } catch (err: any) {
-      console.warn('Firestore inquiry delete warning:', err?.message || err);
+      logFirestoreInquiryError(err, OperationType.DELETE, `inquiries/${id}`);
     }
   }
 

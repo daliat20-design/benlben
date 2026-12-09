@@ -8,10 +8,14 @@ import {
   ChevronLeft,
   Menu,
   Share2,
+  CreditCard,
+  ExternalLink,
 } from 'lucide-react';
 import { WhatsAppIcon } from '../../components/WhatsAppIcon';
 import { LegalModals } from '../../components/LegalModals';
 import { saveInquiry } from '../../utils/inquiryStorage';
+
+const AHEAD_OF_YOU_PAYBOX_URL = 'https://3ydbh.app.link/LYbvi7tJF8b?_p=c21534dc901c65f4e0038bfd';
 
 // Program Contacts
 const CONTACTS = {
@@ -35,37 +39,31 @@ const CONTACTS = {
   },
 };
 
-// 5 Sessions Data
+// 4 Sessions Data (unnumbered, without dates)
 const SESSIONS = [
   {
-    tabLabel: '1. הגוף והבריאות',
-    title: 'הגוף שלנו, הבריאות ואיכות החיים',
+    topicLabel: 'חשיבה והרגלים',
+    title: 'המוח שלי פתוח להצעות',
     description:
-      'מה משתנה בגוף עם השנים? נדבר על בריאות, חיוניות ותנועה, ועל מה שיכול לעזור לנו להמשיך להרגיש טוב וליהנות מהחיים.',
+      '״זה לא בשבילי״, ״ככה אני״. כמה פעמים אמרנו את המשפטים האלה עוד לפני שבכלל ניסינו? מפגש על הרגלים שהתקבעו, דפוסי חשיבה והאפשרויות שנפתחות כשאנחנו מרשות לעצמנו לחשוב אחרת.',
   },
   {
-    tabLabel: '2. המשפחה והיחסים',
-    title: 'המשפחה שלנו והיחסים שמשתנים',
+    topicLabel: 'חברות וקשרים',
+    title: 'יש מקום לעוד חברה',
     description:
-      'הילדים גדלים, לפעמים יש נכדים והתפקידים שלנו משתנים. איך מוצאים את האיזון בין להיות שם בשביל כולם לבין להיות קשובה גם לעצמך?',
+      'פעם הכרנו אנשים חדשים כמעט בלי להתאמץ, דרך העבודה, הילדים והמסגרות שבהן היינו. איך יוצרות היום הזדמנויות להיכרויות חדשות, מטפחות חברויות קיימות ובונות מעגל חברתי שנעים לנו להיות חלק ממנו?',
   },
   {
-    tabLabel: '3. הזמן והבחירות',
-    title: 'הזמן שלי והבחירות שלי',
+    topicLabel: 'זהות ופרק חדש',
+    title: 'הגרסה הבאה שלי',
     description:
-      'כשהקצב משתנה ונפתחות אפשרויות חדשות, איך בוחרים מה מתאים לנו? נדבר על עצמאות, זמן אישי והחופש לעצב את היום־יום שלנו.',
+      'במשך שנים מילאנו לא מעט תפקידים, כאמהות, כבנות זוג, כנשות מקצוע. כשהתפקידים האלה משתנים, נפתחת הזדמנות מעניינת לשאול: מה הייתי בוחרת לעשות היום אילו התחלתי דווקא ממה שמתחשק לי?',
   },
   {
-    tabLabel: '4. חברות וקשרים',
-    title: 'חברות וקשרים משמעותיים',
+    topicLabel: 'מפגש סיום בהפתעה',
+    title: 'הפעם תני לנו להפתיע אותך',
     description:
-      'איך שומרים על חברויות לאורך השנים, יוצרים קשרים חדשים ומטפחים מעגלים חברתיים שמעניקים לנו תחושת שייכות?',
-  },
-  {
-    tabLabel: '5. סקרנות והתחדשות',
-    title: 'סקרנות, התחדשות וכל מה שעוד אפשר',
-    description:
-      'על למידה, תחומי עניין, עשייה והתנסויות חדשות. כי גם אחרי כל מה שכבר חווינו, תמיד אפשר לגלות משהו חדש.',
+      'מפגש סיום חגיגי, חווייתי ומלא בהומור. את הפרטים נשמור כהפתעה. דבר אחד אנחנו כן מוכנות לגלות: זו חוויה שלא כדאי לך לפספס.',
   },
 ];
 
@@ -137,43 +135,24 @@ const TESTIMONIALS = [
   },
 ];
 
-// Shared Benefits (4 items)
-const WHAT_YOU_GET = [
-  {
-    title: 'ידע שעושה סדר',
-    description:
-      'מפגשים עם נשות מקצוע מנוסות, מידע רלוונטי ונקודות מבט חדשות על נושאים שנוגעים לחיים שלך היום.',
-  },
-  {
-    title: 'כלים והתנסויות לחיים עצמם',
-    description:
-      'כלים מעשיים, התנסויות חווייתיות וחומרי תוכן שנבחרו במיוחד למשתתפות.',
-  },
-  {
-    title: 'חיבור, שיח וחברותא טובה',
-    description:
-      'מרחב נשי לשיחה פתוחה, היכרות עם נשים חדשות, שיתוף, הקשבה וצחוק משותף.',
-  },
-  {
-    title: 'חוויה מוקפדת ומפנקת',
-    description:
-      'חמישה מפגשים בני שעתיים וחצי עד שלוש שעות, הנחיה וליווי לאורך התוכנית, כיבוד ואירוח, הפתעות קטנות וקבוצת וואטסאפ מלווה.',
-  },
+// Additional Envelope Details (only items not mentioned earlier)
+const ENVELOPE_EXTRAS = [
+  'חומרי תוכן אישיים לקחת הביתה.',
+  'הנחיה וליווי לאורך כל ארבעת המפגשים.',
+  'כיבוד קל ושתייה באווירה נעימה.',
+  'מחוות אישיות והפתעות קטנות שילוו אותך לאורך התוכנית וגם אחריה.',
+  'קבוצת וואטסאפ לשמירה על הקשר גם בין המפגשים.',
 ];
 
 // Kfar Saba Form Registration Options
 const REGISTRATION_OPTIONS = [
   {
     id: 'reg_personal',
-    label: 'הרשמה אישית | 750 ₪',
+    label: 'הרשמה אישית | 600 ₪',
   },
   {
     id: 'reg_friend',
-    label: 'הרשמה יחד עם חברה | 710 ₪ לכל אחת, עד 31.12.26',
-  },
-  {
-    id: 'reg_undecided',
-    label: 'עדיין מתלבטת',
+    label: 'הרשמה עם חברה | 550 ₪ לכל אחת',
   },
 ];
 
@@ -192,10 +171,10 @@ const ShareButton: React.FC<{
     typeof window !== 'undefined' &&
     !window.location.hostname.includes('ais-dev') &&
     !window.location.hostname.includes('localhost')
-      ? `${window.location.origin}/#/ahead-of-you`
-      : `${publicBase}/#/ahead-of-you`;
+      ? `${window.location.origin}/?p=ahead-of-you`
+      : `${publicBase}/?p=ahead-of-you`;
 
-  const shareText = `היי, נתקלתי ב״עוד לפנייך״, תוכנית לנשים 60+ מבית בין לבין, וחשבתי עלייך. חמישה מפגשים של תוכן, חוויה וחברותא טובה. בהרשמה משותפת עד 31.12 יש גם מחיר מיוחד ומפגש בונוס במתנה. שווה להציץ!\n\n${shareUrl}`;
+  const shareText = `היי, נתקלתי ב״עוד לפנייך״, תוכנית לנשים 60+ מבית בין לבין, וחשבתי עלייך. 4 מפגשים של תוכן, מעגלי שיח, כלי NLP יישומיים וחברותא טובה, ומחיר מיוחד בהרשמה עם חברה (550 ₪ לכל אחת). שווה להציץ!\n\n${shareUrl}`;
   const whatsappUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(shareText)}`;
 
   const handleShare = async () => {
@@ -203,7 +182,7 @@ const ShareButton: React.FC<{
       try {
         await navigator.share({
           title: 'עוֹד לְפָנַיִךְ | תוכנית לנשים 60+ מבית בין לבין',
-          text: 'היי, נתקלתי ב״עוד לפנייך״, תוכנית לנשים 60+ מבית בין לבין, וחשבתי עלייך. חמישה מפגשים של תוכן, חוויה וחברותא טובה. בהרשמה משותפת עד 31.12 יש גם מחיר מיוחד ומפגש בונוס במתנה. שווה להציץ!',
+          text: 'היי, נתקלתי ב״עוד לפנייך״, תוכנית לנשים 60+ מבית בין לבין, וחשבתי עלייך. 4 מפגשים של תוכן, מעגלי שיח, כלי NLP יישומיים וחברותא טובה, ומחיר מיוחד בהרשמה עם חברה (550 ₪ לכל אחת). שווה להציץ!',
           url: shareUrl,
         });
         return;
@@ -219,11 +198,37 @@ const ShareButton: React.FC<{
 
   const copyToClipboard = async () => {
     try {
-      await navigator.clipboard.writeText(shareUrl);
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        await navigator.clipboard.writeText(shareUrl);
+      } else {
+        const textarea = document.createElement('textarea');
+        textarea.value = shareUrl;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+      }
       setCopied(true);
       setTimeout(() => setCopied(false), 2200);
     } catch {
-      // fallback ignored
+      try {
+        const textarea = document.createElement('textarea');
+        textarea.value = shareUrl;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+        setCopied(true);
+        setTimeout(() => setCopied(false), 2200);
+      } catch {
+        // fallback ignored
+      }
     }
   };
 
@@ -276,7 +281,7 @@ const ShareButton: React.FC<{
             </div>
 
             <p className="text-sm sm:text-base text-[#2C2422]/90 leading-relaxed">
-              שלחי לחברה קישור ישיר לתוכנית ״עוד לפנייך״. בהרשמה משותפת עד 31.12.26 שתיכן נהנות מהמחיר המיוחד וממפגש בונוס במתנה.
+              שלחי לחברה קישור ישיר לתוכנית ״עוד לפנייך״. בהרשמה עם חברה המחיר הוא 550 ₪ לכל אחת.
             </p>
 
             <div className="space-y-2.5 pt-1">
@@ -309,23 +314,22 @@ const ShareButton: React.FC<{
 export const AheadOfYouMiniPage: React.FC<{ embedded?: boolean; id?: string }> = ({
   embedded = false,
 }) => {
-  const [selectedPlan, setSelectedPlan] = useState<string>('הרשמה אישית | 750 ₪');
-  const [audienceOption, setAudienceOption] = useState<'sharon' | 'national' | null>(null);
+  const [selectedPlan, setSelectedPlan] = useState<string>('הרשמה אישית | 600 ₪');
   const [isFormOpen, setIsFormOpen] = useState<boolean>(false);
   const [showPricingWaOptions, setShowPricingWaOptions] = useState<boolean>(false);
 
-  const sharonPanelRef = useRef<HTMLDivElement>(null);
-  const nationalFormRef = useRef<HTMLElement>(null);
   const kfarSabaFormRef = useRef<HTMLElement>(null);
 
   // Main Kfar Saba registration form fields
   const [fullName, setFullName] = useState('');
+  const [friendName, setFriendName] = useState('');
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
   const [consentUpdates, setConsentUpdates] = useState(true);
   const [formErrors, setFormErrors] = useState<{
     fullName?: string;
+    friendName?: string;
     phone?: string;
     email?: string;
   }>({});
@@ -334,24 +338,10 @@ export const AheadOfYouMiniPage: React.FC<{ embedded?: boolean; id?: string }> =
   const [submittedLead, setSubmittedLead] = useState<{
     fullName: string;
     selectedPlan: string;
+    friendName?: string;
   } | null>(null);
 
-  // National / locality inquiry form fields
-  const [nationalName, setNationalName] = useState('');
-  const [nationalPhone, setNationalPhone] = useState('');
-  const [nationalTown, setNationalTown] = useState('');
-  const [nationalHosting, setNationalHosting] = useState('');
-  const [nationalErrors, setNationalErrors] = useState<{
-    name?: string;
-    phone?: string;
-    town?: string;
-  }>({});
-  const [isNationalSubmitting, setIsNationalSubmitting] = useState(false);
-  const [isNationalSubmitted, setIsNationalSubmitted] = useState(false);
-  const [submittedNationalLead, setSubmittedNationalLead] = useState<{
-    name: string;
-    town: string;
-  } | null>(null);
+  const isFriendPlan = selectedPlan === 'הרשמה עם חברה | 550 ₪ לכל אחת';
 
   // Floating WhatsApp widget open state
   const [isWaWidgetOpen, setIsWaWidgetOpen] = useState(false);
@@ -363,42 +353,60 @@ export const AheadOfYouMiniPage: React.FC<{ embedded?: boolean; id?: string }> =
   // Legal Modals
   const [activeModal, setActiveModal] = useState<'terms' | 'privacy' | null>(null);
 
-  // Interactive Sessions & Testimonials gallery states
-  const [activeSessionIdx, setActiveSessionIdx] = useState<number>(0);
+  // Interactive Sessions gallery state (surprise finale always appears last in either swipe direction)
+  const [sessionOrder, setSessionOrder] = useState<number[]>([0, 1, 2, 3]);
+  const [orderPos, setOrderPos] = useState<number>(0);
+  const [navDirection, setNavDirection] = useState<'left' | 'right'>('left');
   const [sessionTouchStart, setSessionTouchStart] = useState<number | null>(null);
-  const [activeTestimonialIdx, setActiveTestimonialIdx] = useState<number>(0);
-  const [testimonialTouchStart, setTestimonialTouchStart] = useState<number | null>(null);
 
-  const nextSession = () => setActiveSessionIdx((prev) => (prev + 1) % SESSIONS.length);
-  const prevSession = () =>
-    setActiveSessionIdx((prev) => (prev === 0 ? SESSIONS.length - 1 : prev - 1));
+  const activeSessionIdx = sessionOrder[orderPos] ?? 0;
+
+  const goLeft = () => {
+    if (orderPos === 0) {
+      setSessionOrder([0, 1, 2, 3]);
+      setNavDirection('left');
+      setOrderPos(1);
+      return;
+    }
+    if (navDirection === 'left') {
+      setOrderPos((prev) => (prev + 1) % sessionOrder.length);
+    } else {
+      setOrderPos((prev) => Math.max(0, prev - 1));
+    }
+  };
+
+  const goRight = () => {
+    if (orderPos === 0) {
+      setSessionOrder([0, 2, 1, 3]);
+      setNavDirection('right');
+      setOrderPos(1);
+      return;
+    }
+    if (navDirection === 'right') {
+      setOrderPos((prev) => (prev + 1) % sessionOrder.length);
+    } else {
+      setOrderPos((prev) => Math.max(0, prev - 1));
+    }
+  };
+
+  const selectSessionDot = (dotIdx: number) => {
+    setSessionOrder([0, 1, 2, 3]);
+    setNavDirection('left');
+    setOrderPos(dotIdx);
+  };
+
   const handleSessionTouchStart = (e: React.TouchEvent) =>
     setSessionTouchStart(e.touches[0].clientX);
   const handleSessionTouchEnd = (e: React.TouchEvent) => {
     if (sessionTouchStart === null) return;
     const diff = sessionTouchStart - e.changedTouches[0].clientX;
-    if (diff > 45) nextSession();
-    if (diff < -45) prevSession();
+    if (diff > 45) goLeft();
+    if (diff < -45) goRight();
     setSessionTouchStart(null);
-  };
-
-  const nextTestimonial = () =>
-    setActiveTestimonialIdx((prev) => (prev + 1) % TESTIMONIALS.length);
-  const prevTestimonial = () =>
-    setActiveTestimonialIdx((prev) => (prev === 0 ? TESTIMONIALS.length - 1 : prev - 1));
-  const handleTestimonialTouchStart = (e: React.TouchEvent) =>
-    setTestimonialTouchStart(e.touches[0].clientX);
-  const handleTestimonialTouchEnd = (e: React.TouchEvent) => {
-    if (testimonialTouchStart === null) return;
-    const diff = testimonialTouchStart - e.changedTouches[0].clientX;
-    if (diff > 45) nextTestimonial();
-    if (diff < -45) prevTestimonial();
-    setTestimonialTouchStart(null);
   };
 
   const currentSession = SESSIONS[activeSessionIdx];
   const currentSessionTheme = SESSION_THEMES[activeSessionIdx % SESSION_THEMES.length];
-  const currentTestimonial = TESTIMONIALS[activeTestimonialIdx];
 
   useEffect(() => {
     if (!embedded) {
@@ -420,18 +428,27 @@ export const AheadOfYouMiniPage: React.FC<{ embedded?: boolean; id?: string }> =
     return () => document.removeEventListener('mousedown', handleOutsideClick);
   }, [isWaWidgetOpen]);
 
+  const safeSmoothScrollTo = (y: number) => {
+    try {
+      window.scrollTo({ top: y, behavior: 'smooth' });
+    } catch {
+      try {
+        window.scrollTo(0, y);
+      } catch {}
+    }
+  };
+
   const scrollToSection = (sectionId: string) => {
     setMobileMenuOpen(false);
     const element = document.getElementById(sectionId);
     if (element) {
       const yOffset = -80;
       const y = element.getBoundingClientRect().top + window.pageYOffset + yOffset;
-      window.scrollTo({ top: y, behavior: 'smooth' });
+      safeSmoothScrollTo(y);
     }
   };
 
   const openKfarSabaForm = (planLabel?: string) => {
-    setAudienceOption('sharon');
     if (planLabel) {
       setSelectedPlan(planLabel);
     }
@@ -441,46 +458,15 @@ export const AheadOfYouMiniPage: React.FC<{ embedded?: boolean; id?: string }> =
         const yOffset = -80;
         const y =
           kfarSabaFormRef.current.getBoundingClientRect().top + window.pageYOffset + yOffset;
-        window.scrollTo({ top: y, behavior: 'smooth' });
+        safeSmoothScrollTo(y);
       } else {
         scrollToSection('contact-form-box');
       }
     }, 80);
   };
 
-  const handleSelectAudienceOption = (option: 'sharon' | 'national') => {
-    setAudienceOption(option);
-    if (option === 'sharon') {
-      setTimeout(() => {
-        if (sharonPanelRef.current) {
-          const yOffset = -80;
-          const y = sharonPanelRef.current.getBoundingClientRect().top + window.pageYOffset + yOffset;
-          window.scrollTo({ top: y, behavior: 'smooth' });
-        }
-      }, 60);
-    } else {
-      setIsFormOpen(false);
-      setTimeout(() => {
-        if (nationalFormRef.current) {
-          const yOffset = -80;
-          const y =
-            nationalFormRef.current.getBoundingClientRect().top + window.pageYOffset + yOffset;
-          window.scrollTo({ top: y, behavior: 'smooth' });
-        } else {
-          scrollToSection('national-region-form');
-        }
-      }, 80);
-    }
-  };
-
   const handleEndingCtaClick = () => {
-    if (audienceOption === 'sharon') {
-      openKfarSabaForm();
-    } else if (audienceOption === 'national') {
-      scrollToSection('national-region-form');
-    } else {
-      scrollToSection('schedule');
-    }
+    openKfarSabaForm();
   };
 
   const validatePhone = (val: string) => {
@@ -494,12 +480,20 @@ export const AheadOfYouMiniPage: React.FC<{ embedded?: boolean; id?: string }> =
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const errors: { fullName?: string; phone?: string; email?: string } = {};
+    const errors: { fullName?: string; friendName?: string; phone?: string; email?: string } = {};
 
     if (!fullName.trim()) {
       errors.fullName = 'נא להזין שם מלא';
     } else if (fullName.trim().length < 2) {
       errors.fullName = 'השם קצר מדי';
+    }
+
+    if (isFriendPlan) {
+      if (!friendName.trim()) {
+        errors.friendName = 'נא להזין את שם החברה המלא';
+      } else if (friendName.trim().length < 2) {
+        errors.friendName = 'שם החברה קצר מדי';
+      }
     }
 
     if (!phone.trim()) {
@@ -520,10 +514,13 @@ export const AheadOfYouMiniPage: React.FC<{ embedded?: boolean; id?: string }> =
     setIsSubmitting(true);
     setFormErrors({});
 
+    const trimmedFriendName = isFriendPlan ? friendName.trim() : undefined;
+
     try {
       const leadRecord = {
         id: 'lead_' + Date.now(),
         fullName: fullName.trim(),
+        friendName: trimmedFriendName,
         phone: phone.trim(),
         email: email.trim() || undefined,
         message: message.trim() || undefined,
@@ -532,23 +529,37 @@ export const AheadOfYouMiniPage: React.FC<{ embedded?: boolean; id?: string }> =
         createdAt: new Date().toISOString(),
       };
 
-      const localKey = 'od_lefanayich_inquiries';
-      const existing = JSON.parse(localStorage.getItem(localKey) || '[]');
-      existing.unshift(leadRecord);
-      localStorage.setItem(localKey, JSON.stringify(existing));
+      try {
+        const localKey = 'od_lefanayich_inquiries';
+        const existing = JSON.parse(localStorage.getItem(localKey) || '[]');
+        existing.unshift(leadRecord);
+        localStorage.setItem(localKey, JSON.stringify(existing));
+      } catch {
+        // Ignore storage errors in restricted iOS Private Browsing / WebViews
+      }
 
       await saveInquiry({
         fullName: fullName.trim(),
         phone: phone.trim(),
         email: email.trim(),
         programs: ['עוד לפנייך', selectedPlan],
-        notes: `מסלול: ${selectedPlan}. הודעה: ${message.trim() || 'אין הערות נוספות'}`,
+        notes: [
+          `מסלול: ${selectedPlan}`,
+          trimmedFriendName ? `שם החברה: ${trimmedFriendName}` : '',
+          `הודעה: ${message.trim() || 'אין הערות נוספות'}`,
+        ]
+          .filter(Boolean)
+          .join('. '),
         submittedAt: new Date().toISOString(),
         source: 'עוד לפנייך - דף נחיתה ייעודי',
         audienceType: 'private',
       });
 
-      setSubmittedLead({ fullName: fullName.trim(), selectedPlan });
+      setSubmittedLead({
+        fullName: fullName.trim(),
+        selectedPlan,
+        friendName: trimmedFriendName,
+      });
       setIsSubmitted(true);
       setIsSubmitting(false);
     } catch {
@@ -561,104 +572,26 @@ export const AheadOfYouMiniPage: React.FC<{ embedded?: boolean; id?: string }> =
 
   const handleResetForm = () => {
     setFullName('');
+    setFriendName('');
     setPhone('');
     setEmail('');
     setMessage('');
+    setFormErrors({});
     setIsSubmitted(false);
     setSubmittedLead(null);
   };
 
-  const handleNationalSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    const errors: { name?: string; phone?: string; town?: string } = {};
-
-    if (!nationalName.trim()) {
-      errors.name = 'נא להזין שם מלא';
-    } else if (nationalName.trim().length < 2) {
-      errors.name = 'השם קצר מדי';
-    }
-
-    if (!nationalPhone.trim()) {
-      errors.phone = 'נא להזין מספר נייד';
-    } else if (!validatePhone(nationalPhone.trim())) {
-      errors.phone = 'נא להזין מספר טלפון ישראלי תקין (לדוגמה: 050-1234567)';
-    }
-
-    if (!nationalTown.trim()) {
-      errors.town = 'נא לציין את שם היישוב';
-    } else if (nationalTown.trim().length < 2) {
-      errors.town = 'נא להזין שם יישוב תקין';
-    }
-
-    if (Object.keys(errors).length > 0) {
-      setNationalErrors(errors);
-      return;
-    }
-
-    setIsNationalSubmitting(true);
-    setNationalErrors({});
-
-    const trimmedName = nationalName.trim();
-    const trimmedPhone = nationalPhone.trim();
-    const trimmedTown = nationalTown.trim();
-    const trimmedHosting = nationalHosting.trim();
-
-    try {
-      const localKey = 'od_lefanayich_inquiries';
-      const existing = JSON.parse(localStorage.getItem(localKey) || '[]');
-      existing.unshift({
-        id: 'lead_local_' + Date.now(),
-        fullName: trimmedName,
-        phone: trimmedPhone,
-        town: trimmedTown,
-        hostingGroup: trimmedHosting || undefined,
-        selectedPlan: 'הבאת התוכנית ליישוב שלך',
-        createdAt: new Date().toISOString(),
-      });
-      localStorage.setItem(localKey, JSON.stringify(existing));
-
-      await saveInquiry({
-        fullName: trimmedName,
-        phone: trimmedPhone,
-        email: '',
-        programs: ['עוד לפנייך', 'הבאת התוכנית ליישוב שלך'],
-        notes: `יישוב: ${trimmedTown}${
-          trimmedHosting
-            ? ` | קבוצה או מקום אירוח: ${trimmedHosting}`
-            : ' | פנייה אישית (ללא מקום אירוח מוגדר כרגע)'
-        }`,
-        submittedAt: new Date().toISOString(),
-        source: 'עוד לפנייך - הבאת התוכנית ליישוב',
-        audienceType: trimmedHosting ? 'organization' : 'private',
-        organizationName: trimmedTown,
-      });
-
-      setSubmittedNationalLead({ name: trimmedName, town: trimmedTown });
-      setIsNationalSubmitted(true);
-      setIsNationalSubmitting(false);
-    } catch {
-      setIsNationalSubmitting(false);
-      setNationalErrors({
-        phone: 'אירעה שגיאה קלה בשמירה. אנא נסי שוב או פני אלינו ישירות בווטסאפ.',
-      });
-    }
-  };
-
-  const handleResetNationalForm = () => {
-    setNationalName('');
-    setNationalPhone('');
-    setNationalTown('');
-    setNationalHosting('');
-    setNationalErrors({});
-    setIsNationalSubmitted(false);
-    setSubmittedNationalLead(null);
-  };
-
+  const friendInquirySuffix =
+    isFriendPlan && (submittedLead?.friendName || friendName.trim())
+      ? ` שם החברה: ${submittedLead?.friendName || friendName.trim()}.`
+      : '';
+  const registeredName = submittedLead?.fullName || fullName;
+  const registeredPlan = submittedLead?.selectedPlan || selectedPlan;
   const dalitInquiryMsg = encodeURIComponent(
-    `היי דלית, אני מתעניינת בתוכנית "עוד לפנייך" והגעתי ישירות מדף הנחיתה של התוכנית. השארתי פרטים עבור: ${selectedPlan}. שמי: ${fullName || 'מתעניינת'}.`
+    `היי דלית, מילאתי את טופס ההרשמה לתוכנית "עוד לפנייך" עבור: ${registeredPlan}.${friendInquirySuffix}${registeredName ? ` שמי: ${registeredName}.` : ''}`
   );
   const elsieInquiryMsg = encodeURIComponent(
-    `היי אלסי, אני מתעניינת בתוכנית "עוד לפנייך" והגעתי ישירות מדף הנחיתה של התוכנית. השארתי פרטים עבור: ${selectedPlan}. שמי: ${fullName || 'מתעניינת'}.`
+    `היי אלסי, מילאתי את טופס ההרשמה לתוכנית "עוד לפנייך" עבור: ${registeredPlan}.${friendInquirySuffix}${registeredName ? ` שמי: ${registeredName}.` : ''}`
   );
 
   return (
@@ -669,11 +602,12 @@ export const AheadOfYouMiniPage: React.FC<{ embedded?: boolean; id?: string }> =
       {/* STICKY TOP NAVBAR */}
       <header className="sticky top-0 z-50 bg-[#F9F1EA]/95 backdrop-blur-md border-b border-[#D68B98]/25">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-18 flex items-center justify-between gap-4 sm:gap-8">
-          {/* Logo & Wordmark linking to home */}
-          <a
-            href="/"
-            className="flex items-center gap-2.5 shrink-0 hover:opacity-90 transition-opacity"
-            aria-label="עוד לפנייך מבית בין לבין - חזרה לדף הבית"
+          {/* Logo & Wordmark scrolling smoothly to top of Ahead of You */}
+          <button
+            type="button"
+            onClick={() => safeSmoothScrollTo(0)}
+            className="flex items-center gap-2.5 shrink-0 hover:opacity-90 transition-opacity cursor-pointer"
+            aria-label="עוד לפנייך מבית בין לבין - חזרה לראש הדף"
           >
             <div className="w-10 h-10 rounded-full overflow-hidden bg-white p-1 border border-[#476653]/20 shrink-0 flex items-center justify-center">
               <img
@@ -688,7 +622,7 @@ export const AheadOfYouMiniPage: React.FC<{ embedded?: boolean; id?: string }> =
             <span className="text-xl sm:text-2xl font-bold tracking-tight text-[#982D49] font-display whitespace-nowrap">
               עוֹד לְפָנַיִךְ
             </span>
-          </a>
+          </button>
 
           {/* Desktop Navigation Links */}
           <nav className="hidden lg:flex items-center gap-6 text-[15px] font-semibold text-[#476653]">
@@ -704,7 +638,7 @@ export const AheadOfYouMiniPage: React.FC<{ embedded?: boolean; id?: string }> =
               onClick={() => scrollToSection('sessions')}
               className="hover:text-[#982D49] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
-              חמשת המפגשים
+              ארבעת המפגשים
             </button>
             <button
               type="button"
@@ -749,11 +683,11 @@ export const AheadOfYouMiniPage: React.FC<{ embedded?: boolean; id?: string }> =
             <div className="max-w-md mx-auto space-y-1 text-right">
               {[
                 { id: 'about', label: 'על התוכנית' },
-                { id: 'sessions', label: 'חמשת המפגשים' },
+                { id: 'sessions', label: 'ארבעת המפגשים' },
                 { id: 'founders', label: 'נעים להכיר, דלית ואלסי' },
                 { id: 'testimonials', label: 'משתתפות ממליצות' },
                 { id: 'schedule', label: 'איפה ניפגש?' },
-                { id: 'what-you-get', label: 'מה את מקבלת?' },
+                { id: 'what-you-get', label: 'המעטפת שמחכה לך' },
               ].map((item) => (
                 <button
                   key={item.id}
@@ -781,17 +715,17 @@ export const AheadOfYouMiniPage: React.FC<{ embedded?: boolean; id?: string }> =
         {/* 1. HERO SECTION */}
         <section
           id="about"
-          className="relative overflow-hidden bg-[#F9F1EA] pt-8 pb-12 sm:pt-12 sm:pb-16 border-b border-[#D68B98]/20"
+          className="relative overflow-hidden bg-gradient-to-b from-[#FFFCF8] via-[#F9F1EA] to-[#F3E4DB] pt-7 pb-11 sm:pt-11 sm:pb-16 border-b border-[#D68B98]/25"
         >
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center">
-              {/* Program Logo */}
+              {/* Program Emblem / Visual */}
               <div className="lg:col-span-5 flex justify-center items-center order-1 lg:order-2">
-                <div className="w-44 h-44 sm:w-60 sm:h-60 md:w-72 md:h-72 mx-auto select-none">
+                <div className="w-36 h-36 sm:w-52 sm:h-52 lg:w-72 lg:h-72 rounded-full bg-white/90 p-4 sm:p-6 shadow-xl border border-[#D68B98]/30 flex items-center justify-center select-none">
                   <img
                     src="/od-lefanayich-logo.png"
                     alt="תוכנית עוד לפנייך (60+) מבית בין לבין"
-                    className="w-full h-full object-contain drop-shadow-sm"
+                    className="w-full h-full object-contain"
                     onError={(e) => {
                       (e.currentTarget as HTMLImageElement).src = '/logos/ahead-of-you.png';
                     }}
@@ -799,87 +733,88 @@ export const AheadOfYouMiniPage: React.FC<{ embedded?: boolean; id?: string }> =
                 </div>
               </div>
 
-              {/* Hero Copy */}
-              <div className="lg:col-span-7 flex flex-col justify-center space-y-4 text-center lg:text-right order-2 lg:order-1">
-                <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold text-[#982D49] font-display leading-tight tracking-tight">
-                  עוד לפנייך
-                </h1>
-
-                <p className="text-base sm:text-lg md:text-xl font-bold text-[#476653]">
-                  תוכנית לנשים 60+ מבית בין לבין
-                </p>
-
-                <h2 className="text-2xl sm:text-3xl font-bold text-[#2C2422] font-display leading-snug text-balance">
-                  כבר למדת דבר או שניים על החיים. תארי לך כמה עוד אפשר לגלות.
-                </h2>
-
-                <div className="space-y-2.5 text-base sm:text-lg text-[#2C2422]/90 leading-relaxed max-w-2xl mx-auto lg:mx-0">
-                  <p>
-                    חמישה מפגשים שמשלבים ידע מקצועי, התנסויות חווייתיות, שיחות פתוחות והיכרות עם
-                    נשים שנמצאות בשלב חיים דומה.
+              {/* Structured Hero Copy */}
+              <div className="lg:col-span-7 flex flex-col justify-center space-y-5 order-2 lg:order-1">
+                {/* Title & Audience Lockup */}
+                <div className="space-y-1.5 text-center lg:text-right">
+                  <p className="text-sm sm:text-base font-bold text-[#476653] tracking-wide">
+                    תוכנית לנשים{' '}
+                    <span dir="ltr" className="inline-block font-sans tabular-nums">
+                      60+
+                    </span>{' '}
+                    מבית בין לבין
                   </p>
-                  <p>
-                    נדבר על הגוף והבריאות, המשפחה והיחסים, הזמן והבחירות שלנו, חברות ועל כל מה
-                    שעוד מסקרן אותנו לגלות ולנסות.
-                  </p>
-                  <p className="font-bold text-[#982D49]">
-                    כי עם כל מה שכבר צברת בדרך, יש עוד הרבה לפנייך.
-                  </p>
+                  <h1 className="text-4xl sm:text-5xl md:text-6xl font-black text-[#982D49] font-display leading-[1.05] tracking-tight">
+                    עוֹד לְפָנַיִךְ
+                  </h1>
                 </div>
 
-                <div className="pt-2 flex justify-center lg:justify-start">
-                  <button
-                    type="button"
-                    onClick={() => scrollToSection('sessions')}
-                    className="w-full sm:w-auto px-8 py-4 text-base sm:text-lg font-bold text-white bg-[#982D49] hover:bg-[#7A2139] active:scale-[0.99] rounded-full shadow-md hover:shadow-lg transition-all cursor-pointer min-h-[52px]"
-                  >
-                    לגלות את נושאי המפגשים
-                  </button>
+                {/* Intriguing Headline */}
+                <div className="space-y-3 text-center lg:text-right">
+                  <h2 className="text-xl sm:text-2xl md:text-[26px] font-black text-[#2C2422] font-display leading-snug text-balance">
+                    <span className="block">
+                      למה לחפש בכל פעם מחדש הרצאה מעניינת, סדנה או מפגש חברתי,
+                    </span>
+                    <span className="block mt-1 text-[#982D49]">
+                      כשאפשר ליהנות מכל אלה בתוכנית אחת?
+                    </span>
+                  </h2>
+                  <div className="h-1 w-16 bg-[#982D49]/75 mx-auto lg:mx-0 rounded-full" />
+                </div>
+
+                {/* Structured Editorial Content Card */}
+                <div className="bg-white/95 rounded-2xl sm:rounded-3xl p-5 sm:p-7 border border-[#D68B98]/25 shadow-sm text-right space-y-4">
+                  <div className="space-y-2.5">
+                    <p className="text-base sm:text-lg text-[#2C2422] font-bold leading-relaxed">
+                      יצרנו עבורך סדרת מפגשי בוטיק המשלבת:
+                    </p>
+                    <ul className="space-y-2 text-[15px] sm:text-base text-[#2C2422]/90 leading-relaxed pr-0.5">
+                      <li className="flex items-start gap-2.5">
+                        <span className="mt-2 w-1.5 h-1.5 rounded-full bg-[#982D49] shrink-0" />
+                        <span>ידע מקצועי בנושאים שרלוונטיים לחייך</span>
+                      </li>
+                      <li className="flex items-start gap-2.5">
+                        <span className="mt-2 w-1.5 h-1.5 rounded-full bg-[#982D49] shrink-0" />
+                        <span>כלים מעשיים להתפתחות אישית מעולם ה־NLP</span>
+                      </li>
+                      <li className="flex items-start gap-2.5">
+                        <span className="mt-2 w-1.5 h-1.5 rounded-full bg-[#982D49] shrink-0" />
+                        <span>התנסויות ושיחות מעניינות</span>
+                      </li>
+                    </ul>
+                  </div>
+
+                  <div className="bg-[#FAF1F3] rounded-xl px-4 py-3 border border-[#D68B98]/25 text-center sm:text-right">
+                    <p className="text-base sm:text-lg font-black text-[#982D49] leading-snug">
+                      כי יש דברים שמפגש אחד פשוט לא מספיק בשבילם.
+                    </p>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
         </section>
 
-        {/* 2. FIVE SESSIONS GALLERY */}
+        {/* 2. FOUR SESSIONS GALLERY */}
         <section
           id="sessions"
           className="py-12 sm:py-16 bg-[#FFFCF8] border-b border-[#D68B98]/20 scroll-mt-20"
         >
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center max-w-3xl mx-auto mb-7 sm:mb-9">
+            <div className="text-center max-w-3xl mx-auto mb-7 sm:mb-9 space-y-3.5">
               <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#982D49] font-display leading-tight text-balance">
-                חמישה מפגשים. על מה שמשתנה, על מה שחשוב ועל מה שעוד אפשר.
+                מה מחכה לך במפגשים?
               </h2>
-              <div className="w-16 h-0.5 bg-[#D68B98] mx-auto mt-4 rounded-full" />
+              <p className="text-base sm:text-lg font-medium text-[#2C2422]/90 leading-relaxed">
+                בכל שבוע נושא אחר, נקודת מבט חדשה ועוד סיבה לחכות למפגש הבא. הקסם האמיתי קורה דווקא בחיבור בין המפגשים. ככל שנכיר יותר, החוויה תעמיק וההיכרויות יקבלו הזדמנות להפוך לחברויות.
+              </p>
+              <p className="text-base sm:text-lg font-black text-[#982D49] pt-1">
+                גללי לצדדים או לחצי על החצים למעבר בין המפגשים.
+              </p>
+              <div className="w-16 h-0.5 bg-[#D68B98] mx-auto mt-3 rounded-full" />
             </div>
 
-            {/* 5 Session Selector Tabs */}
-            <div className="max-w-4xl mx-auto mb-6">
-              <div
-                className="flex sm:flex-wrap items-center sm:justify-center gap-2 sm:gap-2.5 overflow-x-auto pb-2 sm:pb-0 px-1"
-                style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
-              >
-                {SESSIONS.map((session, idx) => {
-                  const isActive = idx === activeSessionIdx;
-                  const tabTheme = SESSION_THEMES[idx % SESSION_THEMES.length];
-                  return (
-                    <button
-                      key={session.title}
-                      type="button"
-                      onClick={() => setActiveSessionIdx(idx)}
-                      className={`flex-none px-4 py-2.5 rounded-full text-sm sm:text-base font-bold transition-all cursor-pointer border-2 whitespace-nowrap min-h-[44px] ${
-                        isActive ? `${tabTheme.pillActive} shadow-sm` : tabTheme.pillInactive
-                      }`}
-                    >
-                      {session.tabLabel}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Interactive Focused Session Card */}
+            {/* Interactive Focused Session Card (Unnumbered, No Tabs) */}
             {currentSession && (
               <div className="max-w-3xl mx-auto">
                 <div
@@ -888,16 +823,16 @@ export const AheadOfYouMiniPage: React.FC<{ embedded?: boolean; id?: string }> =
                   style={{ touchAction: 'pan-y' }}
                   className={`bg-white rounded-3xl p-6 sm:p-8 md:p-10 border-2 ${currentSessionTheme.cardBorder} shadow-lg select-none transition-colors duration-200 min-h-[250px] sm:min-h-[230px] flex flex-col justify-between`}
                 >
-                  {/* Top Bar: Counter & Prev/Next Arrows */}
+                  {/* Top Bar: Unnumbered Topic Label & Prev/Next Arrows */}
                   <div className="flex items-center justify-between gap-3 pb-4 mb-5 border-b border-[#D68B98]/20">
-                    <span className="text-sm sm:text-base font-bold text-[#476653] tabular-nums">
-                      מפגש {activeSessionIdx + 1} מתוך {SESSIONS.length}
+                    <span className="text-sm sm:text-base font-bold text-[#476653]">
+                      {currentSession.topicLabel}
                     </span>
 
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-2 shrink-0">
                       <button
                         type="button"
-                        onClick={prevSession}
+                        onClick={goRight}
                         className={`w-11 h-11 rounded-full bg-white hover:text-white border shadow-2xs flex items-center justify-center transition-all cursor-pointer ${currentSessionTheme.arrowHover}`}
                         title="למפגש הקודם"
                         aria-label="למפגש הקודם"
@@ -906,7 +841,7 @@ export const AheadOfYouMiniPage: React.FC<{ embedded?: boolean; id?: string }> =
                       </button>
                       <button
                         type="button"
-                        onClick={nextSession}
+                        onClick={goLeft}
                         className={`w-11 h-11 rounded-full bg-white hover:text-white border shadow-2xs flex items-center justify-center transition-all cursor-pointer ${currentSessionTheme.arrowHover}`}
                         title="למפגש הבא"
                         aria-label="למפגש הבא"
@@ -916,7 +851,7 @@ export const AheadOfYouMiniPage: React.FC<{ embedded?: boolean; id?: string }> =
                     </div>
                   </div>
 
-                  {/* Session Title & Short Description Only */}
+                  {/* Session Title & Short Description */}
                   <div className="space-y-4 text-right my-auto">
                     <h3
                       className={`text-2xl sm:text-3xl font-bold font-display leading-snug ${currentSessionTheme.titleText}`}
@@ -939,8 +874,8 @@ export const AheadOfYouMiniPage: React.FC<{ embedded?: boolean; id?: string }> =
                         <button
                           key={session.title}
                           type="button"
-                          onClick={() => setActiveSessionIdx(dotIdx)}
-                          aria-label={`מעבר למפגש ${dotIdx + 1}: ${session.title}`}
+                          onClick={() => selectSessionDot(dotIdx)}
+                          aria-label={session.title}
                           className={`h-2.5 rounded-full transition-all cursor-pointer ${
                             activeSessionIdx === dotIdx
                               ? `w-8 ${dotTheme.dotColor}`
@@ -968,7 +903,7 @@ export const AheadOfYouMiniPage: React.FC<{ embedded?: boolean; id?: string }> =
                 <div className="lg:col-span-5">
                   <div className="rounded-2xl overflow-hidden border border-[#D68B98]/25 bg-[#FAF1F3]">
                     <img
-                      src="https://i.postimg.cc/T3rB3TgC/standing-together-lounge.jpg"
+                      src="https://i.postimg.cc/6pQ7z7yD/Whats-App-Image-2026-12-02-at-23-39-02.jpg"
                       alt="דלית כורה ואלסי זיסלמן - מייסדות בין לבין"
                       className="w-full h-[290px] sm:h-[360px] lg:h-[390px] object-cover object-top"
                       onError={(e) => {
@@ -1009,12 +944,12 @@ export const AheadOfYouMiniPage: React.FC<{ embedded?: boolean; id?: string }> =
           </div>
         </section>
 
-        {/* 4. TESTIMONIALS GALLERY (3 MAIN TESTIMONIALS) */}
+        {/* 4. TESTIMONIALS — WHATSAPP CHAT SHOWCASE */}
         <section
           id="testimonials"
-          className="py-12 sm:py-16 bg-[#FAF4F0] border-b border-[#D68B98]/20 scroll-mt-20"
+          className="py-12 sm:py-16 bg-[#FAF4F0] border-b border-[#D68B98]/20 scroll-mt-20 text-right"
         >
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center max-w-2xl mx-auto mb-7 sm:mb-9 space-y-2">
               <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#982D49] font-display">
                 משתתפות ממליצות מהלב
@@ -1025,258 +960,168 @@ export const AheadOfYouMiniPage: React.FC<{ embedded?: boolean; id?: string }> =
               <div className="w-16 h-0.5 bg-[#D68B98] mx-auto mt-3 rounded-full" />
             </div>
 
-            {/* Focused Testimonial Card */}
-            {currentTestimonial && (
-              <div className="max-w-3xl mx-auto">
-                <div
-                  onTouchStart={handleTestimonialTouchStart}
-                  onTouchEnd={handleTestimonialTouchEnd}
-                  style={{ touchAction: 'pan-y' }}
-                  className="bg-white rounded-3xl p-6 sm:p-9 border-2 border-[#D68B98]/30 shadow-lg text-right flex flex-col justify-between min-h-[240px] select-none"
-                >
-                  {/* Top Bar: Counter + Prev/Next */}
-                  <div className="flex items-center justify-between gap-3 pb-4 mb-5 border-b border-[#D68B98]/15">
-                    <span className="text-sm sm:text-base font-bold text-[#982D49] tabular-nums">
-                      המלצה {activeTestimonialIdx + 1} מתוך {TESTIMONIALS.length}
-                    </span>
-
-                    <div className="flex items-center gap-2 shrink-0">
-                      <button
-                        type="button"
-                        onClick={prevTestimonial}
-                        className="w-11 h-11 rounded-full hover:bg-[#FAF1F3] text-[#2C2422]/80 hover:text-[#982D49] border border-[#D68B98]/30 flex items-center justify-center transition-colors cursor-pointer"
-                        title="המלצה קודמת"
-                        aria-label="המלצה קודמת"
-                      >
-                        <ChevronRight className="w-5 h-5" />
-                      </button>
-                      <button
-                        type="button"
-                        onClick={nextTestimonial}
-                        className="w-11 h-11 rounded-full hover:bg-[#FAF1F3] text-[#2C2422]/80 hover:text-[#982D49] border border-[#D68B98]/30 flex items-center justify-center transition-colors cursor-pointer"
-                        title="המלצה הבאה"
-                        aria-label="המלצה הבאה"
-                      >
-                        <ChevronLeft className="w-5 h-5" />
-                      </button>
-                    </div>
+            {/* Authentic WhatsApp Chat Showcase */}
+            <div className="rounded-3xl overflow-hidden shadow-xl border border-[#476653]/20 bg-[#EFEAE2]">
+              {/* WhatsApp Header */}
+              <div className="bg-[#075E54] text-white px-5 py-4 flex items-center justify-between gap-3">
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="w-10 h-10 rounded-full bg-white p-1 shrink-0 overflow-hidden flex items-center justify-center">
+                    <img
+                      src="/od-lefanayich-logo.png"
+                      alt="עוד לפנייך · בין לבין"
+                      className="w-full h-full object-contain rounded-full"
+                      onError={(e) => {
+                        (e.currentTarget as HTMLImageElement).src = '/logos/brand-main.webp';
+                      }}
+                    />
                   </div>
-
-                  {/* Quote */}
-                  <p className="text-lg sm:text-xl md:text-2xl text-[#2C2422] leading-relaxed font-medium font-display my-auto py-2">
-                    ״{currentTestimonial.quote}״
-                  </p>
-
-                  {/* Author + Dots */}
-                  <div className="pt-5 mt-4 border-t border-[#D68B98]/15 flex items-center justify-between gap-4">
-                    <h3 className="text-lg sm:text-xl font-bold text-[#982D49] font-display">
-                      {currentTestimonial.author}
+                  <div className="min-w-0">
+                    <h3 className="text-base sm:text-lg font-black text-white truncate">
+                      עוד לפנייך · בין לבין
                     </h3>
-
-                    <div className="flex items-center gap-2">
-                      {TESTIMONIALS.map((t, dotIdx) => (
-                        <button
-                          key={t.author}
-                          type="button"
-                          onClick={() => setActiveTestimonialIdx(dotIdx)}
-                          aria-label={`המלצה ${dotIdx + 1}: ${t.author}`}
-                          className={`h-2.5 rounded-full transition-all cursor-pointer ${
-                            activeTestimonialIdx === dotIdx
-                              ? currentTestimonial.accent === 'burgundy'
-                                ? 'w-7 bg-[#982D49]'
-                                : 'w-7 bg-[#476653]'
-                              : 'w-2.5 bg-[#D68B98]/35 hover:bg-[#D68B98]/60'
-                          }`}
-                        />
-                      ))}
-                    </div>
+                    <p className="text-xs sm:text-sm text-white/85 truncate">
+                      הודעות ממשתתפות סדנאות בין לבין
+                    </p>
                   </div>
                 </div>
               </div>
-            )}
+
+              {/* Chat Messages Body */}
+              <div className="p-4 sm:p-6 md:p-7 space-y-4">
+                {TESTIMONIALS.map((item, idx) => {
+                  const senderColors = ['text-[#075E54]', 'text-[#982D49]', 'text-[#7D3248]'];
+                  const timestamps = ['21:14', '21:19', '21:24'];
+                  const senderColor = senderColors[idx % senderColors.length];
+                  const timestamp = timestamps[idx % timestamps.length];
+                  return (
+                    <div
+                      key={item.author}
+                      className={`flex ${idx === 1 ? 'justify-end' : 'justify-start'}`}
+                    >
+                      <div
+                        className={`relative max-w-[92%] sm:max-w-[82%] px-4 sm:px-5 py-3.5 sm:py-4 shadow-sm ${
+                          idx === 1
+                            ? 'bg-[#D9FDD3] rounded-2xl rounded-tl-none'
+                            : 'bg-white rounded-2xl rounded-tr-none'
+                        }`}
+                      >
+                        <p className={`text-sm sm:text-base font-black mb-1 ${senderColor}`}>
+                          {item.author}
+                        </p>
+                        <p className="text-base sm:text-lg text-gray-800 leading-relaxed font-normal">
+                          {item.quote}
+                        </p>
+                        <div className="mt-1.5 flex items-center justify-end gap-1 text-[11px] sm:text-xs text-gray-500 tabular-nums">
+                          <span>{timestamp}</span>
+                          {idx === 1 && (
+                            <span className="text-[#53BDEB] font-bold" aria-hidden="true">
+                              ✓✓
+                            </span>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
           </div>
         </section>
 
-        {/* 5. WHERE DO WE MEET? REGION SELECTION */}
+        {/* 5. KFAR SABA SCHEDULE (EXCLUSIVE FOCUS) */}
         <section
           id="schedule"
-          className="py-12 sm:py-16 bg-[#FAF0F2] border-b border-[#D68B98]/20 scroll-mt-20"
+          className="py-12 sm:py-16 bg-[#FAF0F2] border-b border-[#D68B98]/20 px-4 sm:px-6 text-right scroll-mt-20"
         >
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl mx-auto">
             <div className="text-center mb-8">
               <h2 className="text-3xl sm:text-4xl font-bold text-[#982D49] font-display">
-                איפה ניפגש?
+                איפה ומתי ניפגש?
               </h2>
               <div className="w-16 h-0.5 bg-[#D68B98] mx-auto mt-3 rounded-full" />
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 text-right">
-              {/* Option 1: Sharon */}
-              <div
-                className={`rounded-3xl p-6 sm:p-8 transition-all duration-300 flex flex-col justify-between space-y-6 ${
-                  audienceOption === 'sharon'
-                    ? 'bg-[#FFF5F7] border-2 border-[#982D49] shadow-md'
-                    : 'bg-white border-2 border-[#D68B98]/40 shadow-xs'
-                }`}
-              >
-                <div className="space-y-2.5">
-                  <h3 className="text-xl sm:text-2xl font-bold text-[#982D49] font-display leading-snug">
-                    מצטרפת אלינו באזור השרון?
-                  </h3>
-                  <p className="text-base sm:text-lg text-[#2C2422]/90 leading-relaxed font-medium">
-                    המחזור הקרוב מתוכנן להתקיים בכפר סבא.
-                  </p>
-                </div>
+            <div className="bg-white rounded-3xl p-6 sm:p-9 border border-[#D68B98]/35 shadow-sm space-y-5">
+              <h3 className="text-2xl sm:text-3xl font-bold text-[#982D49] font-display">
+                המחזור הקרוב | כפר סבא
+              </h3>
 
-                <button
-                  type="button"
-                  onClick={() => handleSelectAudienceOption('sharon')}
-                  aria-pressed={audienceOption === 'sharon'}
-                  className={`w-full py-3.5 px-5 rounded-full text-base font-bold transition-all cursor-pointer min-h-[48px] ${
-                    audienceOption === 'sharon'
-                      ? 'bg-[#982D49] text-white shadow-sm'
-                      : 'bg-[#FAF1F3] text-[#982D49] hover:bg-[#982D49] hover:text-white border border-[#982D49]/25'
-                  }`}
-                >
-                  לפרטים, מחירים והרשמה
-                </button>
+              <div className="space-y-3 text-base sm:text-lg text-[#2C2422]/90 leading-relaxed">
+                <p>
+                  <strong className="text-[#982D49]">מועדים:</strong> ימי רביעי{' '}
+                  <span dir="ltr" className="inline-block font-bold text-[#2C2422] tabular-nums">
+                    13.1 | 20.1 | 27.1 | 3.2
+                  </span>
+                </p>
+                <p>
+                  <strong className="text-[#982D49]">שעות:</strong>{' '}
+                  <span dir="ltr" className="inline-block font-bold text-[#2C2422] tabular-nums">
+                    19:00–22:00
+                  </span>
+                </p>
+                <p>
+                  <strong className="text-[#982D49]">מיקום:</strong> כפר סבא, בחלל נעים ונגיש
+                  המותאם לקבוצה קטנה.
+                </p>
+                <p>
+                  <strong className="text-[#982D49]">מבנה:</strong> 4 מפגשים, אחת לשבוע, המשלבים
+                  תוכן מקצועי, מעגלי שיח וכלי NLP יישומיים לחיי היום־יום.
+                </p>
               </div>
 
-              {/* Option 2: Other Regions */}
-              <div
-                className={`rounded-3xl p-6 sm:p-8 transition-all duration-300 flex flex-col justify-between space-y-6 ${
-                  audienceOption === 'national'
-                    ? 'bg-[#F2F6F3] border-2 border-[#476653] shadow-md'
-                    : 'bg-white border-2 border-[#476653]/35 shadow-xs'
-                }`}
-              >
-                <div className="space-y-2.5">
-                  <h3 className="text-xl sm:text-2xl font-bold text-[#476653] font-display leading-snug">
-                    רוצה שנגיע גם אליכן?
-                  </h3>
-                  <p className="text-base sm:text-lg text-[#2C2422]/90 leading-relaxed font-medium">
-                    נשמח לבדוק אפשרות לפתיחת קבוצה גם ביישוב שלך.
-                  </p>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => handleSelectAudienceOption('national')}
-                  aria-pressed={audienceOption === 'national'}
-                  className={`w-full py-3.5 px-5 rounded-full text-base font-bold transition-all cursor-pointer min-h-[48px] ${
-                    audienceOption === 'national'
-                      ? 'bg-[#476653] text-white shadow-sm'
-                      : 'bg-[#EEF4F0] text-[#476653] hover:bg-[#476653] hover:text-white border border-[#476653]/25'
-                  }`}
-                >
-                  רוצה סדנה באזור שלי
-                </button>
-              </div>
+              <p className="pt-3 border-t border-[#D68B98]/20 text-base text-[#476653] font-semibold">
+                מספר המקומות מוגבל כדי לשמור על קבוצה אינטימית שבה יש מקום לכל אחת.
+              </p>
             </div>
           </div>
         </section>
 
-        {/* 6. KFAR SABA SCHEDULE & SINGLE PRICING CARD (ONLY WHEN SHARON SELECTED) */}
-        <div ref={sharonPanelRef} className="scroll-mt-20">
-          {audienceOption === 'sharon' && (
-            <div className="animate-in fade-in duration-300">
-              {/* Next Cycle | Kfar Saba — Concentrated single block, no cards per detail */}
-              <section className="py-10 sm:py-14 bg-[#FFFCF8] border-b border-[#D68B98]/20 px-4 sm:px-6 text-right">
-                <div className="max-w-3xl mx-auto bg-white rounded-3xl p-6 sm:p-9 border border-[#D68B98]/30 shadow-xs space-y-5">
-                  <h3 className="text-2xl sm:text-3xl font-bold text-[#982D49] font-display">
-                    המחזור הקרוב | כפר סבא
-                  </h3>
-
-                  <div className="space-y-3 text-base sm:text-lg text-[#2C2422]/90 leading-relaxed">
-                    <p>
-                      <strong className="text-[#982D49]">מועדים:</strong> התאריכים המדויקים יימסרו
-                      לנרשמות מראש.
-                    </p>
-                    <p>
-                      <strong className="text-[#982D49]">מיקום:</strong> כפר סבא, בחלל נעים ונגיש
-                      המותאם לקבוצה קטנה.
-                    </p>
-                    <p>
-                      <strong className="text-[#982D49]">מבנה:</strong> חמישה מפגשים, אחת לשבוע.
-                    </p>
-                    <p>
-                      <strong className="text-[#982D49]">משך כל מפגש:</strong> שעתיים וחצי עד שלוש
-                      שעות.
-                    </p>
-                  </div>
-
-                  <p className="pt-3 border-t border-[#D68B98]/20 text-base text-[#476653] font-semibold">
-                    מספר המקומות מוגבל כדי לשמור על קבוצה אינטימית שבה יש מקום לכל אחת.
-                  </p>
-                </div>
-              </section>
-
-              {/* Single Central Pricing Card */}
-              <section className="py-10 sm:py-14 bg-white border-b border-[#D68B98]/20 px-4 sm:px-6 text-right">
+        {/* 6. SINGLE CENTRAL PRICING CARD */}
+        <section className="py-10 sm:py-14 bg-white border-b border-[#D68B98]/20 px-4 sm:px-6 text-right">
                 <div className="max-w-2xl mx-auto">
-                  <div className="text-center mb-7">
-                    <h3 className="text-3xl sm:text-4xl font-bold text-[#982D49] font-display">
-                      ההשקעה שלך בעצמך
-                    </h3>
-                    <div className="w-16 h-0.5 bg-[#D68B98] mx-auto mt-3 rounded-full" />
-                  </div>
-
-                  <div className="bg-[#FFFCF8] rounded-3xl p-6 sm:p-9 border-2 border-[#982D49]/35 shadow-lg space-y-6">
-                    {/* Prominent Centerpiece Price */}
-                    <div className="text-center pb-5 border-b border-[#D68B98]/25 space-y-1.5">
+                  <div className="bg-[#FFFCF8] rounded-3xl p-5 sm:p-9 border-2 border-[#982D49]/35 shadow-lg space-y-6">
+                    {/* Card Header */}
+                    <div className="text-center space-y-1.5 pb-4 border-b border-[#D68B98]/25">
+                      <h3 className="text-2xl sm:text-3xl font-bold text-[#982D49] font-display">
+                        הרשמה ל״עוד לפנייך 60+״
+                      </h3>
                       <p className="text-lg sm:text-xl font-bold text-[#476653]">
-                        התוכנית המלאה | 5 מפגשים
+                        4 מפגשים בכפר סבא · 19:00–22:00
                       </p>
-                      <div className="text-5xl sm:text-6xl font-black text-[#982D49] font-display tracking-tight py-1">
-                        750 ₪
-                      </div>
-                      <p className="text-base sm:text-lg font-bold text-[#476653]">150 ₪ למפגש</p>
                     </div>
 
-                    {/* Registration Benefits (same card, clean whitespace & gentle highlight) */}
-                    <div className="space-y-5 text-right">
-                      <div className="pb-4 border-b border-[#D68B98]/20 space-y-1">
-                        <p className="text-base sm:text-lg font-bold text-[#2C2422]">
-                          נרשמת עד 31.12.26?
+                    {/* Two Side-by-Side Prices (Always on the same row, mobile & desktop) */}
+                    <div className="grid grid-cols-2 gap-3 sm:gap-5 text-center">
+                      <div className="rounded-2xl bg-white border border-[#D68B98]/35 px-3 py-4 sm:p-6 flex flex-col items-center justify-start shadow-2xs">
+                        <p className="text-sm sm:text-lg font-bold text-[#476653] leading-snug">
+                          הרשמה אישית
                         </p>
-                        <p className="text-lg sm:text-xl font-black text-[#982D49]">
-                          מפגש שישי במתנה!
-                        </p>
-                        <p className="text-sm sm:text-base text-[#2C2422]/90">
-                          שישה מפגשים במחיר של חמישה, 125 ₪ למפגש.
-                        </p>
+                        <div className="mt-2 text-3xl sm:text-5xl font-black text-[#982D49] font-display tracking-tight whitespace-nowrap">
+                          600 ₪
+                        </div>
                       </div>
 
-                      {/* Gently Highlighted Shared Registration Benefit */}
-                      <div className="p-4 sm:p-5 rounded-2xl bg-[#FAF1F3] space-y-1">
-                        <p className="text-base sm:text-lg font-bold text-[#982D49]">
-                          באות יחד? משתלם אפילו יותר!
+                      <div className="rounded-2xl bg-[#FAF1F3]/75 border-2 border-[#982D49]/35 px-3 py-4 sm:p-6 flex flex-col items-center justify-start shadow-2xs">
+                        <p className="text-sm sm:text-lg font-bold text-[#982D49] leading-snug">
+                          הרשמה עם חברה
                         </p>
-                        <p className="text-xl sm:text-2xl font-black text-[#982D49]">
-                          710 ₪ לכל אחת
-                        </p>
-                        <p className="text-sm sm:text-base text-[#2C2422]/90">
-                          בהרשמה משותפת של שתי משתתפות עד 31.12.26, כולל מפגש הבונוס.
-                        </p>
-                        <p className="text-sm sm:text-base font-bold text-[#476653]">
-                          כ־118 ₪ למפגש.
+                        <div className="mt-2 text-3xl sm:text-5xl font-black text-[#982D49] font-display tracking-tight whitespace-nowrap">
+                          550 ₪
+                        </div>
+                        <p className="mt-0.5 text-xs sm:text-base font-bold text-[#982D49]">
+                          לכל אחת
                         </p>
                       </div>
-
-                      <p className="text-sm sm:text-base text-[#2C2422]/85 leading-relaxed pt-1">
-                        ההטבות בתוקף בהרשמה עד 31.12.26. לאחר מכן המחיר הוא 750 ₪ לחמשת מפגשי
-                        התוכנית.
-                      </p>
                     </div>
 
                     {/* Primary CTA + Secondary WhatsApp CTA */}
                     <div className="pt-4 border-t border-[#D68B98]/20 space-y-4 text-center">
                       <button
                         type="button"
-                        onClick={() => openKfarSabaForm('הרשמה אישית | 750 ₪')}
+                        onClick={() => openKfarSabaForm()}
                         className="w-full py-4 px-6 rounded-full bg-[#982D49] hover:bg-[#7A2139] text-white font-bold text-base sm:text-lg transition-all shadow-md hover:shadow-lg cursor-pointer min-h-[52px]"
                       >
-                        לשריון מקום והשארת פרטים
+                        להרשמה ותשלום
                       </button>
 
                       <div className="space-y-2.5 pt-1">
@@ -1319,43 +1164,39 @@ export const AheadOfYouMiniPage: React.FC<{ embedded?: boolean; id?: string }> =
                   </div>
                 </div>
               </section>
-            </div>
-          )}
-        </div>
 
-        {/* 7. WHAT YOU GET — SHARED ONCE FOR ALL VISITORS */}
+        {/* 7. ADDITIONAL ENVELOPE BULLETS (NO DUPLICATION) */}
         <section
           id="what-you-get"
-          className="py-12 sm:py-16 bg-[#FFFCF8] border-b border-[#D68B98]/20 scroll-mt-20"
+          className="py-10 sm:py-14 bg-[#FFFCF8] border-b border-[#D68B98]/20 scroll-mt-20"
         >
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
-              <h2 className="text-3xl sm:text-4xl font-bold text-[#982D49] font-display">
-                ומה את מקבלת?
+          <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center max-w-2xl mx-auto mb-6 sm:mb-8">
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#982D49] font-display">
+                המעטפת שמחכה לך
               </h2>
               <div className="w-16 h-0.5 bg-[#D68B98] mx-auto mt-3 rounded-full" />
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 text-right">
-              {WHAT_YOU_GET.map((item) => (
-                <div
-                  key={item.title}
-                  className="bg-white rounded-3xl p-6 sm:p-7 border border-[#D68B98]/30 shadow-2xs"
-                >
-                  <h3 className="text-xl font-bold text-[#982D49] font-display leading-snug">
-                    {item.title}
-                  </h3>
-                  <p className="mt-2.5 text-base sm:text-lg text-[#2C2422]/90 leading-relaxed">
-                    {item.description}
-                  </p>
-                </div>
-              ))}
+            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#D68B98]/30 shadow-2xs text-right">
+              <ul className="space-y-3.5 sm:space-y-4">
+                {ENVELOPE_EXTRAS.map((bullet) => (
+                  <li key={bullet} className="flex items-start gap-3">
+                    <span className="mt-1 w-6 h-6 rounded-full bg-[#EEF4F0] text-[#476653] flex items-center justify-center shrink-0">
+                      <Check size={15} strokeWidth={2.75} />
+                    </span>
+                    <span className="text-base sm:text-lg text-[#2C2422] font-medium leading-relaxed">
+                      {bullet}
+                    </span>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </section>
 
-        {/* 8A. KFAR SABA REGISTRATION FORM (ONLY WHEN SHARON + CTA CLICKED) */}
-        {audienceOption === 'sharon' && isFormOpen && (
+        {/* 8. KFAR SABA REGISTRATION FORM (OPENS WHEN CTA CLICKED) */}
+        {isFormOpen && (
           <section
             ref={kfarSabaFormRef}
             id="contact-form-box"
@@ -1368,24 +1209,53 @@ export const AheadOfYouMiniPage: React.FC<{ embedded?: boolean; id?: string }> =
                     <CheckCircle2 size={36} />
                   </div>
                   <h3 className="text-2xl font-bold text-[#982D49] font-display">
-                    תודה רבה, {submittedLead?.fullName}!
+                    פרטייך נקלטו, {submittedLead?.fullName}!
                   </h3>
                   <div className="p-4 bg-[#FAF1F3] rounded-2xl border border-[#982D49]/30 text-center space-y-1">
                     <span className="text-sm font-semibold text-[#476653] block">
-                      האפשרות שבחרת:
+                      אפשרות ההרשמה שנבחרה:
                     </span>
                     <span className="text-base sm:text-lg font-bold text-[#982D49] block">
                       {submittedLead?.selectedPlan}
                     </span>
+                    {submittedLead?.friendName && (
+                      <span className="text-sm sm:text-base font-semibold text-[#2C2422] block pt-1">
+                        שם החברה: {submittedLead.friendName}
+                      </span>
+                    )}
                   </div>
-                  <p className="text-base sm:text-lg text-[#2C2422]/90 leading-relaxed max-w-md mx-auto">
-                    פרטייך נשמרו בהצלחה במערכת. נחזור אלייך בהקדם עם כל הפרטים לקראת פתיחת המחזור
-                    הקרוב של ״עוד לפנייך״.
+                  <p className="text-base sm:text-lg font-semibold text-[#2C2422]/90 leading-relaxed max-w-md mx-auto">
+                    כדי להשלים את ההרשמה ולהבטיח את מקומך בתוכנית, יש להשלים כעת את התשלום בפייבוקס:
                   </p>
+
+                  {/* PayBox Payment Box */}
+                  <div className="p-5 sm:p-6 bg-[#FAF1F3] rounded-2xl border-2 border-[#982D49]/35 max-w-md mx-auto space-y-3.5 text-center shadow-sm">
+                    <h4 className="text-lg sm:text-xl font-black text-[#982D49] font-display">
+                      השלמת הרשמה ותשלום בפייבוקס
+                    </h4>
+                    <div className="bg-white/95 rounded-xl p-3.5 border border-[#982D49]/25 text-right space-y-1.5">
+                      <p className="text-sm sm:text-base font-black text-[#982D49] leading-snug">
+                        שימי לב: שריון המקום מותנה בתשלום.
+                      </p>
+                      <p className="text-sm font-bold text-[#2C2422] leading-relaxed">
+                        יש להקפיד לרשום את השם בטופס הפרטים ובפייבוקס באותה צורה, כדי שנוכל לשייך את התשלום אלייך.
+                      </p>
+                    </div>
+                    <a
+                      href={AHEAD_OF_YOU_PAYBOX_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-2.5 w-full py-3.5 px-6 bg-[#982D49] hover:bg-[#7A2139] text-white rounded-full font-bold text-base sm:text-lg shadow-md hover:shadow-lg transition-all min-h-[50px]"
+                    >
+                      <CreditCard className="w-5 h-5 shrink-0" />
+                      <span>מעבר לתשלום בפייבוקס</span>
+                      <ExternalLink className="w-4 h-4 shrink-0" />
+                    </a>
+                  </div>
 
                   <div className="pt-2 p-4 bg-[#FAF6F2] rounded-2xl border border-[#D68B98]/30 max-w-md mx-auto space-y-3 text-center">
                     <p className="text-sm sm:text-base font-bold text-[#982D49]">
-                      רוצה לבוא עם חברה וליהנות מההטבה המשותפת עד 31.12.26?
+                      רוצה לבוא עם חברה? בהרשמה משותפת המחיר הוא 550 ₪ לכל אחת.
                     </p>
                     <ShareButton
                       variant="primary"
@@ -1422,7 +1292,7 @@ export const AheadOfYouMiniPage: React.FC<{ embedded?: boolean; id?: string }> =
                       onClick={handleResetForm}
                       className="text-sm text-[#2C2422]/70 hover:text-[#982D49] underline cursor-pointer"
                     >
-                      השארת פרטים למשתתפת נוספת
+                      רישום משתתפת נוספת
                     </button>
                   </div>
                 </div>
@@ -1430,10 +1300,92 @@ export const AheadOfYouMiniPage: React.FC<{ embedded?: boolean; id?: string }> =
                 <form onSubmit={handleSubmit} className="space-y-4 text-right" noValidate>
                   <div className="text-center pb-3 border-b border-[#D68B98]/20 space-y-1.5">
                     <h3 className="text-2xl sm:text-3xl font-bold text-[#982D49] font-display">
-                      בואי נתחבר
+                      שמחות שאת מצטרפת אלינו!
                     </h3>
                     <p className="text-base text-[#2C2422]/85">
-                      השאירי פרטים ונחזור אלייך עם כל המידע לקראת פתיחת המחזור הקרוב.
+                      מלאי את פרטייך, בחרי את אפשרות ההרשמה המתאימה לך והמשיכי לתשלום להבטחת מקומך בתוכנית.
+                    </p>
+                  </div>
+
+                  {/* Registration Option Moved to Top of Form */}
+                  <div className="pt-1 pb-2 border-b border-[#D68B98]/20">
+                    <span className="block text-sm sm:text-base font-bold text-[#982D49] mb-2">
+                      בחרי אפשרות הרשמה
+                    </span>
+                    <div className="space-y-2">
+                      {REGISTRATION_OPTIONS.map((option) => {
+                        const isSelected = selectedPlan === option.label;
+                        return (
+                          <button
+                            key={option.id}
+                            type="button"
+                            onClick={() => {
+                              setSelectedPlan(option.label);
+                              if (
+                                option.label !== 'הרשמה עם חברה | 550 ₪ לכל אחת' &&
+                                formErrors.friendName
+                              ) {
+                                setFormErrors({ ...formErrors, friendName: undefined });
+                              }
+                            }}
+                            aria-pressed={isSelected}
+                            className={`w-full p-3.5 rounded-2xl border transition-all cursor-pointer flex items-center gap-3 text-right min-h-[48px] ${
+                              isSelected
+                                ? 'bg-[#FAF1F3] border-2 border-[#982D49] text-[#982D49] font-bold'
+                                : 'bg-white border-[#D68B98]/35 text-[#2C2422] hover:border-[#982D49]/50 font-medium'
+                            }`}
+                          >
+                            <span
+                              className={`w-4 h-4 rounded-full border flex items-center justify-center shrink-0 ${
+                                isSelected
+                                  ? 'border-[#982D49] bg-[#982D49]'
+                                  : 'border-gray-400 bg-white'
+                              }`}
+                            >
+                              {isSelected && <span className="w-1.5 h-1.5 rounded-full bg-white" />}
+                            </span>
+                            <span className="text-sm sm:text-base leading-snug">{option.label}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+
+                    {isFriendPlan && (
+                      <div className="mt-3 p-3.5 rounded-2xl bg-[#FAF1F3] border border-[#982D49]/30 animate-in fade-in duration-200">
+                        <label
+                          htmlFor="friendName"
+                          className="block text-sm sm:text-base font-semibold text-[#982D49] mb-1"
+                        >
+                          שם מלא של החברה <span className="text-[#982D49]">*</span>
+                        </label>
+                        <input
+                          id="friendName"
+                          type="text"
+                          required
+                          value={friendName}
+                          onChange={(e) => {
+                            setFriendName(e.target.value);
+                            if (formErrors.friendName)
+                              setFormErrors({ ...formErrors, friendName: undefined });
+                          }}
+                          placeholder="השם המלא של החברה שאיתה את נרשמת"
+                          className={`w-full px-4 py-3 rounded-xl border text-base bg-white focus:outline-none transition-all ${
+                            formErrors.friendName
+                              ? 'border-red-400 ring-2 ring-red-100'
+                              : 'border-[#D68B98]/45 focus:border-[#982D49] focus:ring-2 focus:ring-[#982D49]/10'
+                          }`}
+                        />
+                        {formErrors.friendName && (
+                          <p className="mt-1 text-sm text-red-600 flex items-center gap-1">
+                            <AlertCircle size={14} />
+                            <span>{formErrors.friendName}</span>
+                          </p>
+                        )}
+                      </div>
+                    )}
+
+                    <p className="mt-2.5 text-sm text-[#476653] font-medium">
+                      הסדרה כוללת 4 מפגשים בני 3 שעות כל אחד (בשתי אפשרויות ההרשמה).
                     </p>
                   </div>
 
@@ -1538,45 +1490,6 @@ export const AheadOfYouMiniPage: React.FC<{ embedded?: boolean; id?: string }> =
                     )}
                   </div>
 
-                  {/* Short Registration Option */}
-                  <div className="pt-1">
-                    <span className="block text-sm sm:text-base font-bold text-[#982D49] mb-2">
-                      אפשרות הרשמה
-                    </span>
-                    <div className="space-y-2">
-                      {REGISTRATION_OPTIONS.map((option) => {
-                        const isSelected = selectedPlan === option.label;
-                        return (
-                          <button
-                            key={option.id}
-                            type="button"
-                            onClick={() => setSelectedPlan(option.label)}
-                            aria-pressed={isSelected}
-                            className={`w-full p-3.5 rounded-2xl border transition-all cursor-pointer flex items-center gap-3 text-right min-h-[48px] ${
-                              isSelected
-                                ? 'bg-[#FAF1F3] border-2 border-[#982D49] text-[#982D49] font-bold'
-                                : 'bg-white border-[#D68B98]/35 text-[#2C2422] hover:border-[#982D49]/50 font-medium'
-                            }`}
-                          >
-                            <span
-                              className={`w-4 h-4 rounded-full border flex items-center justify-center shrink-0 ${
-                                isSelected
-                                  ? 'border-[#982D49] bg-[#982D49]'
-                                  : 'border-gray-400 bg-white'
-                              }`}
-                            >
-                              {isSelected && <span className="w-1.5 h-1.5 rounded-full bg-white" />}
-                            </span>
-                            <span className="text-sm sm:text-base leading-snug">{option.label}</span>
-                          </button>
-                        );
-                      })}
-                    </div>
-                    <p className="mt-2 text-sm text-[#476653] font-medium">
-                      בהרשמה עד 31.12.26 יתווסף מפגש בונוס ללא תשלום.
-                    </p>
-                  </div>
-
                   {/* Message (Optional) */}
                   <div>
                     <label
@@ -1615,233 +1528,48 @@ export const AheadOfYouMiniPage: React.FC<{ embedded?: boolean; id?: string }> =
                     </label>
                   </div>
 
+                  <div className="bg-[#FAF1F3] rounded-2xl p-3.5 border border-[#982D49]/25 text-right space-y-1">
+                    <p className="text-sm font-black text-[#982D49]">
+                      שימי לב: שריון המקום מותנה בתשלום בפייבוקס (הקישור יופיע מיד לאחר שליחת הטופס).
+                    </p>
+                    <p className="text-xs sm:text-sm font-bold text-[#2C2422]/90">
+                      יש להקפיד לרשום את השם בטופס הפרטים ובפייבוקס באותה צורה.
+                    </p>
+                  </div>
+
                   {/* Submit Button */}
-                  <div className="pt-2">
+                  <div className="pt-1">
                     <button
                       type="submit"
                       disabled={isSubmitting}
                       className="w-full py-4 px-6 text-base sm:text-lg font-bold text-white bg-[#982D49] hover:bg-[#7A2139] active:scale-[0.99] rounded-full shadow-md hover:shadow-lg transition-all cursor-pointer disabled:opacity-70 min-h-[52px]"
                     >
-                      {isSubmitting ? 'שומרת פרטים...' : 'שליחת פרטים'}
+                      {isSubmitting ? 'שומרת פרטים...' : 'הרשמה ומעבר לתשלום'}
                     </button>
                   </div>
 
-                  <p className="text-center text-sm text-[#2C2422]/75 pt-1 leading-relaxed">
-                    הפרטים ישמשו ליצירת קשר אישי בלבד. עדכונים שיווקיים יישלחו רק למי שבחרה בכך.
-                  </p>
+                  <div className="text-center text-xs sm:text-sm text-[#2C2422]/75 pt-1 leading-relaxed space-y-1">
+                    <p>
+                      בלחיצה על &quot;הרשמה ומעבר לתשלום&quot; הנך מאשרת את{' '}
+                      <button
+                        type="button"
+                        onClick={() => setActiveModal('terms')}
+                        className="underline hover:text-[#982D49] transition-colors cursor-pointer font-semibold"
+                      >
+                        תקנון התוכנית
+                      </button>
+                      .
+                    </p>
+                    <p>
+                      פרטייך ישמשו לטיפול בהרשמה וליצירת קשר לגבי התוכנית. עדכונים שיווקיים יישלחו רק למי שבחרה בכך.
+                    </p>
+                  </div>
                 </form>
               )}
             </div>
           </section>
         )}
 
-        {/* 8B. OTHER REGIONS IN ISRAEL FORM (ONLY WHEN NATIONAL SELECTED) */}
-        {audienceOption === 'national' && (
-          <section
-            ref={nationalFormRef}
-            id="national-region-form"
-            className="py-12 sm:py-16 bg-[#F2F6F3] border-b border-[#476653]/20 px-4 sm:px-6 scroll-mt-20 animate-in fade-in duration-300"
-          >
-            <div className="max-w-xl mx-auto bg-white rounded-3xl p-6 sm:p-10 border-2 border-[#476653]/35 shadow-xl text-right space-y-6">
-              <div className="space-y-3">
-                <h3 className="text-2xl sm:text-3xl font-bold text-[#476653] font-display">
-                  רוצה שנגיע גם אליכן?
-                </h3>
-                <div className="space-y-2 text-base sm:text-lg text-[#2C2422]/90 leading-relaxed">
-                  <p>נשמח להביא את ״עוד לפנייך״ גם ליישובים נוספים.</p>
-                  <p>
-                    אם יש לכן קבוצה, מרכז קהילתי או מקום שיכול לארח אותנו, נשמח לשמוע. אפשר
-                    להשאיר פרטים גם בהתעניינות אישית.
-                  </p>
-                  <p className="font-semibold text-[#476653]">
-                    אם תיפתח קבוצה באזור שלך, נעדכן אותך במועדים, במיקום ובמחיר.
-                  </p>
-                </div>
-              </div>
-
-              {isNationalSubmitted ? (
-                <div className="text-center py-6 space-y-4 animate-in fade-in duration-300">
-                  <div className="w-16 h-16 rounded-full bg-[#EEF4F0] text-[#476653] mx-auto flex items-center justify-center">
-                    <CheckCircle2 size={34} />
-                  </div>
-                  <h4 className="text-2xl font-bold text-[#476653] font-display">
-                    תודה רבה, {submittedNationalLead?.name}!
-                  </h4>
-                  <p className="text-base sm:text-lg text-[#2C2422]/90 leading-relaxed max-w-md mx-auto">
-                    קיבלנו את פנייתך עבור <strong>{submittedNationalLead?.town}</strong> ונחזור
-                    אלייך בהקדם כדי לבדוק יחד את האפשרויות לקבוצה באזורך.
-                  </p>
-                  <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
-                    <a
-                      href={`https://wa.me/${CONTACTS.dalit.cleanNumber}?text=${encodeURIComponent(
-                        `היי דלית, אני מתעניינת בתוכנית "עוד לפנייך" (הגעתי מדף הנחיתה של התוכנית) והשארתי פרטים לבדיקת קבוצה ביישוב ${submittedNationalLead?.town || ''}. שמי ${submittedNationalLead?.name || ''}.`
-                      )}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-2 px-5 py-3 bg-[#476653] hover:bg-[#385242] text-white text-sm sm:text-base font-bold rounded-full transition-colors w-full sm:w-auto"
-                    >
-                      <WhatsAppIcon className="w-4 h-4 text-white" />
-                      <span>שיחה עם דלית</span>
-                    </a>
-                    <a
-                      href={`https://wa.me/${CONTACTS.elsie.cleanNumber}?text=${encodeURIComponent(
-                        `היי אלסי, אני מתעניינת בתוכנית "עוד לפנייך" (הגעתי מדף הנחיתה של התוכנית) והשארתי פרטים לבדיקת קבוצה ביישוב ${submittedNationalLead?.town || ''}. שמי ${submittedNationalLead?.name || ''}.`
-                      )}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-2 px-5 py-3 bg-[#476653] hover:bg-[#385242] text-white text-sm sm:text-base font-bold rounded-full transition-colors w-full sm:w-auto"
-                    >
-                      <WhatsAppIcon className="w-4 h-4 text-white" />
-                      <span>שיחה עם אלסי</span>
-                    </a>
-                  </div>
-                  <div className="pt-2">
-                    <button
-                      type="button"
-                      onClick={handleResetNationalForm}
-                      className="text-sm text-[#2C2422]/70 hover:text-[#476653] underline cursor-pointer"
-                    >
-                      לשליחת פנייה נוספת
-                    </button>
-                  </div>
-                </div>
-              ) : (
-                <form onSubmit={handleNationalSubmit} className="space-y-4 text-right" noValidate>
-                  <div>
-                    <label
-                      htmlFor="national-name"
-                      className="block text-sm sm:text-base font-semibold text-[#2C2422] mb-1"
-                    >
-                      שם מלא <span className="text-[#982D49]">*</span>
-                    </label>
-                    <input
-                      id="national-name"
-                      type="text"
-                      required
-                      value={nationalName}
-                      onChange={(e) => {
-                        setNationalName(e.target.value);
-                        if (nationalErrors.name)
-                          setNationalErrors({ ...nationalErrors, name: undefined });
-                      }}
-                      placeholder="השם המלא שלך"
-                      className={`w-full px-4 py-3 rounded-xl border text-base bg-white focus:outline-none transition-all ${
-                        nationalErrors.name
-                          ? 'border-red-400 ring-2 ring-red-100'
-                          : 'border-[#476653]/35 focus:border-[#476653] focus:ring-2 focus:ring-[#476653]/15'
-                      }`}
-                    />
-                    {nationalErrors.name && (
-                      <p className="mt-1 text-sm text-red-600 flex items-center gap-1">
-                        <AlertCircle size={14} />
-                        <span>{nationalErrors.name}</span>
-                      </p>
-                    )}
-                  </div>
-
-                  <div>
-                    <label
-                      htmlFor="national-phone"
-                      className="block text-sm sm:text-base font-semibold text-[#2C2422] mb-1"
-                    >
-                      מספר נייד <span className="text-[#982D49]">*</span>
-                    </label>
-                    <input
-                      id="national-phone"
-                      type="tel"
-                      required
-                      dir="ltr"
-                      value={nationalPhone}
-                      onChange={(e) => {
-                        setNationalPhone(e.target.value);
-                        if (nationalErrors.phone)
-                          setNationalErrors({ ...nationalErrors, phone: undefined });
-                      }}
-                      placeholder="050-1234567"
-                      className={`w-full px-4 py-3 rounded-xl border text-base bg-white text-right focus:outline-none transition-all ${
-                        nationalErrors.phone
-                          ? 'border-red-400 ring-2 ring-red-100'
-                          : 'border-[#476653]/35 focus:border-[#476653] focus:ring-2 focus:ring-[#476653]/15'
-                      }`}
-                    />
-                    {nationalErrors.phone && (
-                      <p className="mt-1 text-sm text-red-600 flex items-center gap-1">
-                        <AlertCircle size={14} />
-                        <span>{nationalErrors.phone}</span>
-                      </p>
-                    )}
-                  </div>
-
-                  <div>
-                    <label
-                      htmlFor="national-town"
-                      className="block text-sm sm:text-base font-semibold text-[#2C2422] mb-1"
-                    >
-                      יישוב <span className="text-[#982D49]">*</span>
-                    </label>
-                    <input
-                      id="national-town"
-                      type="text"
-                      required
-                      value={nationalTown}
-                      onChange={(e) => {
-                        setNationalTown(e.target.value);
-                        if (nationalErrors.town)
-                          setNationalErrors({ ...nationalErrors, town: undefined });
-                      }}
-                      placeholder="באיזה יישוב תרצי שניפגש?"
-                      className={`w-full px-4 py-3 rounded-xl border text-base bg-white focus:outline-none transition-all ${
-                        nationalErrors.town
-                          ? 'border-red-400 ring-2 ring-red-100'
-                          : 'border-[#476653]/35 focus:border-[#476653] focus:ring-2 focus:ring-[#476653]/15'
-                      }`}
-                    />
-                    {nationalErrors.town && (
-                      <p className="mt-1 text-sm text-red-600 flex items-center gap-1">
-                        <AlertCircle size={14} />
-                        <span>{nationalErrors.town}</span>
-                      </p>
-                    )}
-                  </div>
-
-                  <div>
-                    <label
-                      htmlFor="national-hosting"
-                      className="block text-sm sm:text-base font-semibold text-[#2C2422] mb-1"
-                    >
-                      יש לכן קבוצה או מקום שיכול לארח?{' '}
-                      <span className="text-xs sm:text-sm font-normal text-[#2C2422]/65">
-                        (לא חובה)
-                      </span>
-                    </label>
-                    <textarea
-                      id="national-hosting"
-                      rows={2}
-                      value={nationalHosting}
-                      onChange={(e) => setNationalHosting(e.target.value)}
-                      placeholder="לדוגמה: קבוצת חברות, מרכז קהילתי, בית מארח או פנייה אישית..."
-                      className="w-full px-4 py-3 rounded-xl border border-[#476653]/35 text-base bg-white focus:outline-none focus:border-[#476653] focus:ring-2 focus:ring-[#476653]/15 transition-all resize-none"
-                    />
-                  </div>
-
-                  <div className="pt-2">
-                    <button
-                      type="submit"
-                      disabled={isNationalSubmitting}
-                      className="w-full py-4 px-6 text-base sm:text-lg font-bold text-white bg-[#476653] hover:bg-[#385242] active:scale-[0.99] rounded-full shadow-md hover:shadow-lg transition-all cursor-pointer disabled:opacity-70 min-h-[52px]"
-                    >
-                      {isNationalSubmitting ? 'שומרת פרטים...' : 'אשמח לשמוע על קבוצה באזור שלי'}
-                    </button>
-                  </div>
-
-                  <p className="text-center text-sm text-[#2C2422]/75 pt-1">
-                    הפרטים ישמשו ליצירת קשר אישי בלבד.
-                  </p>
-                </form>
-              )}
-            </div>
-          </section>
-        )}
 
         {/* 9. ENDING CTA */}
         <section id="ending-cta" className="py-12 sm:py-16 bg-[#982D49] text-white px-4 sm:px-6">
@@ -1902,7 +1630,11 @@ export const AheadOfYouMiniPage: React.FC<{ embedded?: boolean; id?: string }> =
       </footer>
 
       {/* LEGAL MODALS (Terms & Privacy) */}
-      <LegalModals activeModal={activeModal} closeModal={() => setActiveModal(null)} />
+      <LegalModals
+        activeModal={activeModal}
+        closeModal={() => setActiveModal(null)}
+        variant="ahead-of-you"
+      />
 
       {/* FLOATING WHATSAPP WIDGET */}
       <div

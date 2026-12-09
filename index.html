@@ -32,6 +32,37 @@
     
     <script>
         (function() {
+            // Polyfills for older iOS Safari (< 15.4) so React 19 / dependencies never crash
+            if (typeof Object.hasOwn !== 'function') {
+                Object.hasOwn = function(obj, prop) {
+                    return obj != null && Object.prototype.hasOwnProperty.call(obj, prop);
+                };
+            }
+            if (!String.prototype.replaceAll) {
+                String.prototype.replaceAll = function(str, newStr) {
+                    if (Object.prototype.toString.call(str).toLowerCase() === '[object regexp]') {
+                        return this.replace(str, newStr);
+                    }
+                    return this.split(str).join(newStr);
+                };
+            }
+            if (!Array.prototype.at) {
+                Array.prototype.at = function(n) {
+                    n = Math.trunc(n) || 0;
+                    if (n < 0) n += this.length;
+                    if (n < 0 || n >= this.length) return undefined;
+                    return this[n];
+                };
+            }
+            if (!String.prototype.at) {
+                String.prototype.at = function(n) {
+                    n = Math.trunc(n) || 0;
+                    if (n < 0) n += this.length;
+                    if (n < 0 || n >= this.length) return undefined;
+                    return this.charAt(n);
+                };
+            }
+
             try {
                 var p = (window.location.pathname || '').toLowerCase();
                 var s = window.location.search || '';
@@ -85,6 +116,67 @@
                     }
                 }
 
+                // If visiting Ahead of You (60+) in any form (path, query, hash, or proxy referrer)
+                var decodedP = p;
+                var decodedH = h;
+                var decodedS = s;
+                var decodedRef = '';
+                try { decodedP = decodeURIComponent(p); } catch (e) {}
+                try { decodedH = decodeURIComponent(h); } catch (e) {}
+                try { decodedS = decodeURIComponent(s).toLowerCase(); } catch (e) {}
+                try { decodedRef = decodeURIComponent(document.referrer || '').toLowerCase(); } catch (e) {}
+
+                var hasExplicitOtherRoute =
+                    params.has('section') ||
+                    (decodedP && decodedP !== '/' && !decodedP.includes('ahead-of-you') && !decodedP.includes('od-lefanayich')) ||
+                    (decodedH && decodedH !== '#' && decodedH !== '#/' && decodedH !== '#_=_' && !decodedH.includes('ahead-of-you') && !decodedH.includes('od-lefanayich'));
+
+                var isAheadOfYou = decodedP.includes('ahead-of-you') ||
+                                   decodedP.includes('od-lefanayich') ||
+                                   decodedP.includes('od_lefanayich') ||
+                                   decodedP.includes('עוד-לפנייך') ||
+                                   decodedH.includes('ahead-of-you') ||
+                                   decodedH.includes('od-lefanayich') ||
+                                   decodedH.includes('od_lefanayich') ||
+                                   decodedH.includes('עוד-לפנייך') ||
+                                   decodedS.includes('ahead-of-you') ||
+                                   decodedS.includes('od-lefanayich') ||
+                                   params.has('ahead-of-you') ||
+                                   params.has('od-lefanayich') ||
+                                   params.get('p') === 'ahead-of-you' ||
+                                   params.get('page') === 'ahead-of-you' ||
+                                   params.get('program') === 'ahead-of-you' ||
+                                   (!hasExplicitOtherRoute && decodedRef.includes('ahead-of-you'));
+
+                if (isAheadOfYou) {
+                    var aheadTargetHash = (decodedP.includes('/p/ahead-of-you') || decodedH.includes('/p/ahead-of-you'))
+                        ? '#/p/ahead-of-you'
+                        : '#/ahead-of-you';
+                    var aheadParams = new URLSearchParams(s);
+                    aheadParams.set('p', 'ahead-of-you');
+                    var aheadQuery = aheadParams.toString();
+                    var aheadTargetUrl = '/' + (aheadQuery ? ('?' + aheadQuery) : '') + aheadTargetHash;
+
+                    if (p !== '/' || window.location.hash !== aheadTargetHash || params.get('p') !== 'ahead-of-you') {
+                        var didReplaceState = false;
+                        if (window.history && window.history.replaceState) {
+                            try {
+                                window.history.replaceState(null, '', aheadTargetUrl);
+                                didReplaceState = true;
+                            } catch (e) {
+                                didReplaceState = false;
+                            }
+                        }
+                        if (!didReplaceState) {
+                            window.location.replace(aheadTargetUrl);
+                            return;
+                        }
+                    }
+                    h = aheadTargetHash.toLowerCase();
+                    s = aheadQuery ? ('?' + aheadQuery) : '';
+                    p = '/';
+                }
+
                 // If visiting responses or inquiries path/query
                 var isResponses = p.includes('responses') || p.includes('inquiries') || h.includes('responses') || h.includes('inquiries') || params.has('responses') || params.has('inquiries');
                 if (isResponses) {
@@ -105,14 +197,14 @@
                 }
 
                 // Fix any hash missing a leading slash (e.g., #recipes -> #/recipes, #programs -> #/programs)
-                if (h && h.startsWith('#') && !h.startsWith('#/')) {
+                if (h && h.startsWith('#') && !h.startsWith('#/') && h !== '#_=_') {
                     var cleanHash = '#/' + h.slice(1);
                     window.location.replace(cleanHash + s);
                     return;
                 }
 
                 // Standard pathname to hash rewrite for SPA navigation
-                if (p && p !== '/' && !h) {
+                if (p && p !== '/' && (!h || h === '#' || h === '#/' || h === '#_=_')) {
                     var cleanP = p.startsWith('/') ? p : ('/' + p);
                     cleanP = cleanP.replace(/\/+$/, '') || '/';
                     window.location.replace('/#' + cleanP + s);

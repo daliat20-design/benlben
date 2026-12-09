@@ -1,13 +1,17 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { 
   Users, Phone, Mail, Calendar, MessageCircle, 
   Trash2, Search, ExternalLink, Copy, Check, Sparkles,
-  Layers, ChevronDown, ChevronUp, AlertCircle
+  Layers, ChevronDown, ChevronUp, AlertCircle, CreditCard, CheckCircle2, FileText
 } from 'lucide-react';
 import { 
   InquirySubmission, 
+  PaymentMethod,
+  getPaymentMethodLabel,
   subscribeToInquiries, 
+  updateInquiryPayment,
+  updateInquiryStatusNote,
   deleteInquiry 
 } from '../utils/inquiryStorage';
 
@@ -19,6 +23,12 @@ export const InquiriesTab: React.FC = () => {
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [deletingId, setDeletingId] = useState<string | null>(null);
   const [deleteConfirmId, setDeleteConfirmId] = useState<string | null>(null);
+  const [updatingPaidId, setUpdatingPaidId] = useState<string | null>(null);
+  const [statusDrafts, setStatusDrafts] = useState<Record<string, string>>({});
+  const [savingStatusId, setSavingStatusId] = useState<string | null>(null);
+  const [savedStatusId, setSavedStatusId] = useState<string | null>(null);
+  const [statusSaveErrors, setStatusSaveErrors] = useState<Record<string, string>>({});
+  const savingStatusSetRef = useRef<Set<string>>(new Set());
 
   useEffect(() => {
     const unsubscribe = subscribeToInquiries((items) => {
@@ -36,7 +46,8 @@ export const InquiriesTab: React.FC = () => {
       inq.phone.includes(term) ||
       inq.email.toLowerCase().includes(term) ||
       (inq.programs && inq.programs.some((p) => p.toLowerCase().includes(term))) ||
-      (inq.notes && inq.notes.toLowerCase().includes(term))
+      (inq.notes && inq.notes.toLowerCase().includes(term)) ||
+      (inq.statusNote && inq.statusNote.toLowerCase().includes(term))
     );
   });
 
@@ -55,8 +66,81 @@ export const InquiriesTab: React.FC = () => {
     }
   };
 
+  const handleSetPaid = async (
+    inq: InquirySubmission,
+    nextPaid: boolean,
+    method?: PaymentMethod | ''
+  ) => {
+    setUpdatingPaidId(inq.id);
+    try {
+      const resolvedMethod = nextPaid ? (method ?? inq.paymentMethod ?? '') : '';
+      const { paidAt, paymentMethod } = await updateInquiryPayment(inq.id, nextPaid, resolvedMethod);
+      setInquiries((prev) =>
+        prev.map((item) =>
+          item.id === inq.id ? { ...item, paid: nextPaid, paidAt, paymentMethod } : item
+        )
+      );
+    } finally {
+      setUpdatingPaidId(null);
+    }
+  };
+
+  const handleSaveStatusNote = async (inq: InquirySubmission, overrideText?: string) => {
+    if (savingStatusSetRef.current.has(inq.id)) return;
+    const rawDraft =
+      overrideText !== undefined
+        ? overrideText
+        : statusDrafts[inq.id] !== undefined
+          ? statusDrafts[inq.id]
+          : inq.statusNote || '';
+    const nextText = rawDraft.trim();
+    const currentText = (inq.statusNote || '').trim();
+    if (nextText === currentText) return;
+
+    savingStatusSetRef.current.add(inq.id);
+    setSavingStatusId(inq.id);
+    setStatusSaveErrors((prev) => {
+      if (!prev[inq.id]) return prev;
+      const copy = { ...prev };
+      delete copy[inq.id];
+      return copy;
+    });
+
+    try {
+      const { statusNote, statusUpdatedAt, savedFirestore, errorMessage } =
+        await updateInquiryStatusNote(inq.id, nextText);
+      if (!savedFirestore) {
+        setStatusSaveErrors((prev) => ({
+          ...prev,
+          [inq.id]: `לא נשמר בענן (${errorMessage || 'שגיאת חיבור או הרשאה'}). נסי שוב.`,
+        }));
+        return;
+      }
+      setInquiries((prev) =>
+        prev.map((item) =>
+          item.id === inq.id ? { ...item, statusNote, statusUpdatedAt } : item
+        )
+      );
+      setStatusDrafts((prev) => {
+        const copy = { ...prev };
+        delete copy[inq.id];
+        return copy;
+      });
+      setSavedStatusId(inq.id);
+      setTimeout(() => {
+        setSavedStatusId((prev) => (prev === inq.id ? null : prev));
+      }, 2500);
+    } finally {
+      savingStatusSetRef.current.delete(inq.id);
+      setSavingStatusId(null);
+    }
+  };
+
   const copyInquiryDetails = (inq: InquirySubmission) => {
-    const text = `🌸 פניית התעניינות - בין לבין\nשם: ${inq.fullName}\nטלפון: ${inq.phone}\nאימייל: ${inq.email}\nתוכניות שמעניינות: ${(inq.programs || []).join(', ') || 'לא צוין'}\nכמה מילים: ${inq.notes || 'אין'}\nתאריך: ${new Date(inq.submittedAt).toLocaleDateString('he-IL')}`;
+    const paymentLabel = inq.paid
+      ? `שולם ✓${inq.paymentMethod ? ` (${getPaymentMethodLabel(inq.paymentMethod)})` : ''}`
+      : 'טרם שולם';
+    const text = `🌸 פניית התעניינות - בין לבין\nשם: ${inq.fullName}\nטלפון: ${inq.phone}\nאימייל: ${inq.email}\nסטטוס תשלום: ${paymentLabel}${inq.statusNote ? `\nסטטוס ההתעניינות: ${inq.statusNote}` : ''}\nתוכניות שמעניינות: ${(inq.programs || []).join(', ') || 'לא צוין'}\nכמה מילים: ${inq.notes || 'אין'}\nתאריך: ${new Date(inq.submittedAt).toLocaleDateString('he-IL')}`;
     navigator.clipboard.writeText(text);
     setCopiedId(inq.id);
     setTimeout(() => setCopiedId(null), 2500);
@@ -242,6 +326,79 @@ export const InquiriesTab: React.FC = () => {
                     </div>
                   </div>
 
+                  {/* Payment Status & Media (Bit / PayBox) */}
+                  <div className="mb-4 p-3 rounded-2xl bg-slate-50 border border-slate-200 flex flex-wrap items-center gap-2">
+                    <span className="text-xs font-bold text-slate-600 flex items-center gap-1">
+                      <CreditCard className="w-3.5 h-3.5 text-brand-orange" />
+                      <span>תשלום:</span>
+                    </span>
+                    {inq.paid ? (
+                      <>
+                        <span className="inline-flex items-center gap-1 text-xs font-black px-2.5 py-1 rounded-full bg-emerald-600 text-white">
+                          <CheckCircle2 className="w-3.5 h-3.5" />
+                          <span>
+                            שולם
+                            {inq.paymentMethod
+                              ? ` ב${getPaymentMethodLabel(inq.paymentMethod)}`
+                              : ''}{' '}
+                            ✓
+                          </span>
+                        </span>
+                        <button
+                          type="button"
+                          disabled={updatingPaidId === inq.id}
+                          onClick={() => handleSetPaid(inq, true, 'bit')}
+                          className={`text-xs font-black px-2.5 py-1 rounded-full border cursor-pointer ${
+                            inq.paymentMethod === 'bit'
+                              ? 'bg-cyan-600 text-white border-cyan-600'
+                              : 'bg-white text-cyan-800 border-cyan-200 hover:bg-cyan-50'
+                          }`}
+                        >
+                          ביט
+                        </button>
+                        <button
+                          type="button"
+                          disabled={updatingPaidId === inq.id}
+                          onClick={() => handleSetPaid(inq, true, 'paybox')}
+                          className={`text-xs font-black px-2.5 py-1 rounded-full border cursor-pointer ${
+                            inq.paymentMethod === 'paybox'
+                              ? 'bg-indigo-600 text-white border-indigo-600'
+                              : 'bg-white text-indigo-800 border-indigo-200 hover:bg-indigo-50'
+                          }`}
+                        >
+                          פייבוקס
+                        </button>
+                        <button
+                          type="button"
+                          disabled={updatingPaidId === inq.id}
+                          onClick={() => handleSetPaid(inq, false, '')}
+                          className="text-xs font-bold text-gray-500 hover:text-rose-600 mr-auto cursor-pointer"
+                        >
+                          ביטול
+                        </button>
+                      </>
+                    ) : (
+                      <>
+                        <button
+                          type="button"
+                          disabled={updatingPaidId === inq.id}
+                          onClick={() => handleSetPaid(inq, true, 'bit')}
+                          className="text-xs font-black px-3 py-1 rounded-full border bg-cyan-50 text-cyan-800 border-cyan-300 hover:bg-cyan-600 hover:text-white cursor-pointer transition-colors"
+                        >
+                          ✓ שולם בביט
+                        </button>
+                        <button
+                          type="button"
+                          disabled={updatingPaidId === inq.id}
+                          onClick={() => handleSetPaid(inq, true, 'paybox')}
+                          className="text-xs font-black px-3 py-1 rounded-full border bg-indigo-50 text-indigo-800 border-indigo-300 hover:bg-indigo-600 hover:text-white cursor-pointer transition-colors"
+                        >
+                          ✓ שולם בפייבוקס
+                        </button>
+                      </>
+                    )}
+                  </div>
+
                   {/* Notes if present */}
                   {inq.notes && (
                     <div className="p-3.5 rounded-2xl bg-brand-cream/50 border border-brand-beige text-sm text-gray-800 mb-4 leading-relaxed">
@@ -251,6 +408,89 @@ export const InquiriesTab: React.FC = () => {
                       {inq.notes}
                     </div>
                   )}
+
+                  {/* Inquiry Follow-up Status Note */}
+                  {(() => {
+                    const draftVal =
+                      statusDrafts[inq.id] !== undefined
+                        ? statusDrafts[inq.id]
+                        : inq.statusNote || '';
+                    const isUnchanged = draftVal.trim() === (inq.statusNote || '').trim();
+                    return (
+                      <div className="p-3.5 rounded-2xl bg-amber-50/50 border border-amber-200/90 space-y-2 mb-4">
+                        <div className="flex items-center justify-between gap-2 flex-wrap">
+                          <span className="text-xs font-black text-brand-green flex items-center gap-1.5">
+                            <FileText className="w-3.5 h-3.5 text-brand-orange" />
+                            <span>סטטוס ההתעניינות</span>
+                          </span>
+                          {inq.statusUpdatedAt && (
+                            <span className="text-[11px] font-mono text-gray-500">
+                              {new Date(inq.statusUpdatedAt).toLocaleString('he-IL', {
+                                timeZone: 'Asia/Jerusalem',
+                                day: '2-digit',
+                                month: '2-digit',
+                                hour: '2-digit',
+                                minute: '2-digit',
+                              })}
+                            </span>
+                          )}
+                        </div>
+                        <textarea
+                          rows={2}
+                          maxLength={2000}
+                          value={draftVal}
+                          onChange={(e) =>
+                            setStatusDrafts((prev) => ({
+                              ...prev,
+                              [inq.id]: e.target.value,
+                            }))
+                          }
+                          onBlur={() => {
+                            if (!isUnchanged) handleSaveStatusNote(inq);
+                          }}
+                          placeholder="כתבי כאן כמה מילים על סטטוס ההתעניינות..."
+                          className="w-full rounded-xl border border-brand-beige bg-white px-3 py-2 text-xs sm:text-sm text-slate-900 focus:outline-none focus:border-brand-orange resize-y"
+                        />
+                        <div className="flex items-center justify-between gap-2 flex-wrap">
+                          <div className="flex items-center gap-2">
+                            <button
+                              type="button"
+                              disabled={savingStatusId === inq.id || isUnchanged}
+                              onClick={() => handleSaveStatusNote(inq)}
+                              className="inline-flex items-center gap-1 bg-brand-green hover:bg-brand-orange disabled:opacity-50 disabled:cursor-not-allowed text-white text-xs font-black px-3 py-1.5 rounded-full transition-colors cursor-pointer"
+                            >
+                              <Check className="w-3.5 h-3.5" />
+                              <span>{savingStatusId === inq.id ? 'שומר...' : 'שמירת סטטוס'}</span>
+                            </button>
+                            {(inq.statusNote || draftVal) && (
+                              <button
+                                type="button"
+                                disabled={savingStatusId === inq.id}
+                                onMouseDown={(e) => e.preventDefault()}
+                                onClick={() => {
+                                  setStatusDrafts((prev) => ({ ...prev, [inq.id]: '' }));
+                                  handleSaveStatusNote(inq, '');
+                                }}
+                                className="text-xs font-bold text-gray-500 hover:text-rose-600 cursor-pointer"
+                              >
+                                ניקוי
+                              </button>
+                            )}
+                          </div>
+                          {savedStatusId === inq.id && (
+                            <span className="text-xs font-black text-emerald-700">
+                              נשמר ✓
+                            </span>
+                          )}
+                        </div>
+                        {statusSaveErrors[inq.id] && (
+                          <p className="text-[11px] font-bold text-red-700 bg-red-50 border border-red-200 rounded-lg px-2.5 py-1.5">
+                            {statusSaveErrors[inq.id]}
+                          </p>
+                        )}
+                      </div>
+                    );
+                  })()}
                 </div>
 
                 {/* Bottom Action: WhatsApp button */}

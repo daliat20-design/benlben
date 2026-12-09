@@ -48,14 +48,19 @@ service cloud.firestore {
 
     // Inquiry Validation
     function isValidInquiry(data) {
-      return data.keys().hasAll(['fullName', 'phone', 'email']) &&
-             data.fullName is string && data.fullName.size() > 0 && data.fullName.size() <= 100 &&
-             data.phone is string && data.phone.size() > 0 && data.phone.size() <= 50 &&
-             data.email is string && data.email.size() > 0 && data.email.size() <= 150 &&
-             (!data.keys().hasAny(['programs']) || (data.programs is list && data.programs.size() <= 20)) &&
-             (!data.keys().hasAny(['notes']) || (data.notes is string && data.notes.size() <= 2000)) &&
-             (!data.keys().hasAny(['submittedAt']) || (data.submittedAt is string && data.submittedAt.size() <= 100)) &&
-             (!data.keys().hasAny(['source']) || (data.source is string && data.source.size() <= 100));
+      return data.keys().hasAll(['fullName', 'phone']) &&
+             data.fullName is string && data.fullName.size() > 0 && data.fullName.size() <= 150 &&
+             data.phone is string && data.phone.size() > 0 && data.phone.size() <= 60 &&
+             (!data.keys().hasAny(['email']) || data.email == null || (data.email is string && data.email.size() <= 200)) &&
+             (!data.keys().hasAny(['programs']) || data.programs == null || (data.programs is list && data.programs.size() <= 30)) &&
+             (!data.keys().hasAny(['notes']) || data.notes == null || (data.notes is string && data.notes.size() <= 5000)) &&
+             (!data.keys().hasAny(['paid']) || data.paid == null || data.paid is bool) &&
+             (!data.keys().hasAny(['paidAt']) || data.paidAt == null || (data.paidAt is string && data.paidAt.size() <= 100)) &&
+             (!data.keys().hasAny(['paymentMethod']) || data.paymentMethod == null || (data.paymentMethod is string && (data.paymentMethod == '' || data.paymentMethod == 'bit' || data.paymentMethod == 'paybox'))) &&
+             (!data.keys().hasAny(['statusNote']) || (data.statusNote is string && data.statusNote.size() <= 2000)) &&
+             (!data.keys().hasAny(['statusUpdatedAt']) || (data.statusUpdatedAt is string && data.statusUpdatedAt.size() <= 100)) &&
+             (!data.keys().hasAny(['submittedAt']) || data.submittedAt == null || (data.submittedAt is string && data.submittedAt.size() <= 100) || data.submittedAt is timestamp) &&
+             (!data.keys().hasAny(['source']) || data.source == null || (data.source is string && data.source.size() <= 200));
     }
 
     // PageStat Validation (summary and daily counters)
@@ -122,7 +127,7 @@ service cloud.firestore {
                'childrenAges', 'trainsAtStudio', 'joinReasons', 'joinReasonsOther',
                'curiousTopics', 'personalGift', 'heardFrom', 'heardFromOther',
                'allergies', 'termsAccepted', 'photoConsent', 'stayInTouchConsent',
-               'paid', 'paidAt',
+               'paid', 'paidAt', 'paymentMethod',
                'submittedAt', 'source'
              ]) &&
              data.fullName is string && data.fullName.size() > 0 && data.fullName.size() <= 120 &&
@@ -144,6 +149,7 @@ service cloud.firestore {
              data.stayInTouchConsent is bool &&
              (!data.keys().hasAny(['paid']) || data.paid is bool) &&
              (!data.keys().hasAny(['paidAt']) || (data.paidAt is string && data.paidAt.size() <= 100)) &&
+             (!data.keys().hasAny(['paymentMethod']) || (data.paymentMethod is string && (data.paymentMethod == '' || data.paymentMethod == 'bit' || data.paymentMethod == 'paybox'))) &&
              data.submittedAt is string && data.submittedAt.size() > 0 && data.submittedAt.size() <= 100 &&
              data.source is string && data.source.size() > 0 && data.source.size() <= 100;
     }
@@ -151,9 +157,8 @@ service cloud.firestore {
     match /soul_registrations/{regId} {
       allow create: if isValidId(regId) && isValidSoulRegistration(incoming());
       allow update: if isValidId(regId) &&
-                       incoming().diff(existing()).affectedKeys().hasOnly(['paid', 'paidAt']) &&
-                       incoming().paid is bool &&
-                       (!incoming().keys().hasAny(['paidAt']) || (incoming().paidAt is string && incoming().paidAt.size() <= 100));
+                       isValidSoulRegistration(incoming()) &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['paid', 'paidAt', 'paymentMethod']);
       allow read, delete: if true; // Allows team review and deletion from PIN-protected dashboard
     }
 
@@ -163,7 +168,14 @@ service cloud.firestore {
     }
 
     match /inquiries/{inquiryId} {
-      allow create: if isValidInquiry(incoming());
+      allow create: if isValidId(inquiryId) &&
+                       incoming().keys().hasAll(['fullName', 'phone', 'email']) &&
+                       isValidInquiry(incoming());
+      allow update: if isValidId(inquiryId) &&
+                       isValidInquiry(incoming()) && (
+                         incoming().diff(existing()).affectedKeys().hasOnly(['paid', 'paidAt', 'paymentMethod']) ||
+                         incoming().diff(existing()).affectedKeys().hasOnly(['statusNote', 'statusUpdatedAt'])
+                       );
       allow read, delete: if true; // Allows team review and follow-up
     }
 
