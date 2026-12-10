@@ -10,6 +10,8 @@ import {
   Share2,
   CreditCard,
   ExternalLink,
+  Users,
+  Sparkles,
 } from 'lucide-react';
 import { WhatsAppIcon } from '../../components/WhatsAppIcon';
 import { LegalModals } from '../../components/LegalModals';
@@ -765,38 +767,69 @@ export const AheadOfYouMiniPage: React.FC<{ embedded?: boolean; id?: string }> =
                 </div>
 
                 {/* Rhythmic Three-Part Headline */}
-                <div className="space-y-3 text-center lg:text-right">
+                <div className="space-y-3.5 text-center lg:text-right">
                   <h2 className="text-xl sm:text-2xl md:text-[26px] font-black font-display leading-snug text-balance">
-                    <span className="text-[#2C2422]">נשים שעוד לא הכרת. </span>
-                    <span className="text-[#476653]">רעיונות שעוד לא בחנת. </span>
-                    <span className="block sm:inline text-[#982D49]">
+                    <span className="inline-block text-[#2C2422]">נשים שעוד לא הכרת.</span>{' '}
+                    <span className="inline-block text-[#476653]">רעיונות שעוד לא בחנת.</span>{' '}
+                    <span className="inline-block text-[#982D49]">
                       אפשרויות שעוד לא שקלת.
                     </span>
                   </h2>
-                  <div className="h-1 w-20 bg-gradient-to-l from-[#982D49] to-[#D68B98] mx-auto lg:mx-0 rounded-full" />
+                  <div className="h-1 w-24 bg-gradient-to-l from-[#982D49] via-[#D68B98] to-[#476653]/60 mx-auto lg:mx-0 rounded-full" />
                 </div>
 
                 {/* Visual Editorial Intro Card */}
-                <div className="bg-white/95 rounded-2xl sm:rounded-3xl p-5 sm:p-7 border border-[#D68B98]/30 shadow-md text-right space-y-4">
-                  <p className="text-base sm:text-[17px] text-[#2C2422] font-normal leading-relaxed">
-                    את מגיעה עם עולם שלם של ידע, ניסיון חיים ותובנות משלך. תארי לעצמך מה עוד תוכלי לגלות כשהעולם שלך יפגוש עולמות של נשים אחרות, רעיונות חדשים והתנסויות מפתיעות.
+                <div className="bg-white/95 rounded-2xl sm:rounded-3xl p-5 sm:p-7 border border-[#D68B98]/35 shadow-md text-right space-y-4 sm:space-y-5">
+                  {/* Opening Invitation */}
+                  <p className="text-[16.5px] sm:text-[18px] text-[#2C2422] font-medium leading-[1.75] px-1">
+                    את מגיעה עם עולם שלם של ידע וניסיון חיים. תארי לעצמך מה עוד תוכלי לגלות כשהעולם שלך יפגוש עולמות של נשים אחרות.
                   </p>
 
-                  <div className="bg-[#FAF6F2] rounded-2xl p-4 sm:p-5 border-r-4 border-[#476653] border-y border-l border-y-[#D68B98]/20 border-l-[#D68B98]/20">
-                    <p className="text-[15.5px] sm:text-[17px] text-[#2C2422]/95 font-medium leading-relaxed">
-                      בארבעה מפגשים בקבוצה קטנה וקבועה, המשלבים הרצאות מעוררות מחשבה, שיח פתוח וכלים מעשיים מעולם ה־NLP, תוכלי לבחון הרגלים מוכרים מזווית אחרת, לדייק את הרצונות שלך, להרחיב את אפשרויות הבחירה וליצור קשרים חדשים.
-                    </p>
+                  {/* Group & Process Callout */}
+                  <div className="bg-[#FAF6F2] rounded-2xl p-4 sm:p-5 border-r-4 border-[#476653] border-y border-l border-y-[#476653]/15 border-l-[#476653]/15 shadow-sm">
+                    <div className="flex items-start gap-3.5">
+                      <div
+                        className="w-9 h-9 rounded-xl bg-white border border-[#476653]/20 text-[#476653] flex items-center justify-center shrink-0 mt-0.5 shadow-sm"
+                        aria-hidden="true"
+                      >
+                        <Users className="w-[18px] h-[18px]" />
+                      </div>
+                      <p className="text-[15.5px] sm:text-[17px] text-[#2C2422]/95 font-medium leading-[1.7]">
+                        ארבעה מפגשים בקבוצה קטנה וקבועה, שבהם תוכלי לבחון הרגלים מזווית אחרת, לדייק את רצונותייך, להרחיב את אפשרויות הבחירה וליצור חברויות חדשות.
+                      </p>
+                    </div>
                   </div>
 
-                  <p className="text-base sm:text-[17px] text-[#2C2422]/90 font-normal leading-relaxed">
-                    את כל אלה חיברנו עבורך בתוכנית אחת, כדי שלא תצטרכי לחפש בכל פעם מחדש הרצאה מעניינת, סדנה או מפגש חברתי.
-                  </p>
+                  {/* All-in-One Program Experience Callout */}
+                  <div className="bg-[#FFF9FA] rounded-2xl p-4 sm:p-5 border-r-4 border-[#D68B98] border-y border-l border-y-[#D68B98]/25 border-l-[#D68B98]/25 shadow-sm">
+                    <div className="flex items-start gap-3.5">
+                      <div
+                        className="w-9 h-9 rounded-xl bg-white border border-[#D68B98]/35 text-[#982D49] flex items-center justify-center shrink-0 mt-0.5 shadow-sm"
+                        aria-hidden="true"
+                      >
+                        <Sparkles className="w-[18px] h-[18px]" />
+                      </div>
+                      <div className="space-y-1.5 text-[15.5px] sm:text-[17px] leading-[1.7]">
+                        <p className="text-[#2C2422] font-medium">
+                          הרצאות מעוררות מחשבה, התנסויות, שיח פתוח וכלי{' '}
+                          <span dir="ltr" className="inline-block font-sans font-semibold">
+                            NLP
+                          </span>{' '}
+                          מעשיים.
+                        </p>
+                        <p className="text-[#982D49] font-bold">
+                          הכל בתוכנית אחת, בלי לחפש כל פעילות בנפרד.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
 
-                  <div className="bg-gradient-to-l from-[#FAF1F3] to-[#FFFCF8] rounded-2xl px-4 py-4 sm:px-5 sm:py-4 border border-[#D68B98]/35 text-center sm:text-right space-y-1.5 shadow-2xs">
-                    <p className="text-base sm:text-[17px] font-bold text-[#476653] leading-snug">
+                  {/* Closing Bold Statements */}
+                  <div className="bg-gradient-to-l from-[#FAF1F3] via-[#FDF7F8] to-[#FFFCF8] rounded-2xl px-4 py-4 sm:px-6 sm:py-5 border border-[#D68B98]/40 text-center sm:text-right space-y-2 shadow-sm">
+                    <p className="text-[16px] sm:text-[17.5px] font-bold text-[#476653] leading-snug">
                       עם כל מה שכבר גילית בדרך, מעניין לגלות מה עוד לפנייך.
                     </p>
-                    <p className="text-base sm:text-lg font-black text-[#982D49] leading-snug">
+                    <p className="text-[17px] sm:text-[19px] font-black text-[#982D49] leading-snug">
                       כי יש דברים שמפגש אחד פשוט לא מספיק בשבילם.
                     </p>
                   </div>
