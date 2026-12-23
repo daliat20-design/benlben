@@ -155,11 +155,18 @@
                                    params.get('program') === 'ahead-of-you' ||
                                    (!hasExplicitOtherRoute && decodedRef.includes('ahead-of-you'));
 
-                if (isAheadOfYou || (isAheadOfYouHost && !hasExplicitOtherRoute)) {
+                var isExplicitResponses = decodedP.includes('responses') ||
+                                          decodedP.includes('inquiries') ||
+                                          decodedH.includes('responses') ||
+                                          decodedH.includes('inquiries') ||
+                                          params.has('responses') ||
+                                          params.has('inquiries');
+
+                if ((isAheadOfYou && !isExplicitResponses) || (isAheadOfYouHost && !hasExplicitOtherRoute)) {
                     document.title = 'עוֹד לְפָנַיִךְ | תוכנית לנשים 60+ | בין לבין';
                 }
 
-                if (isAheadOfYou && !isAheadOfYouHost) {
+                if (isAheadOfYou && !isAheadOfYouHost && !isExplicitResponses) {
                     var aheadTargetHash = (decodedP.includes('/p/ahead-of-you') || decodedH.includes('/p/ahead-of-you'))
                         ? '#/p/ahead-of-you'
                         : '#/ahead-of-you';

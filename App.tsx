@@ -615,8 +615,14 @@ const AppContent: React.FC = () => {
       return;
     }
 
+    const isExplicitInquiriesRoute =
+      location.pathname.includes('responses') ||
+      location.pathname.includes('inquiries') ||
+      location.pathname.includes('admin');
+
     if (
       !isAheadOfYouDedicatedHost() &&
+      !isExplicitInquiriesRoute &&
       hasAheadOfYouIntent(rawPath, rawSearch, rawHash, rawHref) &&
       !location.pathname.includes('ahead-of-you') &&
       !location.pathname.includes('od-lefanayich')

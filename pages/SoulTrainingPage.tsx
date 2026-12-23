@@ -817,7 +817,7 @@ export const SoulTrainingPage: React.FC = () => {
               <div className="lg:col-span-5">
                 <div className="overflow-hidden rounded-2xl sm:rounded-3xl bg-[#F0F9FA] border border-[#0E7490]/20 shadow-sm aspect-[4/3.3]">
                   <img
-                    src="https://i.postimg.cc/T3rB3TgC/standing-together-lounge.jpg"
+                    src="https://i.postimg.cc/kg8QZ3x6/Whats-App-Image-2026-12-02-at-23-39-01.jpg"
                     alt="דלית כורה ואלסי זיסלמן"
                     className="w-full h-full object-cover object-top"
                     loading="lazy"

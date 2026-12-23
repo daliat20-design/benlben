@@ -803,13 +803,16 @@ export const MainWebsite: React.FC = () => {
                 </h3>
               </div>
 
-              {/* תמונה אותנטית - דלית ואלסי במרחב העבודה (תצוגה מלאה ללא חיתוך) */}
+              {/* תמונה אותנטית - דלית ואלסי */}
               <div className="rounded-2xl sm:rounded-3xl overflow-hidden shadow-md border-2 border-brand-orange/20 bg-brand-cream">
                 <img
-                  src="https://i.postimg.cc/FzyzgDRy/working-lounge-faces-up.jpg"
+                  src="https://i.postimg.cc/6pQ7z7yD/Whats-App-Image-2026-12-02-at-23-39-02.jpg"
                   alt="דלית ואלסי - בין לבין מרחבים לנשים"
-                  className="w-full h-auto object-contain block"
+                  className="w-full max-h-[440px] sm:max-h-[520px] object-cover object-top block"
                   loading="lazy"
+                  onError={(e) => {
+                    (e.currentTarget as HTMLImageElement).src = '/dalit-and-elsie.png';
+                  }}
                 />
               </div>
 
