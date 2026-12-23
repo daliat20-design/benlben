@@ -16,6 +16,7 @@ const HighlightsMiniPage = lazy(() => import('./pages/mini/HighlightsMiniPage'))
 const TheTentMiniPage = lazy(() => import('./pages/mini/TheTentMiniPage'));
 const AheadOfYouMiniPage = lazy(() => import('./pages/mini/AheadOfYouMiniPage'));
 const FlowTripsMiniPage = lazy(() => import('./pages/mini/FlowTripsMiniPage'));
+const WhatsOpeningMiniPage = lazy(() => import('./pages/mini/WhatsOpeningMiniPage'));
 const MiniPagesManager = lazy(() => import('./pages/mini/MiniPagesManager'));
 const BrandLandingPage = lazy(() => import('./pages/BrandLandingPage'));
 const MainWebsite = lazy(() => import('./pages/MainWebsite'));
@@ -161,6 +162,11 @@ const InternalNav: React.FC = () => {
       name: 'עד 180°: מרעיון לתנועה', 
       path: '/midlife-movement',
       isMovement: true
+    },
+    {
+      id: 'ma-niftach',
+      name: 'מה נפתח? (משחק)',
+      path: '/p/ma-niftach'
     },
     { 
       id: 'mwm', 
@@ -491,6 +497,11 @@ const CLEAN_PATH_REDIRECTS = [
   '/flowtrips',
   '/p/flow-trips',
   '/flow-trips',
+  '/p/ma-niftach',
+  '/ma-niftach',
+  '/p/whats-opening',
+  '/whats-opening',
+  '/מה-נפתח',
   '/p/up-to-180',
   '/up-to-180',
   '/p/the-tent',
@@ -704,6 +715,11 @@ const AppContent: React.FC = () => {
           <Route path="/flowtrips" element={<FlowTripsMiniPage />} />
           <Route path="/p/flow-trips" element={<FlowTripsMiniPage />} />
           <Route path="/flow-trips" element={<FlowTripsMiniPage />} />
+          <Route path="/p/ma-niftach" element={<WhatsOpeningMiniPage />} />
+          <Route path="/ma-niftach" element={<WhatsOpeningMiniPage />} />
+          <Route path="/p/whats-opening" element={<WhatsOpeningMiniPage />} />
+          <Route path="/whats-opening" element={<WhatsOpeningMiniPage />} />
+          <Route path="/מה-נפתח" element={<WhatsOpeningMiniPage />} />
 
           {/* Central Management Workspace (Internal Operational Hub Only) */}
           <Route path="/mini-admin" element={<MiniPagesManager />} />

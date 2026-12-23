@@ -1,208 +1,265 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { 
-  Sparkles, 
-  ArrowLeft, 
-  Crown, 
-  Menu, 
-  X, 
-  MessageCircle, 
-  Send,
-  Users,
-  Compass,
-  Sun,
-  Tent,
-  Flower2,
+import {
+  ArrowLeft,
+  Menu,
+  X,
   Quote,
-  Heart,
   Star,
   ChevronLeft,
   ChevronRight,
-  Grid,
-  Layers,
-  PhoneCall,
   Check,
-  MoveHorizontal,
   Building2,
   User,
-  Share2
+  Share2,
+  Users,
+  Flower2,
+  Send,
+  Sparkles,
 } from 'lucide-react';
 import { ButterflyIcon } from '../components/Hero';
 import { WhatsAppIcon } from '../components/WhatsAppIcon';
 import { BrandGallerySlider } from '../components/BrandGallerySlider';
 import { saveInquiry } from '../utils/inquiryStorage';
-import { FlowTripsTitle } from '../utils/brandPrograms';
 
-const MAIN_BRAND_LOGO_URL = "/logos/brand-main.webp";
-const MAIN_BRAND_LOGO_FALLBACK = "/logos/brand-main.png";
+const MAIN_BRAND_LOGO_URL = '/logos/brand-main.webp';
+const MAIN_BRAND_LOGO_FALLBACK = '/logos/brand-main.png';
 
-const DALIT_PHOTO_URL = "https://i.postimg.cc/TPYf2twq/DSC-3250.jpg";
-const ELSIE_PHOTO_URL = "https://i.postimg.cc/fbc302jS/Whats-App-Image-2026-09-14-at-11-31-04.jpg";
+const JOINT_FOUNDERS_PHOTO_URL =
+  'https://i.postimg.cc/6pQ7z7yD/Whats-App-Image-2026-12-02-at-23-39-02.jpg';
 
-export const FLOWTRIPS_LOGO_URL = "https://i.postimg.cc/D0CqwDT0/ms'-nsy-bsqy'h-tht-flow-Trip.png";
+export const FLOWTRIPS_LOGO_URL =
+  "https://i.postimg.cc/D0CqwDT0/ms'-nsy-bsqy'h-tht-flow-Trip.png";
+
+/**
+ * Local embedded intro video of "מה נפתח?".
+ */
+const WHATS_OPENING_VIDEO_URL =
+  '/assets/aistudio/WhatsApp_Video_2026-12-23_at_15.26.27_e8b58a2c.mp4';
+const WHATS_OPENING_BOARD_PHOTO_URL =
+  'https://i.postimg.cc/HkJgy5wW/Whats-App-Image-2026-12-17-at-21-02-26.jpg';
+
+interface DirectProgramLink {
+  label: string;
+  to: string;
+}
 
 interface WebsiteProduct {
   id: string;
   name: string;
   nameNode?: React.ReactNode;
   tabSubtitle: string;
-  subtitle: string;
-  tag: string;
-  tagColor: string;
+  subtitle?: string;
   tabInactiveStyle: string;
   tabActiveStyle: string;
-  hook: string;
+  hook?: string;
   bodyParagraphs: string[];
-  ctaPrompt?: string;
-  ctaPromptNode?: React.ReactNode;
-  actionButtonText?: string;
+  directLinks?: DirectProgramLink[];
+  actionButtonText: string;
   actionButtonNode?: React.ReactNode;
+  link?: string;
+  scrollToContactOrg?: boolean;
   logoUrl?: string;
   logoFallback?: string;
-  icon?: React.ComponentType<{ className?: string }>;
-  link: string;
   accentColor: string;
   borderStyle: string;
   buttonStyle: string;
   cardBg: string;
-  isFlagship?: boolean;
+  hideWhatsappButton?: boolean;
 }
 
-// 4 תוכניות לנשים
+// 5 תוכניות לנשים פרטיות (ללא מספרי מפגשים, תאריכים, מחירים או מבצעים)
 export const WOMEN_PROGRAMS: WebsiteProduct[] = [
   {
     id: 'midlife',
     name: 'אמצע החיים',
     tabSubtitle: 'סדנת הדגל | נשים 45-60',
-    subtitle: 'סדנת הדגל | נשים 45–60',
-    tag: 'סדנת הדגל • נשים 45–60',
-    tagColor: 'bg-brand-orange text-white',
-    tabInactiveStyle: 'bg-[#FFF3EB] text-[#C56B3E] border-2 border-[#C56B3E] hover:bg-[#FFE5D2] shadow-xs',
-    tabActiveStyle: 'bg-[#C56B3E] text-white border-2 border-[#9F4F24] shadow-md scale-102 ring-2 ring-offset-2 ring-[#C56B3E]',
+    subtitle: 'סדנת הדגל | נשים 45-60',
+    tabInactiveStyle:
+      'bg-[#FFF3EB] text-[#C56B3E] border-2 border-[#C56B3E] hover:bg-[#FFE5D2] shadow-xs',
+    tabActiveStyle:
+      'bg-[#C56B3E] text-white border-2 border-[#9F4F24] shadow-md ring-2 ring-offset-2 ring-[#C56B3E]',
     hook: 'את נכנסת לחדר ולא זוכרת למה. מתעוררת בשלוש בלילה עם רשימת משימות. רגע, מתי כל זה התחיל?',
     bodyParagraphs: [
-      'גיל המעבר מביא איתו הרבה יותר מגלי חום, ולא תמיד ברור מה קשור למה. לפעמים את אפילו לא בטוחה אם זו את, הגיל או סתם תקופה עמוסה במיוחד.',
-      'בשישה מפגשים (המחולקים ל-3 מפגשים בכל חלק) נעשה סדר בשינויים, ננפץ כמה מיתוסים, נדבר גם על הדברים שפחות נעים לשאול ונגלה מה באמת אפשר לעשות כדי להרגיש טוב יותר.',
-      'ניתן להירשם לחלק הראשון, לחלק השני או לתוכנית כולה – והתכנים והמרצות בכל מחזור מותאמים לאופי הקבוצה מתוך מניפת התכנים ונבחרת מרצות הבית שלנו.'
+      'סדרת מפגשים שעושה סדר בשינויים של אמצע החיים, מחברת בין ידע מקצועי לכלים מעשיים ונוגעת בגוף, בזוגיות, במשפחה ובקריירה.',
     ],
-    ctaPrompt: 'רוצה להבין מה עובר עלייך ? לחצי פה לפרטים על התוכנית',
-    actionButtonText: 'רוצה להבין מה עובר עלייך ? לחצי פה לפרטים על התוכנית',
+    actionButtonText: 'להכיר את אמצע החיים',
     logoUrl: '/logos/midlife.webp',
     logoFallback: '/logos/midlife.png',
     link: '/midlife-workshop?from=programs',
     accentColor: '#C56B3E',
-    borderStyle: 'border-2 border-brand-orange/60 shadow-[0_10px_35px_rgba(197,107,62,0.12)] hover:border-brand-orange hover:shadow-xl',
-    buttonStyle: 'bg-gradient-to-r from-[#C56B3E] to-[#B85D19] hover:from-[#B85D19] hover:to-[#93542B] text-white',
+    borderStyle:
+      'border-2 border-brand-orange/60 shadow-[0_10px_35px_rgba(197,107,62,0.12)] hover:border-brand-orange hover:shadow-xl',
+    buttonStyle:
+      'bg-gradient-to-r from-[#C56B3E] to-[#B85D19] hover:from-[#B85D19] hover:to-[#93542B] text-white',
     cardBg: 'bg-gradient-to-b from-[#fffbf7] via-[#fff7ef] to-[#ffeedd]',
-    isFlagship: true,
   },
   {
     id: 'ahead-of-you',
     name: 'עוד לפנייך',
-    tabSubtitle: 'תוכנית לנשים 60+',
-    subtitle: 'תוכנית לנשים 60+',
-    tag: 'תוכנית לנשים 60+',
-    tagColor: 'bg-[#b23a5f] text-white',
-    tabInactiveStyle: 'bg-[#FDF2F5] text-[#b23a5f] border-2 border-[#b23a5f] hover:bg-[#FCE1E8] shadow-xs',
-    tabActiveStyle: 'bg-[#b23a5f] text-white border-2 border-[#831f3e] shadow-md scale-102 ring-2 ring-offset-2 ring-[#b23a5f]',
+    tabSubtitle: 'נשים 60+',
+    subtitle: 'נשים 60+',
+    tabInactiveStyle:
+      'bg-[#FDF2F5] text-[#b23a5f] border-2 border-[#b23a5f] hover:bg-[#FCE1E8] shadow-xs',
+    tabActiveStyle:
+      'bg-[#b23a5f] text-white border-2 border-[#831f3e] shadow-md ring-2 ring-offset-2 ring-[#b23a5f]',
     hook: 'כבר עשית כל כך הרבה בחיים. אבל מתי בפעם האחרונה עשית משהו בפעם הראשונה?',
     bodyParagraphs: [
-      'יש דברים שאת כבר יודעת על עצמך היטב. אבל אולי יש גם רצונות חדשים, שאלות שלא שאלת ואפשרויות שעוד לא יצא לך לבדוק. מי אמר שבגיל הזה כבר קשה להפתיע אותך?',
-      '4 מפגשים (+ מפגש חמישי במתנה לנרשמות עד 31.12.26) עם תוכן מקצועי, התנסויות מפתיעות ושיחות שלא תמיד יוצא לנהל ביומיום. הזדמנות לפגוש נשים חדשות, להסתקרן מחדש ואולי לגלות שיש בך עוד צדדים שלא ממש הכרת.'
+      'סדרת מפגשים המשלבת ידע מקצועי, התנסויות וכלים לחיי היום־יום, בקבוצה קבועה שיש בה מקום לשיחות מעניינות ולחברויות חדשות.',
     ],
-    ctaPrompt: 'לחצי לגלות מה עוד לפנייך',
-    actionButtonText: 'לחצי לגלות מה עוד לפנייך',
+    actionButtonText: 'לגלות מה עוד לפנייך',
     logoUrl: '/logos/ahead-of-you.webp',
     logoFallback: '/logos/ahead-of-you.png',
     link: '/p/ahead-of-you?from=programs',
     accentColor: '#b23a5f',
-    borderStyle: 'border-2 border-[#b23a5f]/40 hover:border-[#b23a5f] shadow-[0_8px_30px_rgba(178,58,95,0.08)] hover:shadow-xl',
+    borderStyle:
+      'border-2 border-[#b23a5f]/40 hover:border-[#b23a5f] shadow-[0_8px_30px_rgba(178,58,95,0.08)] hover:shadow-xl',
     buttonStyle: 'bg-[#b23a5f] hover:bg-[#8f2847] text-white',
     cardBg: 'bg-gradient-to-b from-[#ffffff] via-[#fffbfc] to-[#fcedf0]',
   },
   {
     id: 'movement-180',
     name: 'עד 180°',
-    tabSubtitle: 'סדנת שינוי חוויתית',
-    subtitle: 'סדנא תהליכית חוויתי לשינוי',
-    tag: 'סדנא תהליכית חוויתי לשינוי',
-    tagColor: 'bg-[#204C8E] text-white',
-    tabInactiveStyle: 'bg-[#EFF5FC] text-[#204C8E] border-2 border-[#204C8E] hover:bg-[#DDE9F8] shadow-xs',
-    tabActiveStyle: 'bg-[#204C8E] text-white border-2 border-[#143564] shadow-md scale-102 ring-2 ring-offset-2 ring-[#204C8E]',
-    hook: 'כמה פעמים כבר אמרת לעצמך "יום אחד אני אעשה את זה"? ומה קרה מאז?',
+    tabSubtitle: 'סדנת שינוי חווייתית',
+    subtitle: 'סדנת שינוי חווייתית',
+    tabInactiveStyle:
+      'bg-[#EFF5FC] text-[#204C8E] border-2 border-[#204C8E] hover:bg-[#DDE9F8] shadow-xs',
+    tabActiveStyle:
+      'bg-[#204C8E] text-white border-2 border-[#143564] shadow-md ring-2 ring-offset-2 ring-[#204C8E]',
+    hook: 'כמה פעמים כבר אמרת לעצמך "יום אחד אני אעשה את זה"? מה קרה מאז?',
     bodyParagraphs: [
-      'אולי זה רעיון שמסתובב לך בראש כבר שנים. אולי משהו שהתחלת וזנחת, או שינוי שאת יודעת שאת רוצה, אבל איכשהו תמיד יש משהו דחוף יותר.',
-      'בשלושה מפגשים מעשיים נברר מה את באמת רוצה, נזהה מה משאיר אותך במקום ונמצא דרך להפוך את הרצון לצעדים שאפשר להתחיל לעשות. לא צריך להפוך את כל החיים. לפעמים מספיק להתחיל להזיז משהו אחד.'
+      'סדרת מפגשים מעשיים שבה נברר מה את באמת רוצה, מה משאיר אותך במקום ואיך להפוך את הרצון לצעדים ממשיים.',
     ],
-    ctaPrompt: 'אולי הגיע הזמן להזיז משהו ? לחצי פה לפרטים',
-    actionButtonText: 'אולי הגיע הזמן להזיז משהו ? לחצי פה לפרטים',
+    actionButtonText: 'מרעיון לתנועה',
     logoUrl: '/logos/up-to-180.webp',
     logoFallback: '/logos/up-to-180.png',
     link: '/p/up-to-180?from=programs',
     accentColor: '#204C8E',
-    borderStyle: 'border-2 border-[#204C8E]/40 hover:border-[#204C8E] shadow-[0_8px_30px_rgba(32,76,142,0.1)] hover:shadow-xl',
+    borderStyle:
+      'border-2 border-[#204C8E]/40 hover:border-[#204C8E] shadow-[0_8px_30px_rgba(32,76,142,0.1)] hover:shadow-xl',
     buttonStyle: 'bg-[#204C8E] hover:bg-[#183a6d] text-white',
     cardBg: 'bg-gradient-to-b from-[#f8faff] via-[#f0f4fc] to-[#e8effa]',
   },
   {
-    id: 'flowtrips',
-    name: 'FLOWTRIPS',
-    nameNode: <span dir="ltr" className="inline-block font-black">FLOWTRIPS</span>,
-    tabSubtitle: 'חוויות דרך וריטרטים',
-    subtitle: 'חוויות דרך וריטרטים',
-    tag: 'חוויות דרך וריטרטים',
-    tagColor: 'bg-[#d97706] text-white',
-    tabInactiveStyle: 'bg-[#FFFBEB] text-[#b45309] border-2 border-[#d97706] hover:bg-[#FEF3C7] shadow-xs',
-    tabActiveStyle: 'bg-[#d97706] text-white border-2 border-[#92400e] shadow-md scale-102 ring-2 ring-offset-2 ring-[#d97706]',
-    hook: 'חוויה שבונה את הדרך שלך – FlowTrips וריטריטים לנשים מבית בין לבין.',
+    id: 'ma-niftach',
+    name: 'מה נפתח?',
+    tabSubtitle: 'משחק קבוצתי מקורי',
+    subtitle: 'משחק קבוצתי מקורי',
+    tabInactiveStyle:
+      'bg-[#F1F5EF] text-[#3F533B] border-2 border-[#54634f] hover:bg-[#E4ECE0] shadow-xs',
+    tabActiveStyle:
+      'bg-[#54634f] text-white border-2 border-[#2D5043] shadow-md ring-2 ring-offset-2 ring-[#54634f]',
+    hook: 'מה קורה כשקובייה, קלפים וכמה נשים נפגשים סביב שולחן אחד?',
     bodyParagraphs: [
-      'יש יציאות מהשגרה שנועדו בעיקר לשינוי אווירה. יש חוויות שנותנות לנו הרבה יותר מזה.',
-      'ב"בין לבין" אנחנו יוצרות FlowTrips וריטריטים לנשים, שנבנים מתוך חיבור בין תוכן, תנועה, מפגשים, טבע, התנסויות, זמן לעצמך והרבה מקום גם להנאה.',
-      'לפעמים זה FlowTrip – חוויית דרך בתנועה שעוברת בין מקומות, אנשים וטעמים; לפעמים זה ריטריט שמאפשר לעצור, לשהות ולהעמיק במקום אחד. חוויה שבונה את הדרך שלך.'
+      'משחק של שיחות, שיתופים, צחוק וגילויים קטנים. אף פעם לא באמת יודעים לאן השיחה תתפתח.',
     ],
-    ctaPrompt: 'בואי לגלות מה זה FLOWTRIPS וריטריטים',
-    ctaPromptNode: (
-      <span>
-        בואי לגלות מה זה <FlowTripsTitle />
+    actionButtonText: 'בואי לגלות מה נפתח',
+    logoUrl: '/logos/brand-main.webp',
+    logoFallback: '/logos/brand-main.png',
+    link: '/p/ma-niftach?from=programs',
+    accentColor: '#54634f',
+    borderStyle:
+      'border-2 border-[#54634f]/40 hover:border-[#54634f] shadow-[0_8px_30px_rgba(84,99,79,0.1)] hover:shadow-xl',
+    buttonStyle: 'bg-[#54634f] hover:bg-[#2D5043] text-white',
+    cardBg: 'bg-gradient-to-b from-[#fcfdf9] via-[#f3f6f0] to-[#e8eee4]',
+  },
+  {
+    id: 'flowtrips',
+    name: 'FlowTrips',
+    nameNode: (
+      <span dir="ltr" className="inline-block font-black">
+        FlowTrips
       </span>
     ),
-    actionButtonText: 'בואי לגלות מה זה FLOWTRIPS וריטריטים',
-    actionButtonNode: (
-      <span>
-        בואי לגלות מה זה <FlowTripsTitle />
-      </span>
-    ),
+    tabSubtitle: 'חוויות דרך וריטריטים',
+    subtitle: 'חוויות דרך וריטריטים',
+    tabInactiveStyle:
+      'bg-[#FFFBEB] text-[#b45309] border-2 border-[#d97706] hover:bg-[#FEF3C7] shadow-xs',
+    tabActiveStyle:
+      'bg-[#d97706] text-white border-2 border-[#92400e] shadow-md ring-2 ring-offset-2 ring-[#d97706]',
+    hook: 'חוויה שבונה את הדרך שלך',
+    bodyParagraphs: [
+      'חוויות דרך בתנועה וריטריטים המאפשרים לעצור ולהעמיק, בחיבור בין טבע, תוכן, אנשים, טעמים וזמן לעצמך.',
+    ],
+    actionButtonText: 'לגלות את חוויות הדרך שלנו',
     logoUrl: FLOWTRIPS_LOGO_URL,
     link: '/p/flowtrips?from=programs',
     accentColor: '#d97706',
-    borderStyle: 'border-2 border-amber-400/50 hover:border-amber-500 shadow-[0_8px_30px_rgba(217,119,6,0.1)] hover:shadow-xl',
+    borderStyle:
+      'border-2 border-amber-400/50 hover:border-amber-500 shadow-[0_8px_30px_rgba(217,119,6,0.1)] hover:shadow-xl',
     buttonStyle: 'bg-amber-600 hover:bg-amber-700 text-white',
     cardBg: 'bg-gradient-to-b from-[#fffefc] via-[#fffbf2] to-[#fef3c7]/40',
   },
 ];
 
-// 2 תוכניות לקהילות ולארגונים (היילייטס ראשון כפי שהוגדר)
+// 5 כרטיסים לקהילות ולארגונים
 export const ORG_PROGRAMS: WebsiteProduct[] = [
+  {
+    id: 'programs-for-you',
+    name: 'התוכניות שלנו אצלכם',
+    tabSubtitle: 'התאמה לקהילה וארגון',
+    tabInactiveStyle:
+      'bg-[#EFF4F9] text-[#1e3d59] border-2 border-[#204c8e] hover:bg-[#DFEAF3] shadow-xs',
+    tabActiveStyle:
+      'bg-[#204c8e] text-white border-2 border-[#112435] shadow-md ring-2 ring-offset-2 ring-[#204c8e]',
+    bodyParagraphs: [
+      'מגוון התוכניות שלנו בהתאמת התכנים, מספר המפגשים ומבנה הפעילות לקהילה או לארגון שלכם.',
+    ],
+    directLinks: [
+      { label: 'אמצע החיים', to: '/midlife-workshop?from=programs' },
+      { label: 'עוד לפנייך', to: '/p/ahead-of-you?from=programs' },
+      { label: 'עד 180°', to: '/p/up-to-180?from=programs' },
+      { label: 'FlowTrips וריטריטים', to: '/p/flowtrips?from=programs' },
+    ],
+    actionButtonText: 'בואו נדבר',
+    scrollToContactOrg: true,
+    accentColor: '#204c8e',
+    borderStyle:
+      'border-2 border-[#204c8e]/35 hover:border-[#204c8e] shadow-[0_8px_30px_rgba(32,76,142,0.08)] hover:shadow-xl',
+    buttonStyle: 'bg-[#204c8e] hover:bg-[#183a6d] text-white',
+    cardBg: 'bg-gradient-to-b from-[#f9fafc] via-[#f1f4f9] to-[#e4eaf3]',
+  },
+  {
+    id: 'ma-niftach-org',
+    name: 'מה נפתח?',
+    tabSubtitle: 'ערב משחק קבוצתי',
+    tabInactiveStyle:
+      'bg-[#F1F5EF] text-[#3F533B] border-2 border-[#54634f] hover:bg-[#E4ECE0] shadow-xs',
+    tabActiveStyle:
+      'bg-[#54634f] text-white border-2 border-[#2D5043] shadow-md ring-2 ring-offset-2 ring-[#54634f]',
+    hook: 'רוצים להכיר אותנו לפני שבוחרים תוכנית?',
+    bodyParagraphs: [
+      'ערב חווייתי סביב משחק מקורי שפיתחנו. פעילות קבוצתית בפני עצמה והזדמנות להכיר את אופי המרחבים שלנו.',
+    ],
+    actionButtonText: 'להכיר את מה נפתח?',
+    logoUrl: '/logos/brand-main.webp',
+    logoFallback: '/logos/brand-main.png',
+    link: '/p/ma-niftach?from=programs',
+    accentColor: '#54634f',
+    borderStyle:
+      'border-2 border-[#54634f]/40 hover:border-[#54634f] shadow-[0_8px_30px_rgba(84,99,79,0.1)] hover:shadow-xl',
+    buttonStyle: 'bg-[#54634f] hover:bg-[#2D5043] text-white',
+    cardBg: 'bg-gradient-to-b from-[#fcfdf9] via-[#f3f6f0] to-[#e8eee4]',
+  },
   {
     id: 'highlights',
     name: 'היילייטס',
-    tabSubtitle: 'לארגונים',
-    subtitle: 'לארגונים',
-    tag: 'ארגונים ומקומות עבודה (B2B)',
-    tagColor: 'bg-[#204c8e] text-white',
-    tabInactiveStyle: 'bg-[#EFF4F9] text-[#1e3d59] border-2 border-[#1e3d59] hover:bg-[#DFEAF3] shadow-xs',
-    tabActiveStyle: 'bg-[#1e3d59] text-white border-2 border-[#112435] shadow-md scale-102 ring-2 ring-offset-2 ring-[#1e3d59]',
-    hook: 'סדנאות ומפגשי תוכן מעצימים לנשים בעולם העבודה.',
+    tabSubtitle: 'נשים בעולם העבודה',
+    subtitle: 'נשים בעולם העבודה',
+    tabInactiveStyle:
+      'bg-[#EFF4F9] text-[#1e3d59] border-2 border-[#1e3d59] hover:bg-[#DFEAF3] shadow-xs',
+    tabActiveStyle:
+      'bg-[#1e3d59] text-white border-2 border-[#112435] shadow-md ring-2 ring-offset-2 ring-[#1e3d59]',
     bodyParagraphs: [
-      'תוכנית פיתוח ייחודית לארגונים, חברות ואירועי רווחה והעשרה. חיבור בין ניסיון חיים, נוכחות אישית וכלים מעשיים להובלה והשפעה בעולם העבודה המשתנה.'
+      'תוכניות המשלבות רווחה אישית, התפתחות מקצועית, נוכחות והשפעה, בהתאם לאג\'נדה ולמטרות הארגון.',
     ],
-    ctaPrompt: 'רוצים להאיר את ההייליטס אצלכם בארגון ? לחצו פה',
-    actionButtonText: 'רוצים להאיר את ההייליטס אצלכם בארגון ? לחצו פה',
+    actionButtonText: 'להכיר את היילייטס',
     logoUrl: '/logos/highlights.webp',
     logoFallback: '/logos/highlights.png',
     link: '/p/highlights?from=programs',
     accentColor: '#204c8e',
-    borderStyle: 'border-2 border-[#204c8e]/30 hover:border-[#204c8e] shadow-[0_8px_30px_rgba(32,76,142,0.08)] hover:shadow-xl',
+    borderStyle:
+      'border-2 border-[#204c8e]/30 hover:border-[#204c8e] shadow-[0_8px_30px_rgba(32,76,142,0.08)] hover:shadow-xl',
     buttonStyle: 'bg-[#204c8e] hover:bg-[#183a6d] text-white',
     cardBg: 'bg-gradient-to-b from-[#f9fafc] via-[#f1f4f9] to-[#e4eaf3]',
   },
@@ -211,27 +268,50 @@ export const ORG_PROGRAMS: WebsiteProduct[] = [
     name: 'האוהל',
     tabSubtitle: 'מנהיגות בקהילות',
     subtitle: 'מנהיגות בקהילות',
-    tag: 'מוכוון קהילות ויישובים',
-    tagColor: 'bg-[#a8672a] text-white',
-    tabInactiveStyle: 'bg-[#FBF6F0] text-[#a8672a] border-2 border-[#a8672a] hover:bg-[#F5E8DC] shadow-xs',
-    tabActiveStyle: 'bg-[#a8672a] text-white border-2 border-[#734316] shadow-md scale-102 ring-2 ring-offset-2 ring-[#a8672a]',
-    hook: 'מהכוחות והעוגנים הפנימיים אל יוזמה, הובלה ועשייה משותפת בקהילה.',
+    tabInactiveStyle:
+      'bg-[#FBF6F0] text-[#a8672a] border-2 border-[#a8672a] hover:bg-[#F5E8DC] shadow-xs',
+    tabActiveStyle:
+      'bg-[#a8672a] text-white border-2 border-[#734316] shadow-md ring-2 ring-offset-2 ring-[#a8672a]',
     bodyParagraphs: [
-      'המרחב הקהילתי של בין לבין. התאמה ייחודית של סדנאות ומפגשים ליישובים, עיריות, מתנ״סים וקבוצות נשים מקומיות, המחברות בין חוכמת החיים האישית לתנועה משותפת ויוזמה מקומית.'
+      'תוכנית המחברת בין החוזקות האישיות של נשים לבין יוזמה, מנהיגות ועשייה משותפת בקהילה.',
     ],
-    ctaPrompt: 'לחצי פה לפרטים וליצירת מרחב בקהילה שלך',
-    actionButtonText: 'לחצי פה לפרטים וליצירת מרחב בקהילה שלך',
+    actionButtonText: 'להכיר את האוהל',
     logoUrl: '/logos/the-tent.webp',
     logoFallback: '/logos/the-tent.png',
     link: '/p/the-tent?from=programs',
     accentColor: '#a8672a',
-    borderStyle: 'border-2 border-[#a8672a]/30 hover:border-[#a8672a] shadow-[0_8px_30px_rgba(168,103,42,0.08)] hover:shadow-xl',
+    borderStyle:
+      'border-2 border-[#a8672a]/30 hover:border-[#a8672a] shadow-[0_8px_30px_rgba(168,103,42,0.08)] hover:shadow-xl',
     buttonStyle: 'bg-[#a8672a] hover:bg-[#8c5421] text-white',
     cardBg: 'bg-gradient-to-b from-[#fffcf9] via-[#fdf7f0] to-[#f7ece0]',
   },
+  {
+    id: 'custom-space',
+    name: 'מרחב בהתאמה אישית',
+    tabSubtitle: 'פיתוח פעילות ייחודית',
+    tabInactiveStyle:
+      'bg-[#FFF3EB] text-[#C56B3E] border-2 border-[#C56B3E] hover:bg-[#FFE5D2] shadow-xs',
+    tabActiveStyle:
+      'bg-[#C56B3E] text-white border-2 border-[#9F4F24] shadow-md ring-2 ring-offset-2 ring-[#C56B3E]',
+    bodyParagraphs: [
+      'יש לכם קהל, רעיון או נושא שתרצו לקדם? נפתח יחד פעילות מתאימה, ממפגש אחד ועד סדרת מפגשים או יום חווייתי.',
+    ],
+    actionButtonText: 'בואו נדבר',
+    scrollToContactOrg: true,
+    accentColor: '#C56B3E',
+    borderStyle:
+      'border-2 border-brand-orange/45 hover:border-brand-orange shadow-[0_8px_30px_rgba(197,107,62,0.08)] hover:shadow-xl',
+    buttonStyle:
+      'bg-gradient-to-r from-[#C56B3E] to-[#B85D19] hover:from-[#B85D19] hover:to-[#93542B] text-white',
+    cardBg: 'bg-gradient-to-b from-[#fffbf7] via-[#fff7ef] to-[#ffeedd]',
+    hideWhatsappButton: true,
+  },
 ];
 
-export const WEBSITE_PRODUCTS: WebsiteProduct[] = [...WOMEN_PROGRAMS, ...ORG_PROGRAMS];
+export const WEBSITE_PRODUCTS: WebsiteProduct[] = [
+  ...WOMEN_PROGRAMS,
+  ...ORG_PROGRAMS,
+];
 
 interface WebsiteTestimonial {
   id: string;
@@ -244,97 +324,119 @@ interface WebsiteTestimonial {
 const WEBSITE_TESTIMONIALS: WebsiteTestimonial[] = [
   {
     id: '1',
-    quote: "לקחתי איתי את האהבה, מאור הפנים, החברויות החדשות, התכנים והידע, ובעיקר את הרצון להמשיך ולממש את היכולות שלי וליהנות מהדרך.",
+    quote:
+      'לקחתי איתי את האהבה, מאור הפנים, החברויות החדשות, התכנים והידע, ובעיקר את הרצון להמשיך ולממש את היכולות שלי וליהנות מהדרך.',
     author: "ענבל ס'",
-    program: "סדנת אמצע החיים",
-    programColor: "bg-[#C56B3E]/10 text-[#C56B3E] border-[#C56B3E]/30"
+    program: 'סדנת אמצע החיים',
+    programColor: 'bg-[#C56B3E]/10 text-[#C56B3E] border-[#C56B3E]/30',
   },
   {
     id: '2',
-    quote: "סדנה מושקעת, חווייתית ומוצלחת שהשאירה טעם של עוד. חברותא מעולה וצוות מדהים שפותח את הלב ונותן מקום אמיתי לכל אחת.",
-    author: "איילת",
-    program: "סדנת הדגל",
-    programColor: "bg-[#2D5043]/10 text-[#2D5043] border-[#2D5043]/30"
+    quote:
+      'סדנה מושקעת, חווייתית ומוצלחת שהשאירה טעם של עוד. חברותא מעולה וצוות מדהים שפותח את הלב ונותן מקום אמיתי לכל אחת.',
+    author: 'איילת',
+    program: 'סדנת הדגל',
+    programColor: 'bg-[#2D5043]/10 text-[#2D5043] border-[#2D5043]/30',
   },
   {
     id: '3',
-    quote: "הסדנה הייתה מעשירה, מעניינת, מחברת ומלאת ידע. המרצות היו מרתקות ומחוברות לגיל ולמצב, והמנחות פשוט מקסימות ומעוררות השראה.",
-    author: "לימור",
-    program: "סדנת אמצע החיים",
-    programColor: "bg-[#204C8E]/10 text-[#204C8E] border-[#204C8E]/30"
+    quote:
+      'הסדנה הייתה מעשירה, מעניינת, מחברת ומלאת ידע. המרצות היו מרתקות ומחוברות לגיל ולמצב, והמנחות פשוט מקסימות ומעוררות השראה.',
+    author: 'לימור',
+    program: 'סדנת אמצע החיים',
+    programColor: 'bg-[#204C8E]/10 text-[#204C8E] border-[#204C8E]/30',
   },
   {
     id: '4',
-    quote: "למדתי שאני לא לבד בתהליך הזה. פגשתי נשים מקסימות וחמות, חיכיתי בכל פעם מחדש למפגש הבא. קיבלתי עוגנים ומשמעות עמוקה.",
+    quote:
+      'למדתי שאני לא לבד בתהליך הזה. פגשתי נשים מקסימות וחמות, חיכיתי בכל פעם מחדש למפגש הבא. קיבלתי עוגנים ומשמעות עמוקה.',
     author: "ענת י'",
-    program: "עוֹד לְפָנַיִךְ (60+)",
-    programColor: "bg-[#b23a5f]/10 text-[#b23a5f] border-[#b23a5f]/30"
+    program: 'עוֹד לְפָנַיִךְ (60+)',
+    programColor: 'bg-[#b23a5f]/10 text-[#b23a5f] border-[#b23a5f]/30',
   },
   {
     id: '5',
-    quote: "המרחב שדלית ואלסי יצרו אפשר לי לנשום באמת, לשחרר את העומס של היומיום ולחזור לעצמי עם אנרגיות חדשות, שקט פנימי וחיבור עמוק.",
+    quote:
+      'המרחב שדלית ואלסי יצרו אפשר לי לנשום באמת, לשחרר את העומס של היומיום ולחזור לעצמי עם אנרגיות חדשות, שקט פנימי וחיבור עמוק.',
     author: "שרון ק'",
-    program: "FLOWTRIPS וריטריטים",
-    programColor: "bg-amber-600/10 text-amber-700 border-amber-600/30"
+    program: 'FLOWTRIPS וריטריטים',
+    programColor: 'bg-amber-600/10 text-amber-700 border-amber-600/30',
   },
   {
     id: '6',
-    quote: "ההשקעה הורגשה בכל התחומים: המיקום הנעים, הכיבוד המפנק, הנושאים הכי רלוונטיים וההרצאות המצוינות. מקום בטוח, מקצועי ומאפשר.",
-    author: "אנונימית",
-    program: "סדנת אמצע החיים",
-    programColor: "bg-[#C56B3E]/10 text-[#C56B3E] border-[#C56B3E]/30"
+    quote:
+      'ההשקעה הורגשה בכל התחומים: המיקום הנעים, הכיבוד המפנק, הנושאים הכי רלוונטיים וההרצאות המצוינות. מקום בטוח, מקצועי ומאפשר.',
+    author: 'אנונימית',
+    program: 'סדנת אמצע החיים',
+    programColor: 'bg-[#C56B3E]/10 text-[#C56B3E] border-[#C56B3E]/30',
   },
   {
     id: '7',
-    quote: "התוכנית פתחה בי משהו. למדתי לסמוך, להרגיש את העוצמה הנשית, לקבל החלטות מדויקות ולחזק את הביטחון האישי והתעסוקתי שלי.",
+    quote:
+      'התוכנית פתחה בי משהו. למדתי לסמוך, להרגיש את העוצמה הנשית, לקבל החלטות מדויקות ולחזק את הביטחון האישי והתעסוקתי שלי.',
     author: "אלונה ש'",
-    program: "עד 180° - מרעיון לתנועה",
-    programColor: "bg-[#204C8E]/10 text-[#204C8E] border-[#204C8E]/30"
+    program: 'עד 180° - מרעיון לתנועה',
+    programColor: 'bg-[#204C8E]/10 text-[#204C8E] border-[#204C8E]/30',
   },
   {
     id: '8',
-    quote: "תודה על האווירה המאפשרת, הנתינה האינסופית, המחשבה על כל פרט קטן, החיוך, החיבוק והתכנים המרתקים שמלווים אותי מאז בכל יום.",
+    quote:
+      'תודה על האווירה המאפשרת, הנתינה האינסופית, המחשבה על כל פרט קטן, החיוך, החיבוק והתכנים המרתקים שמלווים אותי מאז בכל יום.',
     author: "ליטל א'",
-    program: "מרחבי בין לבין",
-    programColor: "bg-[#2D5043]/10 text-[#2D5043] border-[#2D5043]/30"
-  }
+    program: 'מרחבי בין לבין',
+    programColor: 'bg-[#2D5043]/10 text-[#2D5043] border-[#2D5043]/30',
+  },
+];
+
+const PRIVATE_PROGRAM_OPTIONS = [
+  'אמצע החיים',
+  'עוד לפנייך',
+  'עד 180°',
+  'מה נפתח?',
+  'FlowTrips וריטריטים',
+  'עדיין לא החלטתי',
+];
+
+const ORG_PROGRAM_OPTIONS = [
+  'הזמנת אמצע החיים',
+  'הזמנת עוד לפנייך',
+  'הזמנת עד 180°',
+  'FlowTrips וריטריטים',
+  'מה נפתח?',
+  'היילייטס',
+  'האוהל',
+  'מרחב בהתאמה אישית',
+  'נשמח להתייעץ',
 ];
 
 export const MainWebsite: React.FC = () => {
   const [isNavOpen, setIsNavOpen] = useState(false);
 
-  // תצוגת חלון אינטראקטיבי ל-4 תוכניות נשים פרטיות
   const [activeWomenProductIdx, setActiveWomenProductIdx] = useState(0);
-
-  // תצוגת חלון אינטראקטיבי ל-2 תוכניות קהילות וארגונים
   const [activeOrgProductIdx, setActiveOrgProductIdx] = useState(0);
-
-  // תצוגת חלון אינטראקטיבי לצוות (דלית / אלסי)
-  const [activeTeamMember, setActiveTeamMember] = useState<'dalit' | 'elsie'>('dalit');
-
-  // תצוגת חלון אינטראקטיבי להמלצות (סליידר יחיד)
   const [activeTestimonialIdx, setActiveTestimonialIdx] = useState(0);
 
-  // ניהול טופס יצירת קשר עם 2 לשוניות: נשים פרטיות מול קהילות וארגונים
-  const [audienceType, setAudienceType] = useState<'private' | 'organization'>('private');
+  const [activeCatalog, setActiveCatalog] = useState<'private' | 'organization'>(
+    'private'
+  );
+  const [audienceType, setAudienceType] = useState<'private' | 'organization'>(
+    'private'
+  );
 
-  // שדות משותפים
   const [fullName, setFullName] = useState('');
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
   const [notes, setNotes] = useState('');
 
-  // שדות ספציפיים ללשונית נשים פרטיות (חובה לבחור תוכנית במפורש)
   const [privateProgram, setPrivateProgram] = useState('');
-
-  // שדות ספציפיים ללשונית קהילות וארגונים (חובה לבחור תחום במפורש)
   const [orgName, setOrgName] = useState('');
   const [orgRole, setOrgRole] = useState('');
   const [orgInterest, setOrgInterest] = useState('');
 
-  // חלון בחירת תוכנית לפני מעבר לוואטסאפ מאתר הבית
   const [isWaPickerOpen, setIsWaPickerOpen] = useState(false);
-  const [waTargetContact, setWaTargetContact] = useState<'any' | 'dalit' | 'elsie'>('any');
+  const [waTargetContact, setWaTargetContact] = useState<
+    'any' | 'dalit' | 'elsie'
+  >('any');
   const [waSelectedProgram, setWaSelectedProgram] = useState('');
 
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -345,25 +447,66 @@ export const MainWebsite: React.FC = () => {
   const location = useLocation();
 
   useEffect(() => {
-    document.title = "בין לבין | מרחבים לנשים - אתר הבית";
+    document.title = 'בין לבין | מרחבים לנשים - אתר הבית';
   }, []);
 
-  // גלילה חלקה אוטומטית לאזור המבוקש אם הגיעו מכפתור חזרה (למשל ?section=programs או ?section=testimonials)
+  // גלילה חלקה אוטומטית ובחירה מראש של לשונית/תוכנית מתוך פרמטרים בקישור
   useEffect(() => {
     const params = new URLSearchParams(location.search);
     const section = params.get('section');
-    if (section === 'programs' || window.location.hash.includes('programs')) {
+    const audience = params.get('audience');
+    const program = params.get('program');
+
+    if (audience === 'organization') {
+      setActiveCatalog('organization');
+      setAudienceType('organization');
+      if (program && ORG_PROGRAM_OPTIONS.includes(program)) {
+        setOrgInterest(program);
+      }
+    } else if (audience === 'private') {
+      setActiveCatalog('private');
+      setAudienceType('private');
+      if (program && PRIVATE_PROGRAM_OPTIONS.includes(program)) {
+        setPrivateProgram(program);
+      }
+    }
+
+    if (section === 'contact' || window.location.hash.includes('section=contact')) {
       setTimeout(() => {
-        document.getElementById('programs')?.scrollIntoView({ behavior: 'smooth' });
+        document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
       }, 150);
-    } else if (section === 'testimonials' || window.location.hash.includes('testimonials')) {
+    } else if (section === 'organizations') {
+      setActiveCatalog('organization');
+      setAudienceType('organization');
       setTimeout(() => {
-        document.getElementById('testimonials')?.scrollIntoView({ behavior: 'smooth' });
+        document
+          .getElementById('organizations')
+          ?.scrollIntoView({ behavior: 'smooth' });
+      }, 150);
+    } else if (
+      section === 'programs' ||
+      window.location.hash.includes('programs')
+    ) {
+      setActiveCatalog('private');
+      setAudienceType('private');
+      setTimeout(() => {
+        document
+          .getElementById('programs')
+          ?.scrollIntoView({ behavior: 'smooth' });
+      }, 150);
+    } else if (
+      section === 'testimonials' ||
+      window.location.hash.includes('testimonials')
+    ) {
+      setTimeout(() => {
+        document
+          .getElementById('testimonials')
+          ?.scrollIntoView({ behavior: 'smooth' });
       }, 150);
     }
   }, [location.search]);
 
-  // מחוות הזזה פיזית (Touch Swipe) לתוכניות נשים
+  // מחוות החלקה לגלריית תוכניות נשים
   const womenTouchStartX = useRef<number | null>(null);
   const womenTouchEndX = useRef<number | null>(null);
 
@@ -375,17 +518,21 @@ export const MainWebsite: React.FC = () => {
     womenTouchEndX.current = e.targetTouches[0].clientX;
   };
   const handleWomenTouchEnd = () => {
-    if (womenTouchStartX.current === null || womenTouchEndX.current === null) return;
+    if (womenTouchStartX.current === null || womenTouchEndX.current === null)
+      return;
     const distance = womenTouchStartX.current - womenTouchEndX.current;
-    const minSwipe = 40;
-    if (distance > minSwipe) {
-      setActiveWomenProductIdx((prev) => (prev === WOMEN_PROGRAMS.length - 1 ? 0 : prev + 1));
-    } else if (distance < -minSwipe) {
-      setActiveWomenProductIdx((prev) => (prev === 0 ? WOMEN_PROGRAMS.length - 1 : prev - 1));
+    if (distance > 40) {
+      setActiveWomenProductIdx((prev) =>
+        prev === WOMEN_PROGRAMS.length - 1 ? 0 : prev + 1
+      );
+    } else if (distance < -40) {
+      setActiveWomenProductIdx((prev) =>
+        prev === 0 ? WOMEN_PROGRAMS.length - 1 : prev - 1
+      );
     }
   };
 
-  // מחוות הזזה פיזית (Touch Swipe) לתוכניות קהילות וארגונים
+  // מחוות החלקה לגלריית קהילות וארגונים
   const orgTouchStartX = useRef<number | null>(null);
   const orgTouchEndX = useRef<number | null>(null);
 
@@ -397,17 +544,21 @@ export const MainWebsite: React.FC = () => {
     orgTouchEndX.current = e.targetTouches[0].clientX;
   };
   const handleOrgTouchEnd = () => {
-    if (orgTouchStartX.current === null || orgTouchEndX.current === null) return;
+    if (orgTouchStartX.current === null || orgTouchEndX.current === null)
+      return;
     const distance = orgTouchStartX.current - orgTouchEndX.current;
-    const minSwipe = 40;
-    if (distance > minSwipe) {
-      setActiveOrgProductIdx((prev) => (prev === ORG_PROGRAMS.length - 1 ? 0 : prev + 1));
-    } else if (distance < -minSwipe) {
-      setActiveOrgProductIdx((prev) => (prev === 0 ? ORG_PROGRAMS.length - 1 : prev - 1));
+    if (distance > 40) {
+      setActiveOrgProductIdx((prev) =>
+        prev === ORG_PROGRAMS.length - 1 ? 0 : prev + 1
+      );
+    } else if (distance < -40) {
+      setActiveOrgProductIdx((prev) =>
+        prev === 0 ? ORG_PROGRAMS.length - 1 : prev - 1
+      );
     }
   };
 
-  // מחוות הזזה פיזית (Touch Swipe) להמלצות
+  // מחוות החלקה לגלריית המלצות
   const testTouchStartX = useRef<number | null>(null);
   const testTouchEndX = useRef<number | null>(null);
 
@@ -415,29 +566,60 @@ export const MainWebsite: React.FC = () => {
     testTouchEndX.current = null;
     testTouchStartX.current = e.targetTouches[0].clientX;
   };
-
   const handleTestTouchMove = (e: React.TouchEvent) => {
     testTouchEndX.current = e.targetTouches[0].clientX;
   };
-
   const handleTestTouchEnd = () => {
-    if (testTouchStartX.current === null || testTouchEndX.current === null) return;
+    if (testTouchStartX.current === null || testTouchEndX.current === null)
+      return;
     const distance = testTouchStartX.current - testTouchEndX.current;
-    const minSwipe = 40;
-
-    // גרירה שמאלה = מעבר להמלצה הבאה
-    if (distance > minSwipe) {
-      setActiveTestimonialIdx((prev) => (prev === WEBSITE_TESTIMONIALS.length - 1 ? 0 : prev + 1));
-    } 
-    // גרירה ימינה = מעבר להמלצה הקודמת
-    else if (distance < -minSwipe) {
-      setActiveTestimonialIdx((prev) => (prev === 0 ? WEBSITE_TESTIMONIALS.length - 1 : prev - 1));
+    if (distance > 40) {
+      setActiveTestimonialIdx((prev) =>
+        prev === WEBSITE_TESTIMONIALS.length - 1 ? 0 : prev + 1
+      );
+    } else if (distance < -40) {
+      setActiveTestimonialIdx((prev) =>
+        prev === 0 ? WEBSITE_TESTIMONIALS.length - 1 : prev - 1
+      );
     }
   };
 
   const scrollToSection = (id: string) => {
     setIsNavOpen(false);
+    if (id === 'programs') {
+      setActiveCatalog('private');
+      setAudienceType('private');
+      setTimeout(() => {
+        document
+          .getElementById('programs')
+          ?.scrollIntoView({ behavior: 'smooth' });
+      }, 60);
+      return;
+    }
+    if (id === 'organizations') {
+      setActiveCatalog('organization');
+      setAudienceType('organization');
+      setTimeout(() => {
+        document
+          .getElementById('organizations')
+          ?.scrollIntoView({ behavior: 'smooth' });
+      }, 60);
+      return;
+    }
     const element = document.getElementById(id);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
+  const scrollToOrgContact = (preselect?: string) => {
+    setIsNavOpen(false);
+    setAudienceType('organization');
+    setErrorMessage(null);
+    if (preselect && ORG_PROGRAM_OPTIONS.includes(preselect)) {
+      setOrgInterest(preselect);
+    }
+    const element = document.getElementById('contact');
     if (element) {
       element.scrollIntoView({ behavior: 'smooth' });
     }
@@ -445,8 +627,11 @@ export const MainWebsite: React.FC = () => {
 
   const handleShareSite = async () => {
     const shareTitle = 'בין לבין | מרחבים לנשים';
-    const shareText = 'בין לבין - מרחבים לנשים: סדנאות, תוכניות עומק, חוויות דרך וריטריטים המשלבים מפגש, תוכן וחוויה.';
-    const shareUrl = window.location.origin + (window.location.pathname === '/' ? '' : window.location.pathname);
+    const shareText =
+      'בין לבין - מרחבים לנשים: סדנאות, תוכניות עומק, משחקים קבוצתיים, חוויות דרך וריטריטים.';
+    const shareUrl =
+      window.location.origin +
+      (window.location.pathname === '/' ? '' : window.location.pathname);
 
     if (navigator.share) {
       try {
@@ -504,7 +689,8 @@ export const MainWebsite: React.FC = () => {
     setIsSubmitting(true);
 
     try {
-      const chosenProgram = audienceType === 'private' ? privateProgram : orgInterest;
+      const chosenProgram =
+        audienceType === 'private' ? privateProgram : orgInterest;
       await saveInquiry({
         fullName: fullName.trim(),
         phone: phone.trim(),
@@ -512,9 +698,13 @@ export const MainWebsite: React.FC = () => {
         programs: [chosenProgram],
         notes: notes.trim(),
         audienceType,
-        organizationName: audienceType === 'organization' ? orgName.trim() : undefined,
+        organizationName:
+          audienceType === 'organization' ? orgName.trim() : undefined,
         role: audienceType === 'organization' ? orgRole.trim() : undefined,
-        source: audienceType === 'organization' ? 'אתר הבית - פנייה מקהילה/ארגון' : 'אתר הבית - פנייה פרטית',
+        source:
+          audienceType === 'organization'
+            ? 'אתר הבית - פנייה מקהילה/ארגון'
+            : 'אתר הבית - פנייה פרטית',
         submittedAt: new Date().toISOString(),
       });
       setIsSubmitted(true);
@@ -526,7 +716,10 @@ export const MainWebsite: React.FC = () => {
     }
   };
 
-  const openWaPicker = (contact: 'any' | 'dalit' | 'elsie' = 'any', preselectedProgram?: string) => {
+  const openWaPicker = (
+    contact: 'any' | 'dalit' | 'elsie' = 'any',
+    preselectedProgram?: string
+  ) => {
     setWaTargetContact(contact);
     setWaSelectedProgram(preselectedProgram || '');
     setIsWaPickerOpen(true);
@@ -539,19 +732,31 @@ export const MainWebsite: React.FC = () => {
     return `https://wa.me/${phoneNum}?text=${encodeURIComponent(msg)}`;
   };
 
+  const navItems = [
+    { id: 'programs', label: 'המרחבים שלנו' },
+    { id: 'organizations', label: 'קהילות וארגונים' },
+    { id: 'team', label: 'נעים להכיר' },
+    { id: 'gallery', label: 'רגעים בתמונות' },
+    { id: 'testimonials', label: 'המלצות' },
+    { id: 'contact', label: 'יצירת קשר' },
+  ];
+
   return (
-    <div className="min-h-screen bg-brand-cream text-gray-800 font-sans selection:bg-brand-orange/20 selection:text-brand-green" dir="rtl">
-      
-      {/* תפריט עליון קבוע ויוקרתי של אתר הבית */}
-      <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-brand-beige/90 shadow-2xs">
+    <div
+      className="min-h-screen bg-brand-cream text-gray-800 font-sans selection:bg-brand-orange/20 selection:text-brand-green"
+      dir="rtl"
+    >
+      {/* 1. תפריט ניווט עליון */}
+      <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-brand-beige/90 shadow-xs">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between gap-3">
-          
-          {/* לוגו מותג ראשי */}
-          <Link to="/" className="flex items-center gap-2.5 hover:opacity-95 transition-opacity group">
+          <Link
+            to="/"
+            className="flex items-center gap-2.5 hover:opacity-95 transition-opacity group shrink-0"
+          >
             <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full border-2 border-brand-green/30 shadow-xs flex items-center justify-center overflow-hidden bg-white p-1 group-hover:scale-105 transition-transform">
-              <img 
-                src={MAIN_BRAND_LOGO_URL} 
-                alt="לוגו בין לבין" 
+              <img
+                src={MAIN_BRAND_LOGO_URL}
+                alt="לוגו בין לבין"
                 className="w-full h-full object-contain rounded-full"
                 onError={(e) => {
                   const target = e.currentTarget;
@@ -571,150 +776,107 @@ export const MainWebsite: React.FC = () => {
             </div>
           </Link>
 
-          {/* קישורי תפריט בדסקטופ */}
-          <nav className="hidden md:flex items-center gap-6 text-sm font-bold text-gray-700">
-            <button 
-              type="button" 
-              onClick={() => scrollToSection('programs')} 
-              className="hover:text-brand-orange transition-colors cursor-pointer"
-            >
-              התוכניות והמרחבים
-            </button>
-            <button 
-              type="button" 
-              onClick={() => scrollToSection('team')} 
-              className="hover:text-brand-orange transition-colors cursor-pointer"
-            >
-              נעים להכיר
-            </button>
-            <button 
-              type="button" 
-              onClick={() => scrollToSection('gallery')} 
-              className="hover:text-brand-orange transition-colors cursor-pointer"
-            >
-              רגעים בתמונות
-            </button>
-            <button 
-              type="button" 
-              onClick={() => scrollToSection('testimonials')} 
-              className="hover:text-brand-orange transition-colors cursor-pointer font-black text-brand-orange"
-            >
-              המלצות
-            </button>
-            <button 
-              type="button" 
-              onClick={() => scrollToSection('contact')} 
-              className="hover:text-brand-orange transition-colors cursor-pointer"
-            >
-              בואי נתחבר
-            </button>
+          <nav className="hidden lg:flex items-center gap-5 text-sm font-bold text-gray-700">
+            {navItems.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => scrollToSection(item.id)}
+                className="hover:text-brand-orange transition-colors cursor-pointer whitespace-nowrap"
+              >
+                {item.label}
+              </button>
+            ))}
           </nav>
 
-          {/* כפתורי פעולה */}
-          <div className="flex items-center gap-2 sm:gap-3">
+          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
             <button
               type="button"
               onClick={handleShareSite}
-              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold bg-brand-orange/10 hover:bg-brand-orange text-brand-orange hover:text-white border border-brand-orange/30 py-2 px-3 sm:px-4 rounded-full transition-all cursor-pointer shadow-2xs"
+              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold bg-brand-orange/10 hover:bg-brand-orange text-brand-orange hover:text-white border border-brand-orange/30 py-2 px-3 sm:px-3.5 rounded-full transition-all cursor-pointer"
               title="שיתוף אתר הבית"
             >
               <Share2 className="w-4 h-4" />
-              <span>{isSharedCopied ? 'הקישור הועתק!' : 'שיתוף האתר'}</span>
+              <span className="hidden sm:inline">
+                {isSharedCopied ? 'הקישור הועתק!' : 'שיתוף האתר'}
+              </span>
             </button>
 
             <button
               type="button"
               onClick={() => openWaPicker('any')}
-              className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold bg-[#25D366]/15 hover:bg-[#25D366] text-brand-green hover:text-white border border-[#25D366]/40 py-2 px-3.5 sm:px-4 rounded-full transition-all cursor-pointer shadow-2xs"
+              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold bg-[#25D366]/15 hover:bg-[#25D366] text-brand-green hover:text-white border border-[#25D366]/40 py-2 px-3 sm:px-3.5 rounded-full transition-all cursor-pointer"
             >
               <WhatsAppIcon className="w-4 h-4 fill-current" />
-              <span className="hidden xs:inline">שיחה בוואטסאפ</span>
-              <span className="xs:hidden">וואטסאפ</span>
+              <span className="hidden sm:inline">שיחה בוואטסאפ</span>
+              <span className="sm:hidden">וואטסאפ</span>
             </button>
 
-            {/* כפתור תפריט מובייל */}
             <button
               type="button"
               onClick={() => setIsNavOpen(!isNavOpen)}
-              className="md:hidden p-2 rounded-full border border-gray-200 text-gray-700 hover:text-brand-orange hover:bg-gray-50 transition-colors cursor-pointer"
+              className="lg:hidden p-2 rounded-full border border-gray-200 text-gray-700 hover:text-brand-orange hover:bg-gray-50 transition-colors cursor-pointer"
               aria-label="תפריט"
             >
-              {isNavOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              {isNavOpen ? (
+                <X className="w-5 h-5" />
+              ) : (
+                <Menu className="w-5 h-5" />
+              )}
             </button>
           </div>
-
         </div>
 
-        {/* תפריט מובייל נפתח */}
+        {/* תפריט נייד נפתח */}
         {isNavOpen && (
-          <div className="md:hidden border-t border-brand-beige bg-white p-5 space-y-3 text-right shadow-xl animate-in fade-in">
+          <div className="lg:hidden border-t border-brand-beige bg-white px-5 py-4 space-y-1 text-right shadow-xl">
             <button
               type="button"
               onClick={() => {
                 setIsNavOpen(false);
                 handleShareSite();
               }}
-              className="flex items-center justify-between w-full py-2.5 text-base font-bold text-brand-orange border-b border-gray-100 text-right cursor-pointer"
+              className="flex items-center gap-2 w-full py-2.5 text-base font-bold text-brand-orange border-b border-gray-100 text-right cursor-pointer"
             >
-              <span className="flex items-center gap-2">
-                <Share2 className="w-4 h-4" />
-                <span>{isSharedCopied ? 'הקישור לאתר הועתק!' : 'שיתוף אתר הבית'}</span>
-              </span>
+              <Share2 className="w-4 h-4" />
+              <span>{isSharedCopied ? 'הקישור הועתק!' : 'שיתוף האתר'}</span>
             </button>
-            <button
-              type="button"
-              onClick={() => scrollToSection('programs')}
-              className="block w-full py-2.5 text-base font-bold text-gray-800 hover:text-brand-orange border-b border-gray-100 text-right"
-            >
-              התוכניות והמרחבים שלנו
-            </button>
-            <button
-              type="button"
-              onClick={() => scrollToSection('team')}
-              className="block w-full py-2.5 text-base font-bold text-gray-800 hover:text-brand-orange border-b border-gray-100 text-right"
-            >
-              נעים להכיר (דלית ואלסי)
-            </button>
-            <button
-              type="button"
-              onClick={() => scrollToSection('gallery')}
-              className="block w-full py-2.5 text-base font-bold text-gray-800 hover:text-brand-orange border-b border-gray-100 text-right"
-            >
-              רגעים בתמונות
-            </button>
-            <button
-              type="button"
-              onClick={() => scrollToSection('testimonials')}
-              className="block w-full py-2.5 text-base font-black text-brand-orange border-b border-gray-100 text-right"
-            >
-              ממליצות עלינו (המלצות)
-            </button>
-            <button
-              type="button"
-              onClick={() => scrollToSection('contact')}
-              className="block w-full py-2.5 text-base font-bold text-brand-green text-right"
-            >
-              בואי נתחבר (יצירת קשר)
-            </button>
+            {navItems.map((item, idx) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => scrollToSection(item.id)}
+                className={`block w-full py-2.5 text-base font-bold text-right cursor-pointer ${
+                  idx < navItems.length - 1
+                    ? 'text-gray-800 hover:text-brand-orange border-b border-gray-100'
+                    : 'text-brand-green hover:text-brand-orange'
+                }`}
+              >
+                {item.label}
+              </button>
+            ))}
           </div>
         )}
       </header>
 
       <main>
-        
-        {/* 1. Hero של אתר הבית */}
-        <section className="relative pt-12 sm:pt-20 pb-16 sm:pb-24 px-4 sm:px-6 overflow-hidden bg-brand-cream border-b border-brand-beige/80">
-          <ButterflyIcon size={260} className="absolute -top-16 -right-20 opacity-5 animate-drift pointer-events-none hidden md:block" />
-          <ButterflyIcon size={200} className="absolute -bottom-16 -left-16 opacity-5 animate-float pointer-events-none hidden md:block" />
+        {/* 2. הפתיח הראשי */}
+        <section className="relative pt-8 sm:pt-12 pb-8 sm:pb-10 px-4 sm:px-6 overflow-hidden bg-brand-cream">
+          <ButterflyIcon
+            size={240}
+            className="absolute -top-14 -right-20 opacity-5 animate-drift pointer-events-none hidden md:block"
+          />
+          <ButterflyIcon
+            size={180}
+            className="absolute -bottom-12 -left-16 opacity-5 animate-float pointer-events-none hidden md:block"
+          />
 
-          <div className="max-w-4xl mx-auto text-center relative z-10 space-y-6 sm:space-y-8">
-            
-            {/* לוגו עגול בולט */}
-            <div className="flex justify-center mb-3 sm:mb-4">
-              <div className="w-28 h-28 sm:w-36 sm:h-36 rounded-full bg-white p-2.5 border-4 border-brand-green/30 shadow-xl flex items-center justify-center">
-                <img 
-                  src={MAIN_BRAND_LOGO_URL} 
-                  alt="בין לבין לוגו" 
+          <div className="max-w-4xl mx-auto text-center relative z-10 space-y-4 sm:space-y-5">
+            <div className="flex justify-center">
+              <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-white p-2 border-4 border-brand-green/30 shadow-lg flex items-center justify-center">
+                <img
+                  src={MAIN_BRAND_LOGO_URL}
+                  alt="בין לבין לוגו"
                   className="w-full h-full object-contain rounded-full"
                   onError={(e) => {
                     const target = e.currentTarget;
@@ -726,329 +888,258 @@ export const MainWebsite: React.FC = () => {
               </div>
             </div>
 
-            {/* שם המותג גדול במיוחד + מרחבים לנשים ככותרת משנה מתחת ללוגו */}
-            <div className="space-y-1.5 sm:space-y-2">
-              <h1 className="text-5xl sm:text-7xl md:text-8xl font-black text-brand-green tracking-tight leading-none">
+            <div className="space-y-1">
+              <p className="text-4xl sm:text-5xl md:text-6xl font-black text-brand-green tracking-tight leading-none">
                 בין לבין
-              </h1>
-              <p className="text-2xl sm:text-3xl md:text-4xl font-black text-brand-orange tracking-tight">
+              </p>
+              <p className="text-xl sm:text-2xl md:text-3xl font-extrabold text-brand-orange tracking-tight">
                 מרחבים לנשים
               </p>
             </div>
 
-            {/* כותרת ראשית לפתיח: הדברים הכי מעניינים קורים בין לבין */}
-            <div className="max-w-3xl mx-auto space-y-4 pt-2 sm:pt-4">
-              <h2 className="text-3xl sm:text-5xl md:text-6xl font-black text-gray-900 tracking-tight leading-[1.18] text-center">
-                <span className="block sm:inline">הדברים הכי מעניינים קורים</span>{' '}
-                <span className="block sm:inline text-brand-orange mt-1 sm:mt-0">בין לבין</span>
-              </h2>
+            <h1 className="text-2xl sm:text-4xl md:text-[42px] font-black text-gray-900 tracking-tight leading-[1.2] text-center pt-1">
+              <span className="block">לא סופרות שנים.</span>
+              <span className="block text-brand-orange mt-1">
+                משתמשות בהן לטובתנו.
+              </span>
+            </h1>
 
-              <p className="text-lg sm:text-2xl md:text-3xl font-extrabold text-[#2D5043] leading-snug sm:leading-relaxed text-center max-w-2xl mx-auto pt-1">
-                בבין לבין אנחנו יוצרות סדנאות, תוכניות עומק, חוויות דרך וריטריטים, המשלבים
-              </p>
+            <p className="text-base sm:text-xl md:text-2xl font-extrabold text-[#2D5043] leading-snug max-w-3xl mx-auto">
+              סדנאות, תוכניות עומק וחוויות לנשים, סביב השאלות, השינויים והאפשרויות שמביאה איתה כל תקופת חיים.
+            </p>
 
-              {/* חלק מהלוגו - מפגש. תוכן. חוויה בעיצוב ויזואלי בולט */}
-              <div className="flex items-center justify-center gap-2 sm:gap-4 font-black text-2xl sm:text-3xl md:text-4xl text-brand-orange tracking-wide pt-1 pb-2" dir="rtl">
-                <span className="hover:scale-105 transition-transform">מפגש.</span>
-                <span className="hover:scale-105 transition-transform">תוכן.</span>
-                <span className="hover:scale-105 transition-transform">חוויה</span>
-              </div>
-            </div>
+            <p className="font-black text-2xl sm:text-3xl md:text-4xl text-brand-green tracking-wide">
+              מפגש. תוכן. חוויה.
+            </p>
 
-            {/* מרחב קצת אחר */}
-            <div className="max-w-3xl mx-auto bg-gradient-to-br from-white/95 to-[#FFF7EE]/90 backdrop-blur-sm p-5 sm:p-7 rounded-3xl border border-brand-orange/30 shadow-sm text-center">
-              <p className="text-base sm:text-xl md:text-2xl font-bold text-gray-800 leading-relaxed text-center">
-                כל אחד מהם הוא מרחב קצת אחר. מקום לידע מקצועי שפותח את הראש, להתנסויות מפתיעות, למפגשים ושיחות עם נשים מעניינות ולרגעים של חוויה וגילויים חדשים.
+            <div className="max-w-3xl mx-auto bg-white/95 p-4 sm:p-5 rounded-2xl sm:rounded-3xl border border-brand-orange/30 shadow-sm text-center">
+              <p className="text-base sm:text-lg md:text-xl font-bold text-gray-800 leading-relaxed">
+                כל מרחב קצת אחר. בכולם יש מקום לידע מקצועי שפותח את הראש, להתנסויות מפתיעות ולשיחות עם נשים מעניינות.
               </p>
             </div>
 
-            {/* כפתורי פעולה מרכזיים - נגישים מיד בלי גלילה ארוכה */}
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-1 pb-1">
+            <p className="text-base sm:text-lg font-black text-brand-green pt-1">
+              לנשים פרטיות, לקהילות ולארגונים
+            </p>
+
+            {/* שני כפתורי בחירה לפי קהל יעד */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 max-w-2xl mx-auto">
               <button
                 type="button"
                 onClick={() => scrollToSection('programs')}
-                className="w-full sm:w-auto px-8 py-4 bg-brand-orange hover:bg-brand-green text-white font-black text-lg sm:text-xl rounded-2xl shadow-md hover:shadow-lg transition-all transform hover:-translate-y-0.5 cursor-pointer"
+                aria-pressed={activeCatalog === 'private'}
+                className={`w-full py-3.5 sm:py-4 px-5 bg-brand-orange hover:bg-brand-green text-white font-black text-base sm:text-lg rounded-2xl shadow-md hover:shadow-lg transition-all cursor-pointer ${
+                  activeCatalog === 'private'
+                    ? 'ring-2 ring-offset-2 ring-brand-orange'
+                    : 'opacity-90 hover:opacity-100'
+                }`}
               >
-                לתוכניות והמרחבים שלנו
+                אני מחפשת חוויה לעצמי
               </button>
               <button
                 type="button"
-                onClick={() => openWaPicker('any')}
-                className="w-full sm:w-auto px-6 py-4 bg-white hover:bg-gray-50 text-gray-800 font-black text-base sm:text-lg rounded-2xl border border-gray-300 shadow-xs flex items-center justify-center gap-2 transition-all cursor-pointer"
+                onClick={() => scrollToSection('organizations')}
+                aria-pressed={activeCatalog === 'organization'}
+                className={`w-full py-3.5 sm:py-4 px-5 bg-[#204c8e] hover:bg-[#143564] text-white font-black text-base sm:text-lg rounded-2xl shadow-md hover:shadow-lg transition-all cursor-pointer ${
+                  activeCatalog === 'organization'
+                    ? 'ring-2 ring-offset-2 ring-[#204c8e]'
+                    : 'opacity-90 hover:opacity-100'
+                }`}
               >
-                <MessageCircle className="w-5 h-5 text-emerald-600" />
-                <span>דברי איתנו בוואטסאפ</span>
-              </button>
-              <button
-                type="button"
-                onClick={handleShareSite}
-                className="w-full sm:w-auto px-6 py-4 bg-white hover:bg-brand-orange/10 text-brand-orange font-black text-base sm:text-lg rounded-2xl border-2 border-brand-orange/40 shadow-xs flex items-center justify-center gap-2 transition-all cursor-pointer"
-                title="שיתוף אתר הבית"
-              >
-                <Share2 className="w-5 h-5 text-brand-orange" />
-                <span>{isSharedCopied ? 'הקישור הועתק!' : 'שיתוף אתר הבית'}</span>
+                אני מחפשת פעילות לקהילה או לארגון
               </button>
             </div>
-
-            {/* כרטיס ויזואלי ומודולרי: אז מי אנחנו? */}
-            <div className="max-w-3xl mx-auto bg-white/95 backdrop-blur-sm p-6 sm:p-9 md:p-10 rounded-3xl sm:rounded-[2.5rem] border border-brand-orange/30 shadow-md text-right space-y-6">
-              
-              {/* כותרת נעים להכיר */}
-              <div className="flex items-center gap-3 border-b border-brand-beige/80 pb-4">
-                <div className="w-10 h-10 rounded-2xl bg-brand-orange/15 text-brand-orange flex items-center justify-center shrink-0 font-black">
-                  <Users className="w-5 h-5" />
-                </div>
-                <h3 className="text-2xl sm:text-3xl font-black text-[#2D5043] tracking-tight">
-                  נעים להכיר
-                </h3>
-              </div>
-
-              {/* תמונה אותנטית - דלית ואלסי */}
-              <div className="rounded-2xl sm:rounded-3xl overflow-hidden shadow-md border-2 border-brand-orange/20 bg-brand-cream">
-                <img
-                  src="https://i.postimg.cc/6pQ7z7yD/Whats-App-Image-2026-12-02-at-23-39-02.jpg"
-                  alt="דלית ואלסי - בין לבין מרחבים לנשים"
-                  className="w-full max-h-[440px] sm:max-h-[520px] object-cover object-top block"
-                  loading="lazy"
-                  onError={(e) => {
-                    (e.currentTarget as HTMLImageElement).src = '/dalit-and-elsie.png';
-                  }}
-                />
-              </div>
-
-              {/* כרטיס מייסדות: דלית ואלסי */}
-              <div className="p-5 sm:p-6 rounded-2xl bg-gradient-to-r from-[#FFF8F3] to-[#FFF4EC] border-r-4 border-brand-orange shadow-xs">
-                <p className="text-lg sm:text-xl md:text-2xl font-black text-gray-900 leading-relaxed">
-                  אנחנו דלית כורה ואלסי זיסלמן, השותפות המייסדות של בין לבין. אוהבות אנשים, סקרניות מטבענו, ומביאות איתנו ניסיון עשיר, ידע ואהבה גדולה ליצירת חיבורים והזדמנויות חדשות עבור נשים.
-                </p>
-              </div>
-
-              {/* פסקאות התוכן המעוצבות */}
-              <div className="space-y-4 pt-1 text-right">
-                
-                {/* פסקה 1: שנים של הובלת קהילות נשים */}
-                <div className="p-5 sm:p-6 rounded-2xl bg-brand-cream/60 border border-brand-beige">
-                  <p className="text-sm sm:text-base md:text-lg text-gray-700 leading-relaxed font-medium">
-                    שנים של הובלת קהילות נשים, לצד הניסיון האישי והמקצועי שלנו, העניקו לנו היכרות עמוקה עם השאלות, האתגרים והרצונות שמעסיקים נשים בתקופות חיים שונות. כל אחת מאיתנו מביאה יכולות ונקודת מבט משלה, והשילוב בינינו מוליד רעיונות וחיבורים שלא היינו מגיעות אליהם לבד.
-                  </p>
-                </div>
-
-                {/* פסקה 2: מתוך כל אלה אנחנו יוצרות את המרחבים של בין לבין */}
-                <div className="p-5 sm:p-6 rounded-2xl bg-gradient-to-br from-[#FFF4EB]/80 to-[#FDEDE0]/50 border border-brand-orange/30">
-                  <p className="text-sm sm:text-base md:text-lg text-gray-700 leading-relaxed font-medium">
-                    מתוך כל אלה אנחנו יוצרות את המרחבים של בין לבין. בוחרות בקפידה את התכנים ואת נשות המקצוע, משלבות התנסויות אישיות וקבוצתיות ומקדישות מחשבה לכל פרט, כדי ליצור חוויות שיש בהן עניין, ערך והנאה.
-                  </p>
-                </div>
-
-              </div>
-
-            </div>
-
           </div>
         </section>
 
-        {/* 2. מתחם 6 המוצרים והמרחבים שלנו - חלון תצוגה אינטראקטיבי חכם עם דפדוף והזזה פיזית */}
-        <section id="programs" className="py-14 sm:py-20 px-4 sm:px-6 bg-white border-b border-brand-beige/80 relative overflow-hidden">
+        {/* 5. גלריית התוכניות לנשים (מוצגת רק בבחירת נשים פרטיות) */}
+        {activeCatalog === 'private' && (
+        <section
+          id="programs"
+          className="py-10 sm:py-14 px-4 sm:px-6 bg-white border-b border-brand-beige/80 scroll-mt-20"
+        >
           <div className="max-w-5xl mx-auto">
-            
-            {/* כותרת ומבוא למרחבים שלנו: לכל אחת יש את הבין לבין שלה. ומה איתך? */}
-            <div className="text-center mb-8 sm:mb-10 max-w-3xl mx-auto">
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-brand-green text-white rounded-full text-xs sm:text-sm font-black mb-3 shadow-xs">
-                <Sparkles className="w-3.5 h-3.5 text-brand-orange" />
-                <span>המרחבים שלנו</span>
-              </div>
-              
-              <div className="mb-4 text-center">
-                <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-brand-green tracking-tight leading-tight">
-                  <span className="block">לכל אחת</span>
-                  <span className="block mt-1 sm:mt-1.5">יש את הבין לבין שלה</span>
-                </h2>
-              </div>
-
-              <p className="text-lg sm:text-xl md:text-2xl font-black text-brand-orange leading-relaxed mb-4">
-                אז מה מעסיק אותך בתקופה הזו בחיים?
+            <div className="text-center mb-6 sm:mb-8 max-w-3xl mx-auto space-y-3">
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-brand-green tracking-tight leading-tight">
+                לכל אחת יש את הבין לבין שלה
+              </h2>
+              <p className="text-lg sm:text-xl font-black text-brand-orange">
+                מה מעסיק אותך בתקופה הזו בחיים?
               </p>
-
-              <p className="text-base sm:text-lg md:text-xl text-gray-700 leading-relaxed font-normal mb-4">
-                אולי את רוצה להבין קצת יותר טוב את השינויים של אמצע החיים, אולי לגלות מה עוד מחכה לך בפרק הבא. אולי יש רעיון או שינוי שכבר מזמן מתחשק לך לקדם ואולי הגיע הזמן לפנות קצת יותר מקום לעצמך, לצאת מהשגרה, להכיר נשים מעניינות ולחוות משהו חדש.
+              <ul className="max-w-xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1.5 text-right text-sm sm:text-base text-gray-700 font-medium pt-0.5">
+                <li className="flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-brand-orange shrink-0" />
+                  <span>להבין את השינויים של אמצע החיים</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-brand-orange shrink-0" />
+                  <span>לגלות אפשרויות חדשות</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-brand-orange shrink-0" />
+                  <span>לקדם שינוי שכבר מזמן חשבת עליו</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-brand-orange shrink-0" />
+                  <span>פשוט לצאת מהשגרה ולחוות משהו אחר</span>
+                </li>
+              </ul>
+              <p className="text-base sm:text-lg font-bold text-gray-800 pt-1">
+                מוזמנת להכיר את המרחבים שיצרנו.
               </p>
-
-              <p className="text-base sm:text-lg text-gray-800 font-bold mb-4">
-                יש לנו הרגשה שבין המרחבים שיצרנו, תמצאי אחד שמתאים בדיוק למקום שבו את נמצאת עכשיו.
-              </p>
-
-              <div className="h-1 w-20 bg-brand-orange mx-auto mt-3 rounded-full opacity-60"></div>
             </div>
 
-            {/* מתחם תוכניות לנשים פרטיות: 4 לשוניות וחלון יחיד עם דפדוף ימינה/שמאלה */}
-            <div className="mb-14 sm:mb-20">
-              
-              {/* סרגל לשוניות בחירה בין 4 התוכניות לנשים פרטיות */}
-              <div className="mb-6 max-w-3xl mx-auto">
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3">
-                  {WOMEN_PROGRAMS.map((prod, idx) => {
-                    const isActive = activeWomenProductIdx === idx;
-                    return (
-                      <button
-                        key={prod.id}
-                        type="button"
-                        onClick={() => setActiveWomenProductIdx(idx)}
-                        className={`p-2.5 sm:py-3.5 sm:px-3 rounded-2xl text-center transition-all flex flex-col justify-center cursor-pointer ${
-                          isActive ? prod.tabActiveStyle : prod.tabInactiveStyle
-                        }`}
-                      >
-                        <div className="flex items-center gap-1 justify-center">
-                          <span className="text-xs sm:text-sm md:text-base font-black tracking-tight">{prod.nameNode || prod.name}</span>
-                          {prod.isFlagship && (
-                            <Crown className={`w-3 h-3 fill-current shrink-0 ${isActive ? 'text-amber-300' : 'text-[#C56B3E]'}`} />
-                          )}
-                        </div>
-                        <span className={`text-[10px] sm:text-xs font-bold leading-tight mt-1 ${isActive ? 'text-white/95' : 'opacity-90'}`}>
-                          {prod.tabSubtitle}
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
+            {/* חלון גלריה מאוחד הכולל את הלשוניות בפנים */}
+            {(() => {
+              const prod = WOMEN_PROGRAMS[activeWomenProductIdx];
+              const prevIdx =
+                activeWomenProductIdx === 0
+                  ? WOMEN_PROGRAMS.length - 1
+                  : activeWomenProductIdx - 1;
+              const nextIdx =
+                activeWomenProductIdx === WOMEN_PROGRAMS.length - 1
+                  ? 0
+                  : activeWomenProductIdx + 1;
+              const productWhatsappUrl = `https://wa.me/972508353731?text=${encodeURIComponent(
+                `היי דלית ואלסי, הגעתי דרך אתר הבית של בין לבין, אני מתעניינת בתוכנית "${prod.name}" ואשמח לשמוע פרטים נוספים.`
+              )}`;
 
-              {/* הנחיה להחליק ימינה או שמאלה - מתחת ללשוניות ומעל אמצע החיים */}
-              <div className="flex items-center justify-center gap-2 text-xs sm:text-sm text-gray-500 font-bold mb-4">
-                <ChevronRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-brand-orange" />
-                <span>החליקי ימינה או שמאלה למעבר בין התוכניות</span>
-                <ChevronLeft className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-brand-orange" />
-              </div>
-
-              {/* חלון תצוגה ממוקד (Focused Window) לתוכניות נשים פרטיות עם גלילה פיזית וחיצים */}
-              {(() => {
-                const prod = WOMEN_PROGRAMS[activeWomenProductIdx];
-                const prevIdx = activeWomenProductIdx === 0 ? WOMEN_PROGRAMS.length - 1 : activeWomenProductIdx - 1;
-                const nextIdx = activeWomenProductIdx === WOMEN_PROGRAMS.length - 1 ? 0 : activeWomenProductIdx + 1;
-                const productWhatsappUrl = `https://wa.me/972508353731?text=${encodeURIComponent(`היי דלית ואלסי, הגעתי דרך אתר הבית של בין לבין, אני מתעניינת בתוכנית "${prod.name}" ואשמח לשמוע פרטים נוספים.`)}`;
-
-                return (
-                  <div className="relative animate-in fade-in duration-300 max-w-4xl mx-auto">
-                    <div 
-                      onTouchStart={handleWomenTouchStart}
-                      onTouchMove={handleWomenTouchMove}
-                      onTouchEnd={handleWomenTouchEnd}
-                      style={{ touchAction: 'pan-y' }}
-                      className={`${prod.cardBg} rounded-3xl p-6 sm:p-9 ${prod.borderStyle} text-right relative shadow-lg select-none`}
-                    >
-                      {/* סרגל עליון בתוך החלון */}
-                      <div className="flex items-center justify-between gap-2 mb-6 pb-4 border-b border-gray-200/60">
-                        <div className="flex items-center gap-2">
-                          <span className={`px-3 py-1 rounded-full text-xs font-black tracking-tight ${prod.tagColor}`}>
-                            {prod.tag}
-                          </span>
-                          {prod.isFlagship && (
-                            <span className="hidden sm:inline-flex items-center gap-1 text-xs font-black text-brand-orange">
-                              <Crown className="w-3.5 h-3.5 fill-current" />
-                              <span>סדנת הדגל</span>
+              return (
+                <div className="relative max-w-4xl mx-auto rounded-3xl bg-white border-2 border-brand-green/20 shadow-lg overflow-hidden">
+                  {/* לשוניות בחירה בתוך חלון הגלריה */}
+                  <div className="bg-brand-cream/80 border-b border-gray-200/80 p-2.5 sm:p-3">
+                    <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
+                      {WOMEN_PROGRAMS.map((item, idx) => {
+                        const isActive = activeWomenProductIdx === idx;
+                        return (
+                          <button
+                            key={item.id}
+                            type="button"
+                            onClick={() => setActiveWomenProductIdx(idx)}
+                            className={`p-2 sm:py-2.5 sm:px-2 rounded-2xl text-center transition-all flex flex-col justify-center cursor-pointer ${
+                              isActive ? item.tabActiveStyle : item.tabInactiveStyle
+                            } ${idx === WOMEN_PROGRAMS.length - 1 ? 'col-span-2 sm:col-span-1' : ''}`}
+                          >
+                            <span className="text-xs sm:text-sm font-black tracking-tight">
+                              {item.nameNode || item.name}
                             </span>
-                          )}
-                        </div>
-
-                        {/* חיצי דפדוף ישירים */}
-                        <div className="flex items-center gap-1.5 sm:gap-2">
-                          <button
-                            type="button"
-                            onClick={() => setActiveWomenProductIdx(prevIdx)}
-                            className="p-1.5 sm:p-2 rounded-full bg-white/95 hover:bg-white text-gray-700 hover:text-brand-orange border border-gray-200 shadow-2xs transition-all cursor-pointer flex items-center gap-1 text-xs font-bold"
-                            title="לתוכנית הקודמת"
-                            aria-label="לתוכנית הקודמת"
-                          >
-                            <ChevronRight className="w-4 h-4" />
-                            <span className="hidden sm:inline">הקודמת</span>
+                            <span
+                              className={`text-[10px] sm:text-[11px] font-bold leading-tight mt-0.5 ${
+                                isActive ? 'text-white/95' : 'opacity-90'
+                              }`}
+                            >
+                              {item.tabSubtitle}
+                            </span>
                           </button>
+                        );
+                      })}
+                    </div>
+                  </div>
 
-                          <button
-                            type="button"
-                            onClick={() => setActiveWomenProductIdx(nextIdx)}
-                            className="p-1.5 sm:p-2 rounded-full bg-white/95 hover:bg-white text-gray-700 hover:text-brand-orange border border-gray-200 shadow-2xs transition-all cursor-pointer flex items-center gap-1 text-xs font-bold"
-                            title="לתוכנית הבאה"
-                            aria-label="לתוכנית הבאה"
-                          >
-                            <span className="hidden sm:inline">הבאה</span>
-                            <ChevronLeft className="w-4 h-4" />
-                          </button>
-                        </div>
-                      </div>
-
-                      {/* כותרת ולוגו */}
-                      <div className="flex items-center gap-4 sm:gap-5 mb-5">
+                  {/* תוכן התוכנית הפעילה בתוך החלון */}
+                  <div
+                    onTouchStart={handleWomenTouchStart}
+                    onTouchMove={handleWomenTouchMove}
+                    onTouchEnd={handleWomenTouchEnd}
+                    style={{ touchAction: 'pan-y' }}
+                    className={`${prod.cardBg} p-5 sm:p-8 text-right relative select-none`}
+                  >
+                    {/* סרגל מעבר בין כרטיסים */}
+                    <div className="flex items-center justify-between gap-3 mb-5 pb-3.5 border-b border-gray-200/60">
+                      <div className="flex items-center gap-3 min-w-0">
                         {prod.logoUrl && (
-                          <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-white p-2 border-2 border-gray-200 shadow-sm flex items-center justify-center shrink-0 overflow-hidden">
-                            <img 
-                              src={prod.logoUrl} 
-                              alt={`לוגו ${prod.name}`} 
+                          <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-white p-1.5 border-2 border-gray-200 shadow-sm flex items-center justify-center shrink-0 overflow-hidden">
+                            <img
+                              src={prod.logoUrl}
+                              alt={`לוגו ${prod.name}`}
                               className="w-full h-full object-contain rounded-full"
                               onError={(e) => {
                                 const target = e.currentTarget;
-                                if (prod.logoFallback && target.src !== prod.logoFallback) {
+                                if (
+                                  prod.logoFallback &&
+                                  target.src !== prod.logoFallback
+                                ) {
                                   target.src = prod.logoFallback;
                                 }
                               }}
                             />
                           </div>
                         )}
-                        <div>
-                          <h3 className="text-2xl sm:text-4xl font-black text-gray-900 tracking-tight">
+                        <div className="min-w-0">
+                          <h3 className="text-2xl sm:text-3xl font-black text-gray-900 tracking-tight leading-tight">
                             {prod.nameNode || prod.name}
                           </h3>
                           {prod.subtitle && (
-                            <p className="text-sm sm:text-base font-bold text-gray-600 mt-0.5">
+                            <p className="text-xs sm:text-sm font-bold text-gray-600 mt-0.5">
                               {prod.subtitle}
                             </p>
                           )}
                         </div>
                       </div>
 
-                      {/* Hook */}
-                      {prod.hook && (
-                        <div className="mb-5 bg-white/85 p-4 sm:p-5 rounded-2xl border border-gray-200/80 shadow-2xs">
-                          <p className="text-base sm:text-lg text-gray-900 font-black leading-snug">
-                            {prod.hook}
-                          </p>
-                        </div>
-                      )}
-
-                      {/* פסקאות תוכן */}
-                      <div className="space-y-3.5 text-sm sm:text-base text-gray-700 leading-relaxed font-normal mb-6">
-                        {prod.bodyParagraphs.map((paragraph, pIdx) => (
-                          <p key={pIdx}>
-                            {paragraph}
-                          </p>
-                        ))}
-                      </div>
-
-                      {/* כפתורי פעולה */}
-                      <div className="pt-4 border-t border-gray-200/70 flex flex-col sm:flex-row items-center gap-3">
-                        <Link
-                          to={prod.link}
-                          className={`w-full sm:flex-1 inline-flex items-center justify-center gap-2 ${prod.buttonStyle} py-3.5 px-5 rounded-2xl text-sm sm:text-base md:text-lg font-black transition-all shadow-sm hover:shadow-md cursor-pointer text-center leading-snug`}
+                      <div className="flex items-center gap-1.5 shrink-0">
+                        <button
+                          type="button"
+                          onClick={() => setActiveWomenProductIdx(prevIdx)}
+                          className="p-2 rounded-full bg-white/95 hover:bg-white text-gray-700 hover:text-brand-orange border border-gray-200 shadow-xs transition-all cursor-pointer flex items-center gap-1 text-xs font-bold"
+                          title="לתוכנית הקודמת"
+                          aria-label="לתוכנית הקודמת"
                         >
-                          <span>{prod.actionButtonNode || prod.actionButtonText}</span>
-                          <ArrowLeft className="w-4 h-4 shrink-0 transition-transform group-hover:-translate-x-1" />
-                        </Link>
-
-                        <a
-                          href={productWhatsappUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-2xl bg-white hover:bg-gray-50 text-gray-800 font-bold text-sm sm:text-base border border-gray-300 shadow-2xs transition-colors cursor-pointer"
+                          <ChevronRight className="w-4 h-4" />
+                          <span className="hidden sm:inline">הקודמת</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setActiveWomenProductIdx(nextIdx)}
+                          className="p-2 rounded-full bg-white/95 hover:bg-white text-gray-700 hover:text-brand-orange border border-gray-200 shadow-xs transition-all cursor-pointer flex items-center gap-1 text-xs font-bold"
+                          title="לתוכנית הבאה"
+                          aria-label="לתוכנית הבאה"
                         >
-                          <WhatsAppIcon className="w-4 h-4 fill-emerald-600" />
-                          <span>שאלי אותנו על תוכנית זו</span>
-                        </a>
+                          <span className="hidden sm:inline">הבאה</span>
+                          <ChevronLeft className="w-4 h-4" />
+                        </button>
                       </div>
                     </div>
 
-                    {/* נקודות דפדוף */}
-                    <div className="flex items-center justify-center gap-2 mt-4">
+                    {prod.hook && (
+                      <div className="mb-4 bg-white/85 p-4 rounded-2xl border border-gray-200/80 shadow-xs">
+                        <p className="text-base sm:text-lg text-gray-900 font-black leading-snug">
+                          {prod.hook}
+                        </p>
+                      </div>
+                    )}
+
+                    <div className="space-y-3 text-sm sm:text-base text-gray-700 leading-relaxed font-medium mb-6">
+                      {prod.bodyParagraphs.map((paragraph, pIdx) => (
+                        <p key={pIdx}>{paragraph}</p>
+                      ))}
+                    </div>
+
+                    <div className="pt-4 border-t border-gray-200/70 flex flex-col sm:flex-row items-center gap-3">
+                      <Link
+                        to={prod.link || '/'}
+                        className={`w-full sm:flex-1 inline-flex items-center justify-center gap-2 ${prod.buttonStyle} py-3.5 px-5 rounded-2xl text-sm sm:text-base font-black transition-all shadow-sm hover:shadow-md cursor-pointer text-center`}
+                      >
+                        <span>{prod.actionButtonNode || prod.actionButtonText}</span>
+                        <ArrowLeft className="w-4 h-4 shrink-0" />
+                      </Link>
+
+                      <a
+                        href={productWhatsappUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="w-full sm:w-auto inline-flex items-center justify-center gap-2 py-3.5 px-5 rounded-2xl bg-white hover:bg-gray-50 text-gray-800 font-bold text-sm sm:text-base border border-gray-300 shadow-xs transition-colors cursor-pointer"
+                      >
+                        <WhatsAppIcon className="w-4 h-4 fill-emerald-600" />
+                        <span>שאלי אותנו על תוכנית זו</span>
+                      </a>
+                    </div>
+
+                    {/* נקודות דפדוף בתחתית חלון הגלריה */}
+                    <div className="flex items-center justify-center gap-2 mt-5 pt-2">
                       {WOMEN_PROGRAMS.map((p, dotIdx) => (
                         <button
-                          key={dotIdx}
+                          key={p.id}
                           type="button"
                           onClick={() => setActiveWomenProductIdx(dotIdx)}
                           className={`h-2.5 rounded-full transition-all cursor-pointer ${
@@ -1062,183 +1153,218 @@ export const MainWebsite: React.FC = () => {
                       ))}
                     </div>
                   </div>
-                );
-              })()}
+                </div>
+              );
+            })()}
+          </div>
+        </section>
+        )}
+
+        {/* 6. גלריית הקהילות והארגונים (מוצגת רק בבחירת קהילות וארגונים) */}
+        {activeCatalog === 'organization' && (
+        <section
+          id="organizations"
+          className="py-10 sm:py-14 px-4 sm:px-6 bg-[#f7f9fc] border-b border-brand-beige/80 scroll-mt-20"
+        >
+          <div className="max-w-5xl mx-auto">
+            <div className="text-center mb-6 sm:mb-8 max-w-3xl mx-auto space-y-2.5">
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-[#1e3d59] tracking-tight leading-tight">
+                את המרחבים שלנו אנחנו מביאות גם אליכם
+              </h2>
+              <p className="text-base sm:text-lg font-black text-[#204c8e]">
+                למועצות, עיריות, מרכזים קהילתיים, קהילות, חברות וארגונים.
+              </p>
+              <p className="text-base sm:text-lg text-gray-700 leading-relaxed">
+                מחפשים תוכן איכותי לנשות הקהילה או הארגון? מתוך מגוון המרחבים שפיתחנו, נבחר יחד את התכנים ואת מבנה הפעילות בהתאם לקהל, לצרכים ולמטרות שתרצו לקדם.
+              </p>
             </div>
 
-            {/* אזור נפרד לקהילות ולארגונים: 2 לשוניות וחלון יחיד עם דפדוף ימינה/שמאלה */}
-            <div className="pt-10 sm:pt-14 border-t-2 border-brand-beige/80">
-              <div className="text-center mb-8 sm:mb-10 max-w-3xl mx-auto">
-                <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-[#204c8e] text-white rounded-full text-xs sm:text-sm font-black mb-3 shadow-xs">
-                  <Building2 className="w-3.5 h-3.5" />
-                  <span>קהילות וארגונים</span>
-                </div>
-                
-                <h3 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight mb-4">
-                  <span className="block text-brand-green">בין לבין</span>
-                  <span className="block mt-1 text-[#204c8e]">לקהילות ולארגונים</span>
-                </h3>
+            {/* חלון גלריה מאוחד לקהילות וארגונים הכולל את הלשוניות בפנים */}
+            {(() => {
+              const prod = ORG_PROGRAMS[activeOrgProductIdx];
+              const prevIdx =
+                activeOrgProductIdx === 0
+                  ? ORG_PROGRAMS.length - 1
+                  : activeOrgProductIdx - 1;
+              const nextIdx =
+                activeOrgProductIdx === ORG_PROGRAMS.length - 1
+                  ? 0
+                  : activeOrgProductIdx + 1;
+              const productWhatsappUrl = `https://wa.me/972508353731?text=${encodeURIComponent(
+                `היי דלית ואלסי, הגעתי דרך אתר הבית של בין לבין, אני פונה מטעם קהילה או ארגון ומתעניינת ב"${prod.name}". אשמח לשמוע פרטים נוספים.`
+              )}`;
 
-                <p className="text-base sm:text-lg md:text-xl text-gray-700 leading-relaxed font-normal mb-4">
-                  לצד התוכניות שלנו לנשים, אנחנו יוצרות גם מרחבים המותאמים לקהילות ולארגונים. משלבות תוכן מקצועי, מפגש וחוויה בהתאם לאנשים, לצרכים ולמטרות של כל קבוצה.
-                </p>
-
-                <div className="h-1 w-20 bg-[#204c8e] mx-auto mt-3 rounded-full opacity-60"></div>
-              </div>
-
-              {/* סרגל לשוניות בחירה בין 2 התוכניות לקהילות וארגונים */}
-              <div className="mb-4 max-w-xl mx-auto">
-                <div className="grid grid-cols-2 gap-3">
-                  {ORG_PROGRAMS.map((prod, idx) => {
-                    const isActive = activeOrgProductIdx === idx;
-                    return (
-                      <button
-                        key={prod.id}
-                        type="button"
-                        onClick={() => setActiveOrgProductIdx(idx)}
-                        className={`p-3 sm:py-3.5 sm:px-4 rounded-2xl text-center transition-all flex flex-col justify-center cursor-pointer ${
-                          isActive ? prod.tabActiveStyle : prod.tabInactiveStyle
-                        }`}
-                      >
-                        <span className="text-xs sm:text-sm md:text-base font-black tracking-tight">{prod.nameNode || prod.name}</span>
-                        <span className={`text-[10px] sm:text-xs font-bold leading-tight mt-1 ${isActive ? 'text-white/95' : 'opacity-90'}`}>
-                          {prod.tabSubtitle}
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* הנחיה להחליק ימינה או שמאלה - מתחת ללשוניות ומעל התוכנית */}
-              <div className="flex items-center justify-center gap-2 text-xs sm:text-sm text-gray-500 font-bold mb-4">
-                <ChevronRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#204c8e]" />
-                <span>החליקו ימינה או שמאלה למעבר בין התוכניות</span>
-                <ChevronLeft className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#204c8e]" />
-              </div>
-
-              {/* חלון תצוגה ממוקד (Focused Window) לתוכניות קהילות וארגונים עם גלילה פיזית וחיצים */}
-              {(() => {
-                const prod = ORG_PROGRAMS[activeOrgProductIdx];
-                const prevIdx = activeOrgProductIdx === 0 ? ORG_PROGRAMS.length - 1 : activeOrgProductIdx - 1;
-                const nextIdx = activeOrgProductIdx === ORG_PROGRAMS.length - 1 ? 0 : activeOrgProductIdx + 1;
-                const productWhatsappUrl = `https://wa.me/972508353731?text=${encodeURIComponent(`היי דלית ואלסי, הגעתי דרך אתר הבית של בין לבין, אני מתעניינת בתוכנית "${prod.name}" ואשמח לשמוע פרטים נוספים.`)}`;
-
-                return (
-                  <div className="relative animate-in fade-in duration-300 max-w-4xl mx-auto">
-                    <div 
-                      onTouchStart={handleOrgTouchStart}
-                      onTouchMove={handleOrgTouchMove}
-                      onTouchEnd={handleOrgTouchEnd}
-                      style={{ touchAction: 'pan-y' }}
-                      className={`${prod.cardBg} rounded-3xl p-6 sm:p-9 ${prod.borderStyle} text-right relative shadow-lg select-none`}
-                    >
-                      {/* סרגל עליון בתוך החלון */}
-                      <div className="flex items-center justify-between gap-2 mb-6 pb-4 border-b border-gray-200/60">
-                        <span className={`px-3 py-1 rounded-full text-xs font-black tracking-tight ${prod.tagColor}`}>
-                          {prod.tag}
-                        </span>
-
-                        {/* חיצי דפדוף ישירים */}
-                        <div className="flex items-center gap-1.5 sm:gap-2">
+              return (
+                <div className="relative max-w-4xl mx-auto rounded-3xl bg-white border-2 border-[#204c8e]/20 shadow-lg overflow-hidden">
+                  {/* לשוניות בחירה בתוך חלון הגלריה */}
+                  <div className="bg-[#eef3fa]/90 border-b border-gray-200/80 p-2.5 sm:p-3">
+                    <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
+                      {ORG_PROGRAMS.map((item, idx) => {
+                        const isActive = activeOrgProductIdx === idx;
+                        return (
                           <button
+                            key={item.id}
                             type="button"
-                            onClick={() => setActiveOrgProductIdx(prevIdx)}
-                            className="p-1.5 sm:p-2 rounded-full bg-white/95 hover:bg-white text-gray-700 hover:text-[#204c8e] border border-gray-200 shadow-2xs transition-all cursor-pointer flex items-center gap-1 text-xs font-bold"
-                            title="לתוכנית הקודמת"
-                            aria-label="לתוכנית הקודמת"
+                            onClick={() => setActiveOrgProductIdx(idx)}
+                            className={`p-2 sm:py-2.5 sm:px-2 rounded-2xl text-center transition-all flex flex-col justify-center cursor-pointer ${
+                              isActive ? item.tabActiveStyle : item.tabInactiveStyle
+                            } ${idx === ORG_PROGRAMS.length - 1 ? 'col-span-2 sm:col-span-1' : ''}`}
                           >
-                            <ChevronRight className="w-4 h-4" />
-                            <span className="hidden sm:inline">הקודמת</span>
+                            <span className="text-xs sm:text-sm font-black tracking-tight leading-snug">
+                              {item.nameNode || item.name}
+                            </span>
+                            <span
+                              className={`text-[10px] sm:text-[11px] font-bold leading-tight mt-0.5 ${
+                                isActive ? 'text-white/95' : 'opacity-90'
+                              }`}
+                            >
+                              {item.tabSubtitle}
+                            </span>
                           </button>
+                        );
+                      })}
+                    </div>
+                  </div>
 
-                          <button
-                            type="button"
-                            onClick={() => setActiveOrgProductIdx(nextIdx)}
-                            className="p-1.5 sm:p-2 rounded-full bg-white/95 hover:bg-white text-gray-700 hover:text-[#204c8e] border border-gray-200 shadow-2xs transition-all cursor-pointer flex items-center gap-1 text-xs font-bold"
-                            title="לתוכנית הבאה"
-                            aria-label="לתוכנית הבאה"
-                          >
-                            <span className="hidden sm:inline">הבאה</span>
-                            <ChevronLeft className="w-4 h-4" />
-                          </button>
-                        </div>
-                      </div>
-
-                      {/* כותרת ולוגו */}
-                      <div className="flex items-center gap-4 sm:gap-5 mb-5">
+                  {/* תוכן התוכנית הפעילה בתוך החלון */}
+                  <div
+                    onTouchStart={handleOrgTouchStart}
+                    onTouchMove={handleOrgTouchMove}
+                    onTouchEnd={handleOrgTouchEnd}
+                    style={{ touchAction: 'pan-y' }}
+                    className={`${prod.cardBg} p-5 sm:p-8 text-right relative select-none`}
+                  >
+                    {/* סרגל מעבר בין כרטיסים */}
+                    <div className="flex items-center justify-between gap-3 mb-5 pb-3.5 border-b border-gray-200/60">
+                      <div className="flex items-center gap-3 min-w-0">
                         {prod.logoUrl && (
-                          <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-white p-2 border-2 border-gray-200 shadow-sm flex items-center justify-center shrink-0 overflow-hidden">
-                            <img 
-                              src={prod.logoUrl} 
-                              alt={`לוגו ${prod.name}`} 
+                          <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-white p-1.5 border-2 border-gray-200 shadow-sm flex items-center justify-center shrink-0 overflow-hidden">
+                            <img
+                              src={prod.logoUrl}
+                              alt={`לוגו ${prod.name}`}
                               className="w-full h-full object-contain rounded-full"
                               onError={(e) => {
                                 const target = e.currentTarget;
-                                if (prod.logoFallback && target.src !== prod.logoFallback) {
+                                if (
+                                  prod.logoFallback &&
+                                  target.src !== prod.logoFallback
+                                ) {
                                   target.src = prod.logoFallback;
                                 }
                               }}
                             />
                           </div>
                         )}
-                        <div>
-                          <h4 className="text-2xl sm:text-4xl font-black text-gray-900 tracking-tight">
+                        <div className="min-w-0">
+                          <h3 className="text-2xl sm:text-3xl font-black text-gray-900 tracking-tight leading-tight">
                             {prod.nameNode || prod.name}
-                          </h4>
+                          </h3>
                           {prod.subtitle && (
-                            <p className="text-sm sm:text-base font-bold text-gray-600 mt-0.5">
+                            <p className="text-xs sm:text-sm font-bold text-gray-600 mt-0.5">
                               {prod.subtitle}
                             </p>
                           )}
                         </div>
                       </div>
 
-                      {/* Hook */}
-                      {prod.hook && (
-                        <div className="mb-5 bg-white/85 p-4 sm:p-5 rounded-2xl border border-gray-200/80 shadow-2xs">
-                          <p className="text-base sm:text-lg text-gray-900 font-black leading-snug">
-                            {prod.hook}
-                          </p>
-                        </div>
-                      )}
+                      <div className="flex items-center gap-1.5 shrink-0">
+                        <button
+                          type="button"
+                          onClick={() => setActiveOrgProductIdx(prevIdx)}
+                          className="p-2 rounded-full bg-white/95 hover:bg-white text-gray-700 hover:text-[#204c8e] border border-gray-200 shadow-xs transition-all cursor-pointer flex items-center gap-1 text-xs font-bold"
+                          title="לתוכנית הקודמת"
+                          aria-label="לתוכנית הקודמת"
+                        >
+                          <ChevronRight className="w-4 h-4" />
+                          <span className="hidden sm:inline">הקודמת</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setActiveOrgProductIdx(nextIdx)}
+                          className="p-2 rounded-full bg-white/95 hover:bg-white text-gray-700 hover:text-[#204c8e] border border-gray-200 shadow-xs transition-all cursor-pointer flex items-center gap-1 text-xs font-bold"
+                          title="לתוכנית הבאה"
+                          aria-label="לתוכנית הבאה"
+                        >
+                          <span className="hidden sm:inline">הבאה</span>
+                          <ChevronLeft className="w-4 h-4" />
+                        </button>
+                      </div>
+                    </div>
 
-                      {/* פסקאות תוכן */}
-                      <div className="space-y-3.5 text-sm sm:text-base text-gray-700 leading-relaxed font-normal mb-6">
-                        {prod.bodyParagraphs.map((paragraph, pIdx) => (
-                          <p key={pIdx}>
-                            {paragraph}
-                          </p>
+                    {prod.hook && (
+                      <div className="mb-4 bg-white/85 p-4 rounded-2xl border border-gray-200/80 shadow-xs">
+                        <p className="text-base sm:text-lg text-gray-900 font-black leading-snug">
+                          {prod.hook}
+                        </p>
+                      </div>
+                    )}
+
+                    <div className="space-y-3 text-sm sm:text-base text-gray-700 leading-relaxed font-medium mb-5">
+                      {prod.bodyParagraphs.map((paragraph, pIdx) => (
+                        <p key={pIdx}>{paragraph}</p>
+                      ))}
+                    </div>
+
+                    {/* רשימת קישורים ישירים ל-4 התוכניות הקיימות בכרטיס 1 */}
+                    {prod.directLinks && (
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-5">
+                        {prod.directLinks.map((dl) => (
+                          <Link
+                            key={dl.to}
+                            to={dl.to}
+                            className="flex items-center justify-between gap-2 px-4 py-3 rounded-2xl bg-white hover:bg-[#204c8e] text-[#1e3d59] hover:text-white border border-[#204c8e]/25 font-bold text-sm sm:text-base shadow-xs transition-all group"
+                          >
+                            <span>{dl.label}</span>
+                            <ArrowLeft className="w-4 h-4 shrink-0 text-[#204c8e] group-hover:text-white transition-colors" />
+                          </Link>
                         ))}
                       </div>
+                    )}
 
-                      {/* כפתורי פעולה */}
-                      <div className="pt-4 border-t border-gray-200/70 flex flex-col sm:flex-row items-center gap-3">
-                        <Link
-                          to={prod.link}
-                          className={`w-full sm:flex-1 inline-flex items-center justify-center gap-2 ${prod.buttonStyle} py-3.5 px-5 rounded-2xl text-sm sm:text-base md:text-lg font-black transition-all shadow-sm hover:shadow-md cursor-pointer text-center leading-snug`}
+                    <div className="pt-4 border-t border-gray-200/70 flex flex-col sm:flex-row items-center gap-3">
+                      {prod.scrollToContactOrg ? (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            scrollToOrgContact(
+                              prod.id === 'custom-space'
+                                ? 'מרחב בהתאמה אישית'
+                                : undefined
+                            )
+                          }
+                          className={`w-full sm:flex-1 inline-flex items-center justify-center gap-2 ${prod.buttonStyle} py-3.5 px-5 rounded-2xl text-sm sm:text-base font-black transition-all shadow-sm hover:shadow-md cursor-pointer text-center`}
                         >
-                          <span>{prod.actionButtonNode || prod.actionButtonText}</span>
-                          <ArrowLeft className="w-4 h-4 shrink-0 transition-transform group-hover:-translate-x-1" />
+                          <span>{prod.actionButtonText}</span>
+                          <ArrowLeft className="w-4 h-4 shrink-0" />
+                        </button>
+                      ) : (
+                        <Link
+                          to={prod.link || '/'}
+                          className={`w-full sm:flex-1 inline-flex items-center justify-center gap-2 ${prod.buttonStyle} py-3.5 px-5 rounded-2xl text-sm sm:text-base font-black transition-all shadow-sm hover:shadow-md cursor-pointer text-center`}
+                        >
+                          <span>{prod.actionButtonText}</span>
+                          <ArrowLeft className="w-4 h-4 shrink-0" />
                         </Link>
+                      )}
 
+                      {!prod.hideWhatsappButton && (
                         <a
                           href={productWhatsappUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-2xl bg-white hover:bg-gray-50 text-gray-800 font-bold text-sm sm:text-base border border-gray-300 shadow-2xs transition-colors cursor-pointer"
+                          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 py-3.5 px-5 rounded-2xl bg-white hover:bg-gray-50 text-gray-800 font-bold text-sm sm:text-base border border-gray-300 shadow-xs transition-colors cursor-pointer"
                         >
                           <WhatsAppIcon className="w-4 h-4 fill-emerald-600" />
                           <span>דברו איתנו על תוכנית זו</span>
                         </a>
-                      </div>
+                      )}
                     </div>
 
-                    {/* נקודות דפדוף */}
-                    <div className="flex items-center justify-center gap-2 mt-4">
+                    {/* נקודות דפדוף בתחתית חלון הגלריה */}
+                    <div className="flex items-center justify-center gap-2 mt-5 pt-2">
                       {ORG_PROGRAMS.map((p, dotIdx) => (
                         <button
-                          key={dotIdx}
+                          key={p.id}
                           type="button"
                           onClick={() => setActiveOrgProductIdx(dotIdx)}
                           className={`h-2.5 rounded-full transition-all cursor-pointer ${
@@ -1252,173 +1378,233 @@ export const MainWebsite: React.FC = () => {
                       ))}
                     </div>
                   </div>
-                );
-              })()}
-            </div>
+                </div>
+              );
+            })()}
+          </div>
+        </section>
+        )}
 
+        {/* 6.5. ערב היכרות "מה נפתח?" + סרטון מוטמע — מוצג מתחת לתוכניות גם לפרטיות וגם לארגונים */}
+        <section
+          id="intro-video"
+          className="py-10 sm:py-12 px-4 sm:px-6 bg-brand-cream border-b border-brand-beige/80 scroll-mt-20"
+        >
+          <div className="max-w-4xl mx-auto relative rounded-3xl overflow-hidden border border-brand-green/20 shadow-sm bg-brand-cream">
+            {/* תמונת לוח המשחק כרקע דהוי */}
+            <img
+              src={WHATS_OPENING_BOARD_PHOTO_URL}
+              alt=""
+              aria-hidden="true"
+              className="absolute inset-0 w-full h-full object-cover object-center opacity-65 pointer-events-none select-none"
+              loading="lazy"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-brand-cream/30 pointer-events-none"
+            />
+
+            <div className="relative z-10 p-5 sm:p-8 grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 items-center">
+              {/* קובייה עם רקע לבן למלל */}
+              <div className="md:col-span-7 bg-white/95 rounded-2xl p-5 sm:p-7 border border-brand-green/15 shadow-sm text-right space-y-3.5">
+                <p className="text-xs sm:text-sm font-black text-brand-orange">
+                  מה נפתח? | ערב היכרות חווייתי
+                </p>
+                <h2 className="text-2xl sm:text-3xl font-black text-brand-green tracking-tight leading-snug">
+                  רוצה להכיר אותנו קצת יותר מקרוב?
+                </h2>
+                <p className="text-sm sm:text-base text-gray-700 leading-relaxed">
+                  בואי לערב קליל ומהנה סביב משחק השיחות והשיתופים שפיתחנו. הזדמנות לפגוש נשים מעניינות, לצחוק, לשתף ולקבל טעימה קטנה מעולם התוכן של בין לבין.
+                </p>
+                <div className="flex flex-wrap items-center gap-3 pt-1">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setErrorMessage(null);
+                      if (activeCatalog === 'organization') {
+                        setAudienceType('organization');
+                        setOrgInterest('מה נפתח?');
+                      } else {
+                        setAudienceType('private');
+                        setPrivateProgram('מה נפתח?');
+                      }
+                      document
+                        .getElementById('contact')
+                        ?.scrollIntoView({ behavior: 'smooth' });
+                    }}
+                    className={`px-5 py-2.5 rounded-xl font-black text-sm text-white shadow-sm hover:shadow-md transition-all cursor-pointer ${
+                      activeCatalog === 'organization'
+                        ? 'bg-[#204c8e] hover:bg-[#143564]'
+                        : 'bg-brand-orange hover:bg-brand-green'
+                    }`}
+                  >
+                    {activeCatalog === 'private'
+                      ? 'רוצה לשמוע על ערב "מה נפתח?"'
+                      : 'להזמנת ערב היכרות "מה נפתח?"'}
+                  </button>
+                  <Link
+                    to="/p/ma-niftach?from=programs"
+                    className="px-4 py-2.5 rounded-xl font-bold text-sm text-brand-green bg-brand-cream hover:bg-brand-beige/70 border border-brand-green/20 transition-colors"
+                  >
+                    לפרטים על המשחק
+                  </Link>
+                </div>
+              </div>
+
+              {/* מסגרת סרטון קומפקטית — מוטמעת בדף בלבד, ללא הפעלה אוטומטית וללא יציאה מהאתר */}
+              <div className="md:col-span-5 flex justify-center">
+                <div className="w-full max-w-[230px] sm:max-w-[245px] rounded-2xl overflow-hidden border-2 border-white/90 shadow-lg bg-[#16201b]">
+                  <div className="relative aspect-[9/16] max-h-[400px] w-full">
+                    <video
+                      src={`${WHATS_OPENING_VIDEO_URL}#t=0.1`}
+                      controls
+                      playsInline
+                      preload="metadata"
+                      className="w-full h-full object-contain block"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </section>
 
-        {/* 3. גלריית תמונות אותנטית */}
-        <section id="gallery" className="py-14 sm:py-20 bg-brand-cream border-b border-brand-beige/80">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6">
-            <div className="text-center mb-8">
-              <h2 className="text-2xl sm:text-3xl font-black text-brand-green mb-2">
-                רגעים מתוך המרחבים שלנו
-              </h2>
-              <p className="text-sm sm:text-base text-gray-600">
-                טעימה מהאווירה, המפגש הנשי, השיתוף והחיבור
-              </p>
-            </div>
-            <BrandGallerySlider />
+        {/* 7. גלריית התמונות */}
+        <section
+          id="gallery"
+          className="pt-10 sm:pt-12 bg-[#fbf8f4] border-b border-brand-beige/80 scroll-mt-20"
+        >
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 text-center">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-brand-green">
+              רגעים מתוך המרחבים שלנו
+            </h2>
           </div>
+          <BrandGallerySlider />
         </section>
 
-        {/* 4. קצת יותר מקרוב - דלית ואלסי */}
-        <section id="team" className="py-14 sm:py-20 px-4 sm:px-6 bg-white border-b border-brand-beige/80 relative">
-          <div className="max-w-4xl mx-auto text-right">
-            
-            {/* כותרת החלק: קצת יותר מקרוב */}
-            <div className="text-center mb-8 sm:mb-12">
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-brand-green tracking-tight mb-4">
-                קצת יותר מקרוב
-              </h2>
-              <div className="h-1.5 w-24 bg-brand-orange mx-auto rounded-full opacity-60"></div>
-            </div>
+        {/* 8. נעים להכיר — גרסה תמציתית וקומפקטית */}
+        <section
+          id="team"
+          className="py-8 sm:py-10 px-4 sm:px-6 bg-white border-b border-brand-beige/80 scroll-mt-20"
+        >
+          <div className="max-w-3xl mx-auto">
+            {/* כרטיס היכרות משותף אחד — נקי, אישי וקומפקטי */}
+            <div className="bg-brand-cream/70 rounded-3xl p-5 sm:p-8 border border-brand-orange/25 shadow-sm space-y-5">
+              <div className="text-center space-y-2 max-w-2xl mx-auto">
+                <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-brand-green tracking-tight">
+                  נעים להכיר
+                </h2>
+                <p className="text-sm sm:text-base text-gray-800 leading-relaxed">
+                  אנחנו דלית ואלסי, מייסדות בין לבין. שנים של הובלת קהילות נשים, יכולות משלימות וסקרנות משותפת הן הבסיס לכל מה שאנחנו יוצרות.
+                </p>
+              </div>
 
-            {/* כרטיסי פרופיל של דלית ואלסי - זו לצד זו */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 mb-8 sm:mb-10 items-stretch">
-              
-              {/* כרטיס דלית כורה */}
-              <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-md border-2 border-brand-green/30 border-t-8 border-t-brand-green flex flex-col justify-between text-right">
-                <div>
-                  <div className="mb-4 text-center flex flex-col items-center">
-                    <div className="relative mb-3">
-                      <div className="w-32 h-32 sm:w-36 sm:h-36 rounded-full overflow-hidden border-4 border-white shadow-md ring-4 ring-brand-green/25 bg-brand-cream">
-                        <img 
-                          src={DALIT_PHOTO_URL} 
-                          alt="דלית כורה - בין לבין" 
-                          className="w-full h-full object-cover object-[center_20%]"
-                          referrerPolicy="no-referrer"
-                        />
-                      </div>
-                    </div>
-                    <h3 className="text-2xl sm:text-3xl font-black text-brand-green mb-1 text-center">
+              {/* התמונה המשותפת בפרופורציות המקוריות ללא חיתוך פנים (דלית מימין, אלסי משמאל) */}
+              <div className="max-w-[270px] sm:max-w-[320px] mx-auto rounded-2xl overflow-hidden shadow-sm border border-brand-orange/20 bg-brand-cream">
+                <img
+                  src={JOINT_FOUNDERS_PHOTO_URL}
+                  alt="דלית כורה ואלסי זיסלמן - בין לבין"
+                  className="w-full h-auto block"
+                  loading="lazy"
+                  onError={(e) => {
+                    (e.currentTarget as HTMLImageElement).src =
+                      '/dalit-and-elsie.png';
+                  }}
+                />
+              </div>
+
+              {/* שני טורים קצרים בהתאם למיקומן בתמונה המשותפת: דלית בימין, אלסי בשמאל */}
+              <div className="grid grid-cols-2 gap-4 sm:gap-8 pt-4 border-t border-brand-orange/20 text-right">
+                {/* טור ימין — דלית כורה */}
+                <div className="flex flex-col justify-between gap-3 pl-2 sm:pl-4 border-l border-brand-orange/15">
+                  <div className="space-y-1">
+                    <h3 className="text-base sm:text-xl font-black text-brand-green leading-tight">
                       דלית כורה
                     </h3>
-                    <div className="inline-block px-3.5 py-1 bg-brand-green/10 text-brand-green font-black text-xs sm:text-sm rounded-full border border-brand-green/20">
+                    <p className="text-[11px] sm:text-xs font-bold text-brand-green/85 leading-snug">
                       פיתוח תוכן, קהילות והפקת חוויות
-                    </div>
+                    </p>
+                    <p className="text-xs sm:text-sm text-gray-700 leading-relaxed pt-0.5">
+                      מחברת בין רעיונות ואנשים והופכת מחשבות לתוכניות ולחוויות.
+                    </p>
                   </div>
-                  <div className="w-14 h-1 bg-brand-orange mb-4 rounded-full mx-auto"></div>
-                  
-                  <p className="text-sm sm:text-base text-gray-700 leading-relaxed font-normal mb-6">
-                    בעלת ניסיון רב בהובלת קהילות נשים, בפיתוח תוכניות ובהפקת אירועים וחוויות. אוהבת לזהות הזדמנויות, לחבר בין רעיונות ואנשים ולהפוך מחשבה ראשונית למשהו שאפשר לפגוש, להרגיש ולחוות.
-                  </p>
+                  <div>
+                    <button
+                      type="button"
+                      onClick={() => openWaPicker('dalit')}
+                      className="inline-flex items-center gap-1.5 px-3 sm:px-4 py-1.5 rounded-full bg-brand-green hover:bg-[#1e3d31] text-white font-bold text-[11px] sm:text-xs shadow-xs transition-all cursor-pointer"
+                    >
+                      <WhatsAppIcon className="w-3.5 h-3.5 fill-white shrink-0" />
+                      <span>שיחה עם דלית</span>
+                    </button>
+                  </div>
                 </div>
 
-                <div className="pt-4 border-t border-gray-100 flex items-center justify-center">
-                  <button
-                    type="button"
-                    onClick={() => openWaPicker('dalit')}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-brand-green hover:bg-[#1e3d31] text-white font-black text-xs sm:text-sm shadow-xs hover:shadow-md transition-all cursor-pointer"
-                  >
-                    <WhatsAppIcon className="w-4 h-4 fill-white" />
-                    <span>שיחה ישירה עם דלית בוואטסאפ</span>
-                  </button>
-                </div>
-              </div>
-
-              {/* כרטיס אלסי זיסלמן */}
-              <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-md border-2 border-brand-orange/30 border-t-8 border-t-brand-orange flex flex-col justify-between text-right">
-                <div>
-                  <div className="mb-4 text-center flex flex-col items-center">
-                    <div className="relative mb-3">
-                      <div className="w-32 h-32 sm:w-36 sm:h-36 rounded-full overflow-hidden border-4 border-white shadow-md ring-4 ring-brand-orange/25 bg-brand-cream">
-                        <img 
-                          src={ELSIE_PHOTO_URL} 
-                          alt="אלסי זיסלמן - בין לבין" 
-                          className="w-full h-full object-cover object-[center_25%]"
-                          referrerPolicy="no-referrer"
-                        />
-                      </div>
-                    </div>
-                    <h3 className="text-2xl sm:text-3xl font-black text-brand-green mb-1 text-center">
+                {/* טור שמאל — אלסי זיסלמן */}
+                <div className="flex flex-col justify-between gap-3">
+                  <div className="space-y-1">
+                    <h3 className="text-base sm:text-xl font-black text-brand-green leading-tight">
                       אלסי זיסלמן
                     </h3>
-                    <div className="inline-block px-3.5 py-1 bg-brand-orange/10 text-brand-orange font-black text-xs sm:text-sm rounded-full border border-brand-orange/20">
+                    <p className="text-[11px] sm:text-xs font-bold text-brand-orange leading-snug">
                       הנחיה, הרצאות וליווי תהליכים
-                    </div>
+                    </p>
+                    <p className="text-xs sm:text-sm text-gray-700 leading-relaxed pt-0.5">
+                      מנחה, מרצה וטריינרית NLP, משלבת כלים מעשיים וזוויות מבט חדשות.
+                    </p>
                   </div>
-                  <div className="w-14 h-1 bg-brand-green mb-4 rounded-full mx-auto"></div>
-                  
-                  <p className="text-sm sm:text-base text-gray-700 leading-relaxed font-normal mb-6">
-                    מנחה, מרצה וטריינרית NLP, בעלת ניסיון בליווי תהליכים אישיים וקבוצתיים. מביאה ידע מקצועי, כלים מעשיים ויכולת ליצור מרחב שמזמין שיחה פתוחה, התנסות והתבוננות מזוויות חדשות.
-                  </p>
-                </div>
-
-                <div className="pt-4 border-t border-gray-100 flex items-center justify-center">
-                  <button
-                    type="button"
-                    onClick={() => openWaPicker('elsie')}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-brand-orange hover:bg-[#a8582d] text-white font-black text-xs sm:text-sm shadow-xs hover:shadow-md transition-all cursor-pointer"
-                  >
-                    <WhatsAppIcon className="w-4 h-4 fill-white" />
-                    <span>שיחה ישירה עם אלסי בוואטסאפ</span>
-                  </button>
+                  <div>
+                    <button
+                      type="button"
+                      onClick={() => openWaPicker('elsie')}
+                      className="inline-flex items-center gap-1.5 px-3 sm:px-4 py-1.5 rounded-full bg-brand-orange hover:bg-[#a8582d] text-white font-bold text-[11px] sm:text-xs shadow-xs transition-all cursor-pointer"
+                    >
+                      <WhatsAppIcon className="w-3.5 h-3.5 fill-white shrink-0" />
+                      <span>שיחה עם אלסי</span>
+                    </button>
+                  </div>
                 </div>
               </div>
-
             </div>
-
           </div>
         </section>
 
-        {/* 5. המלצות - נשים מספרות באהבה - חלון סליידר יחיד ללא גלילה מיותרת */}
-        <section id="testimonials" className="py-14 sm:py-20 px-4 sm:px-6 bg-gradient-to-b from-[#FFFDF9] via-white to-brand-cream/60 border-b border-brand-beige/80 relative overflow-hidden">
-          {/* רקע קישוטי פרפר */}
-          <ButterflyIcon size={240} className="absolute -top-12 -left-12 opacity-[0.03] text-brand-green pointer-events-none select-none hidden md:block" />
-          <ButterflyIcon size={200} className="absolute -bottom-10 -right-10 opacity-[0.03] text-brand-orange pointer-events-none select-none hidden md:block" />
+        {/* 9. גלריית ההמלצות */}
+        <section
+          id="testimonials"
+          className="py-10 sm:py-14 px-4 sm:px-6 bg-gradient-to-b from-[#FFFDF9] via-white to-brand-cream/60 border-b border-brand-beige/80 scroll-mt-20"
+        >
+          <div className="max-w-4xl mx-auto">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-brand-green tracking-tight text-center mb-6 sm:mb-8">
+              משתתפות ממליצות מהלב
+            </h2>
 
-          <div className="max-w-4xl mx-auto relative">
-            
-            {/* כותרת החלק */}
-            <div className="text-center mb-8 sm:mb-12">
-              <div className="inline-flex items-center gap-1.5 px-4 py-1.5 bg-brand-orange/15 text-brand-orange rounded-full text-xs sm:text-sm font-black mb-3">
-                <Heart className="w-3.5 h-3.5 fill-current" />
-                <span>מילים מהלב • נשים מספרות</span>
-              </div>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-brand-green tracking-tight mb-2">
-                ממליצות עלינו באהבה
-              </h2>
-              <p className="text-base sm:text-lg text-gray-600 max-w-xl mx-auto">
-                רשמים וחוויות מהלב מתוך הסדנאות, המפגשים והמסעות שלנו:
-              </p>
-              <div className="h-1 w-20 bg-gradient-to-r from-brand-orange to-amber-400 mx-auto rounded-full mt-3"></div>
-            </div>
-
-            {/* חלון סליידר יחיד וממוקד של המלצות */}
             {(() => {
               const currentT = WEBSITE_TESTIMONIALS[activeTestimonialIdx];
-              const prevTIdx = activeTestimonialIdx === 0 ? WEBSITE_TESTIMONIALS.length - 1 : activeTestimonialIdx - 1;
-              const nextTIdx = activeTestimonialIdx === WEBSITE_TESTIMONIALS.length - 1 ? 0 : activeTestimonialIdx + 1;
+              const prevTIdx =
+                activeTestimonialIdx === 0
+                  ? WEBSITE_TESTIMONIALS.length - 1
+                  : activeTestimonialIdx - 1;
+              const nextTIdx =
+                activeTestimonialIdx === WEBSITE_TESTIMONIALS.length - 1
+                  ? 0
+                  : activeTestimonialIdx + 1;
 
               return (
                 <div className="max-w-2xl mx-auto">
-                  <div 
+                  <div
                     onTouchStart={handleTestTouchStart}
                     onTouchMove={handleTestTouchMove}
                     onTouchEnd={handleTestTouchEnd}
                     style={{ touchAction: 'pan-y' }}
-                    className="bg-white rounded-3xl p-6 sm:p-9 border-2 border-brand-orange/30 shadow-md text-right relative flex flex-col justify-between min-h-[250px] sm:min-h-[270px] animate-in fade-in duration-300 select-none"
+                    className="bg-white rounded-3xl p-6 sm:p-8 border-2 border-brand-orange/30 shadow-md text-right relative flex flex-col justify-between min-h-[230px] sm:min-h-[250px] select-none"
                   >
-                    <ButterflyIcon size={36} className="absolute top-4 left-4 opacity-10 text-brand-orange" />
-
-                    {/* סרגל עליון בכרטיס: תגית מוצר + דירוג כוכבים + מונה */}
                     <div className="flex items-center justify-between gap-2 mb-4 pb-3 border-b border-gray-100">
                       <div className="flex items-center gap-2">
-                        <span className={`text-xs font-black px-3 py-1 rounded-full border ${currentT.programColor}`}>
-                          {currentT.program === 'FLOWTRIPS וריטריטים' ? <FlowTripsTitle /> : currentT.program}
+                        <span
+                          className={`text-xs font-black px-3 py-1 rounded-full border ${currentT.programColor}`}
+                        >
+                          {currentT.program}
                         </span>
                         <div className="flex items-center gap-0.5 text-amber-400">
                           {[...Array(5)].map((_, idx) => (
@@ -1427,7 +1613,6 @@ export const MainWebsite: React.FC = () => {
                         </div>
                       </div>
 
-                      {/* חיצי מעבר ישירים בתוך הכרטיס */}
                       <div className="flex items-center gap-1">
                         <button
                           type="button"
@@ -1439,7 +1624,8 @@ export const MainWebsite: React.FC = () => {
                           <ChevronRight className="w-4 h-4" />
                         </button>
                         <span className="text-xs font-black text-gray-400 px-1">
-                          {activeTestimonialIdx + 1}/{WEBSITE_TESTIMONIALS.length}
+                          {activeTestimonialIdx + 1}/
+                          {WEBSITE_TESTIMONIALS.length}
                         </span>
                         <button
                           type="button"
@@ -1453,31 +1639,20 @@ export const MainWebsite: React.FC = () => {
                       </div>
                     </div>
 
-                    {/* גוף הציטוט */}
-                    <div className="mb-6 space-y-2">
+                    <div className="mb-5 space-y-2">
                       <Quote className="w-6 h-6 text-brand-orange/40 rotate-180" />
                       <p className="text-base sm:text-lg text-gray-800 leading-relaxed font-medium italic">
-                        "{currentT.quote}"
+                        &quot;{currentT.quote}&quot;
                       </p>
                     </div>
 
-                    {/* שם המשתתפת */}
-                    <div className="pt-3 border-t border-brand-beige flex items-center justify-between">
-                      <span className="text-xs text-gray-400 font-bold">משתתפת בתוכנית</span>
+                    <div className="pt-3 border-t border-brand-beige flex items-center justify-end">
                       <span className="text-base sm:text-lg font-black text-brand-green">
                         {currentT.author}
                       </span>
                     </div>
                   </div>
 
-                  {/* רמז עדין למובייל על הזזה פיזית של המלצות */}
-                  <div className="flex sm:hidden items-center justify-center gap-2 text-[11px] text-gray-400 font-bold mt-3">
-                    <ChevronRight className="w-3.5 h-3.5" />
-                    <span>החליקי ימינה או שמאלה למעבר בין ההמלצות</span>
-                    <ChevronLeft className="w-3.5 h-3.5" />
-                  </div>
-
-                  {/* אינדיקטור נקודות מתחת לסליידר */}
                   <div className="flex items-center justify-center gap-2 mt-4">
                     {WEBSITE_TESTIMONIALS.map((_, dotIdx) => (
                       <button
@@ -1497,25 +1672,19 @@ export const MainWebsite: React.FC = () => {
                 </div>
               );
             })()}
-
           </div>
         </section>
 
-        {/* 6. יצירת קשר - אז איפה נפגשות? */}
-        <section id="contact" className="py-16 sm:py-24 px-4 sm:px-6 bg-brand-cream relative">
-          <div className="max-w-3xl mx-auto bg-white rounded-3xl p-6 sm:p-10 border-2 border-brand-orange/30 shadow-md text-right space-y-6">
-            
-            {/* כותרת האזור: אז איפה נפגשות? */}
-            <div className="text-center space-y-3">
-              <span className="inline-block px-4 py-1 rounded-full bg-brand-green/10 text-brand-green text-xs font-black">
-                אנחנו כאן בשבילך
-              </span>
-              <h2 className="text-3xl sm:text-5xl font-black text-brand-green tracking-tight">
-                אז איפה נפגשות?
-              </h2>
-            </div>
+        {/* 10. יצירת קשר */}
+        <section
+          id="contact"
+          className="py-12 sm:py-16 px-4 sm:px-6 bg-brand-cream relative scroll-mt-20"
+        >
+          <div className="max-w-3xl mx-auto bg-white rounded-3xl p-6 sm:p-9 border-2 border-brand-orange/30 shadow-md text-right space-y-5">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-brand-green tracking-tight text-center">
+              אז איפה נפגשות?
+            </h2>
 
-            {/* שתי לשוניות בחירה בין קהלי היעד */}
             <div className="grid grid-cols-2 gap-2 p-1.5 bg-[#FFF4EB] rounded-2xl border border-brand-orange/20 max-w-lg mx-auto">
               <button
                 type="button"
@@ -1523,13 +1692,13 @@ export const MainWebsite: React.FC = () => {
                   setAudienceType('private');
                   setErrorMessage(null);
                 }}
-                className={`py-3 px-4 rounded-xl font-black text-xs sm:text-sm transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+                className={`py-3 px-3 sm:px-4 rounded-xl font-black text-xs sm:text-sm transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
                   audienceType === 'private'
                     ? 'bg-brand-orange text-white shadow-xs'
                     : 'text-gray-700 hover:text-brand-orange'
                 }`}
               >
-                <User className="w-4 h-4" />
+                <User className="w-4 h-4 shrink-0" />
                 <span>אני מתעניינת לעצמי</span>
               </button>
 
@@ -1539,34 +1708,27 @@ export const MainWebsite: React.FC = () => {
                   setAudienceType('organization');
                   setErrorMessage(null);
                 }}
-                className={`py-3 px-4 rounded-xl font-black text-xs sm:text-sm transition-all flex items-center justify-center gap-1.5 cursor-pointer border ${
+                className={`py-3 px-3 sm:px-4 rounded-xl font-black text-xs sm:text-sm transition-all flex items-center justify-center gap-1.5 cursor-pointer border ${
                   audienceType === 'organization'
                     ? 'bg-[#204c8e] text-white border-[#183a6d] shadow-sm'
                     : 'bg-[#EBF2FA] text-[#204c8e] border-[#204c8e]/40 hover:bg-[#DCE7F5]'
                 }`}
               >
-                <Building2 className="w-4 h-4" />
+                <Building2 className="w-4 h-4 shrink-0" />
                 <span>אני פונה מטעם קהילה או ארגון</span>
               </button>
             </div>
 
-            {/* טקסט פתיחה וכותרת משנה בהתאם ללשונית שנבחרה */}
             {audienceType === 'private' ? (
-              <div className="bg-[#FFF9F4] p-5 sm:p-6 rounded-2xl border border-brand-orange/20 text-right space-y-2">
+              <div className="bg-[#FFF9F4] p-4 sm:p-5 rounded-2xl border border-brand-orange/20 text-center">
                 <p className="text-base sm:text-lg font-bold text-gray-900 leading-relaxed">
-                  משהו כאן סקרן אותך? מצאת תוכנית שמעניינת אותך או שיש לך שאלה?
-                </p>
-                <p className="text-sm sm:text-base text-gray-700 leading-relaxed font-normal">
-                  נשמח להכיר, לשמוע מה את מחפשת ולחשוב יחד איזה מהמרחבים שלנו יכול להתאים לך.
+                  מצאת משהו שמעניין אותך? נשמח להכיר ולספר לך עוד.
                 </p>
               </div>
             ) : (
-              <div className="bg-[#F0F5FA] p-5 sm:p-6 rounded-2xl border border-[#204c8e]/20 text-right space-y-2">
-                <h3 className="text-lg sm:text-xl font-black text-[#1e3d59]">
-                  מחפשות תוכן וחוויה לקהילה או לארגון שלכן?
-                </h3>
-                <p className="text-sm sm:text-base text-gray-700 leading-relaxed font-normal">
-                  נשמח לשמוע על הקבוצה שלכן, על הנושאים שחשוב לכן לקדם ועל מה שהייתן רוצות ליצור יחד. נחשוב איך אפשר לבנות עבורכן מפגש, סדנה או תוכנית המשלבים תוכן מקצועי, חוויה ומפגש אנושי.
+              <div className="bg-[#F0F5FA] p-4 sm:p-5 rounded-2xl border border-[#204c8e]/20 text-center">
+                <p className="text-base sm:text-lg font-bold text-gray-900 leading-relaxed">
+                  ספרי לנו על הקבוצה, הנושאים שתרצו לקדם והפעילות שאת מחפשת. נחשוב יחד מה יכול להתאים.
                 </p>
               </div>
             )}
@@ -1588,17 +1750,18 @@ export const MainWebsite: React.FC = () => {
                 </button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
-                
+              <form onSubmit={handleSubmit} className="space-y-4">
                 {errorMessage && (
                   <div className="bg-red-50 border border-red-200 text-red-700 text-sm font-bold p-3 rounded-xl text-right">
                     {errorMessage}
                   </div>
                 )}
 
-                {/* שם מלא (חובה לשניהם) */}
                 <div className="space-y-1">
-                  <label htmlFor="site-fullName" className="block text-sm font-bold text-gray-800">
+                  <label
+                    htmlFor="site-fullName"
+                    className="block text-sm font-bold text-gray-800"
+                  >
                     שם מלא *
                   </label>
                   <input
@@ -1612,11 +1775,13 @@ export const MainWebsite: React.FC = () => {
                   />
                 </div>
 
-                {/* שדות ספציפיים לקהילה או ארגון: שם הארגון + תפקיד */}
                 {audienceType === 'organization' && (
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="space-y-1">
-                      <label htmlFor="site-orgName" className="block text-sm font-bold text-gray-800">
+                      <label
+                        htmlFor="site-orgName"
+                        className="block text-sm font-bold text-gray-800"
+                      >
                         שם הקהילה או הארגון *
                       </label>
                       <input
@@ -1631,7 +1796,10 @@ export const MainWebsite: React.FC = () => {
                     </div>
 
                     <div className="space-y-1">
-                      <label htmlFor="site-orgRole" className="block text-sm font-bold text-gray-800">
+                      <label
+                        htmlFor="site-orgRole"
+                        className="block text-sm font-bold text-gray-800"
+                      >
                         תפקיד
                       </label>
                       <input
@@ -1646,47 +1814,52 @@ export const MainWebsite: React.FC = () => {
                   </div>
                 )}
 
-                {/* טלפון נייד (חובה לשניהם) */}
-                <div className="space-y-1">
-                  <label htmlFor="site-phone" className="block text-sm font-bold text-gray-800">
-                    טלפון נייד *
-                  </label>
-                  <input
-                    id="site-phone"
-                    type="tel"
-                    dir="ltr"
-                    required
-                    value={phone}
-                    onChange={(e) => setPhone(e.target.value)}
-                    placeholder="050-0000000"
-                    className="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-brand-orange focus:ring-1 focus:ring-brand-orange bg-[#FFF9F4] text-base outline-none text-right transition-colors"
-                  />
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="space-y-1">
+                    <label
+                      htmlFor="site-phone"
+                      className="block text-sm font-bold text-gray-800"
+                    >
+                      טלפון נייד *
+                    </label>
+                    <input
+                      id="site-phone"
+                      type="tel"
+                      dir="ltr"
+                      required
+                      value={phone}
+                      onChange={(e) => setPhone(e.target.value)}
+                      placeholder="050-0000000"
+                      className="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-brand-orange focus:ring-1 focus:ring-brand-orange bg-[#FFF9F4] text-base outline-none text-right transition-colors"
+                    />
+                  </div>
+
+                  <div className="space-y-1">
+                    <label
+                      htmlFor="site-email"
+                      className="block text-sm font-bold text-gray-800"
+                    >
+                      דוא״ל
+                    </label>
+                    <input
+                      id="site-email"
+                      type="email"
+                      dir="ltr"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder="your@email.com"
+                      className="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-brand-orange focus:ring-1 focus:ring-brand-orange bg-[#FFF9F4] text-base outline-none text-right transition-colors"
+                    />
+                  </div>
                 </div>
 
-                {/* דוא״ל */}
-                <div className="space-y-1">
-                  <label htmlFor="site-email" className="block text-sm font-bold text-gray-800">
-                    דוא״ל
-                  </label>
-                  <input
-                    id="site-email"
-                    type="email"
-                    dir="ltr"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="your@email.com"
-                    className="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-brand-orange focus:ring-1 focus:ring-brand-orange bg-[#FFF9F4] text-base outline-none text-right transition-colors"
-                  />
-                </div>
-
-                {/* בחירת תוכנית בהתאם ללשונית - חובה לבחור קודם */}
                 {audienceType === 'private' ? (
                   <div className="space-y-1.5 pt-1">
                     <label className="block text-sm font-bold text-gray-800">
                       איזו תוכנית מעניינת אותך? *
                     </label>
                     <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                      {['אמצע החיים', 'עוד לפנייך', 'עד 180°', 'FLOWTRIPS', 'עדיין לא החלטתי'].map((option) => (
+                      {PRIVATE_PROGRAM_OPTIONS.map((option) => (
                         <button
                           key={option}
                           type="button"
@@ -1710,8 +1883,8 @@ export const MainWebsite: React.FC = () => {
                     <label className="block text-sm font-bold text-gray-800">
                       מה מעניין אתכן? *
                     </label>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                      {['היילייטס', 'האוהל', 'סדנה או תוכנית בהתאמה אישית', 'נשמח להתייעץ'].map((option) => (
+                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                      {ORG_PROGRAM_OPTIONS.map((option) => (
                         <button
                           key={option}
                           type="button"
@@ -1719,23 +1892,27 @@ export const MainWebsite: React.FC = () => {
                             setOrgInterest(option);
                             setErrorMessage(null);
                           }}
-                          className={`py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold border transition-all text-right cursor-pointer flex items-center justify-between ${
+                          className={`py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold border transition-all text-right cursor-pointer flex items-center justify-between gap-1 ${
                             orgInterest === option
                               ? 'bg-[#204c8e] text-white border-[#204c8e] shadow-xs'
                               : 'bg-[#FFF9F4] text-gray-700 border-gray-200 hover:border-[#204c8e]/40'
                           }`}
                         >
                           <span>{option}</span>
-                          {orgInterest === option && <Check className="w-4 h-4" />}
+                          {orgInterest === option && (
+                            <Check className="w-3.5 h-3.5 shrink-0" />
+                          )}
                         </button>
                       ))}
                     </div>
                   </div>
                 )}
 
-                {/* טקסט חופשי בהתאם ללשונית */}
                 <div className="space-y-1 pt-1">
-                  <label htmlFor="site-notes" className="block text-sm font-bold text-gray-800">
+                  <label
+                    htmlFor="site-notes"
+                    className="block text-sm font-bold text-gray-800"
+                  >
                     {audienceType === 'private'
                       ? 'משהו שתרצי לשאול או לספר לנו? (טקסט חופשי)'
                       : 'ספרי לנו קצת על מה שאתן מחפשות (טקסט חופשי)'}
@@ -1754,7 +1931,6 @@ export const MainWebsite: React.FC = () => {
                   />
                 </div>
 
-                {/* כפתור שליחה אחיד בשתי הלשוניות */}
                 <div className="pt-2">
                   <button
                     type="submit"
@@ -1765,14 +1941,12 @@ export const MainWebsite: React.FC = () => {
                         : 'bg-[#204c8e] hover:bg-[#143564]'
                     }`}
                   >
-                    {isSubmitting ? 'שולח...' : 'השאירי פרטים ונשמח לחזור אלייך'}
+                    {isSubmitting ? 'שולח...' : 'בואי נדבר'}
                   </button>
                 </div>
-
               </form>
             )}
 
-            {/* פנייה ישירה בוואטסאפ לדלית או לאלסי מתחת לטופס - עוברת דרך בחירת תוכנית */}
             <div className="pt-4 border-t border-gray-100 flex flex-col sm:flex-row items-center justify-center gap-3 text-center">
               <span className="text-xs sm:text-sm font-bold text-gray-600">
                 מעדיפה פנייה ישירה בוואטסאפ?
@@ -1780,7 +1954,12 @@ export const MainWebsite: React.FC = () => {
               <div className="flex items-center gap-2">
                 <button
                   type="button"
-                  onClick={() => openWaPicker('dalit', audienceType === 'private' ? privateProgram : orgInterest)}
+                  onClick={() =>
+                    openWaPicker(
+                      'dalit',
+                      audienceType === 'private' ? privateProgram : orgInterest
+                    )
+                  }
                   className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs sm:text-sm font-bold border border-emerald-300 transition-colors cursor-pointer"
                 >
                   <WhatsAppIcon className="w-3.5 h-3.5 fill-emerald-600" />
@@ -1788,7 +1967,12 @@ export const MainWebsite: React.FC = () => {
                 </button>
                 <button
                   type="button"
-                  onClick={() => openWaPicker('elsie', audienceType === 'private' ? privateProgram : orgInterest)}
+                  onClick={() =>
+                    openWaPicker(
+                      'elsie',
+                      audienceType === 'private' ? privateProgram : orgInterest
+                    )
+                  }
                   className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs sm:text-sm font-bold border border-emerald-300 transition-colors cursor-pointer"
                 >
                   <WhatsAppIcon className="w-3.5 h-3.5 fill-emerald-600" />
@@ -1796,50 +1980,80 @@ export const MainWebsite: React.FC = () => {
                 </button>
               </div>
             </div>
-
           </div>
         </section>
-
       </main>
 
-      {/* Footer ראשי של אתר הבית */}
-      <footer className="bg-white border-t border-brand-beige py-10 pb-24 md:pb-10 px-4 text-center text-xs text-gray-500 space-y-3">
+      {/* 11. תחתית האתר */}
+      <footer className="bg-white border-t border-brand-beige py-9 pb-24 lg:pb-9 px-4 text-center text-xs text-gray-500 space-y-3">
         <p className="font-black text-base text-brand-green">
           בין לבין | מרחבים לנשים
         </p>
-        <p>
-          בית נשי לתוכן, חוויה ומפגש
+        <p className="text-sm font-bold text-brand-orange">
+          מפגש. תוכן. חוויה.
         </p>
-        <div className="pt-1">
+        <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1">
           <button
             type="button"
             onClick={handleShareSite}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-brand-cream hover:bg-brand-orange/10 text-brand-orange font-bold text-xs border border-brand-orange/30 transition-all cursor-pointer shadow-2xs"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-brand-cream hover:bg-brand-orange/10 text-brand-orange font-bold text-xs border border-brand-orange/30 transition-all cursor-pointer"
           >
             <Share2 className="w-3.5 h-3.5" />
-            <span>{isSharedCopied ? 'הקישור הועתק בהצלחה!' : 'שתפי את האתר עם חברות'}</span>
+            <span>
+              {isSharedCopied ? 'הקישור הועתק בהצלחה!' : 'שתפי את האתר עם חברות'}
+            </span>
+          </button>
+          <button
+            type="button"
+            onClick={() => openWaPicker('any')}
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#25D366]/15 hover:bg-[#25D366] text-brand-green hover:text-white font-bold text-xs border border-[#25D366]/40 transition-all cursor-pointer"
+          >
+            <WhatsAppIcon className="w-3.5 h-3.5 fill-current" />
+            <span>שיחה בוואטסאפ</span>
           </button>
         </div>
-        <p className="text-[11px] text-gray-400 pt-2">
+        <p className="text-[11px] text-gray-500 pt-1">
+          דלית כורה:{' '}
+          <a href="tel:0508353731" dir="ltr" className="font-bold hover:text-brand-orange">
+            050-8353731
+          </a>{' '}
+          | אלסי זיסלמן:{' '}
+          <a href="tel:0547458668" dir="ltr" className="font-bold hover:text-brand-orange">
+            054-7458668
+          </a>
+        </p>
+        <p className="text-[11px] text-gray-400">
           © {new Date().getFullYear()} כל הזכויות שמורות לבין לבין.
         </p>
       </footer>
 
-      {/* סרגל ניווט תחתון קבוע בנייד - תחושת אתר ואפליקציה אינטראקטיבית */}
-      <nav aria-label="סרגל ניווט תחתון מהיר" className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-t border-brand-beige/90 py-1.5 px-2 shadow-2xl flex items-center justify-around text-center">
+      {/* סרגל ניווט תחתון בנייד */}
+      <nav
+        aria-label="סרגל ניווט תחתון מהיר"
+        className="lg:hidden fixed bottom-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-t border-brand-beige/90 py-1.5 px-1.5 shadow-2xl flex items-center justify-around text-center"
+      >
         <button
           type="button"
           onClick={() => scrollToSection('programs')}
-          className="flex flex-col items-center gap-0.5 text-gray-700 hover:text-brand-orange py-1 px-2 rounded-xl transition-colors cursor-pointer"
+          className="flex flex-col items-center gap-0.5 text-gray-700 hover:text-brand-orange py-1 px-1.5 rounded-xl transition-colors cursor-pointer"
         >
           <Sparkles className="w-4 h-4 text-brand-orange" />
-          <span className="text-[10px] font-black">התוכניות</span>
+          <span className="text-[10px] font-black">המרחבים</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => scrollToSection('organizations')}
+          className="flex flex-col items-center gap-0.5 text-gray-700 hover:text-[#204c8e] py-1 px-1.5 rounded-xl transition-colors cursor-pointer"
+        >
+          <Building2 className="w-4 h-4 text-[#204c8e]" />
+          <span className="text-[10px] font-black">ארגונים</span>
         </button>
 
         <button
           type="button"
           onClick={() => scrollToSection('team')}
-          className="flex flex-col items-center gap-0.5 text-gray-700 hover:text-brand-orange py-1 px-2 rounded-xl transition-colors cursor-pointer"
+          className="flex flex-col items-center gap-0.5 text-gray-700 hover:text-brand-green py-1 px-1.5 rounded-xl transition-colors cursor-pointer"
         >
           <Users className="w-4 h-4 text-brand-green" />
           <span className="text-[10px] font-black">הצוות</span>
@@ -1847,17 +2061,8 @@ export const MainWebsite: React.FC = () => {
 
         <button
           type="button"
-          onClick={() => scrollToSection('testimonials')}
-          className="flex flex-col items-center gap-0.5 text-gray-700 hover:text-brand-orange py-1 px-2 rounded-xl transition-colors cursor-pointer"
-        >
-          <Quote className="w-4 h-4 text-amber-500" />
-          <span className="text-[10px] font-black">המלצות</span>
-        </button>
-
-        <button
-          type="button"
           onClick={() => scrollToSection('gallery')}
-          className="flex flex-col items-center gap-0.5 text-gray-700 hover:text-brand-orange py-1 px-2 rounded-xl transition-colors cursor-pointer"
+          className="flex flex-col items-center gap-0.5 text-gray-700 hover:text-[#b23a5f] py-1 px-1.5 rounded-xl transition-colors cursor-pointer"
         >
           <Flower2 className="w-4 h-4 text-[#b23a5f]" />
           <span className="text-[10px] font-black">רגעים</span>
@@ -1865,17 +2070,26 @@ export const MainWebsite: React.FC = () => {
 
         <button
           type="button"
+          onClick={() => scrollToSection('testimonials')}
+          className="flex flex-col items-center gap-0.5 text-gray-700 hover:text-amber-500 py-1 px-1.5 rounded-xl transition-colors cursor-pointer"
+        >
+          <Quote className="w-4 h-4 text-amber-500" />
+          <span className="text-[10px] font-black">המלצות</span>
+        </button>
+
+        <button
+          type="button"
           onClick={() => scrollToSection('contact')}
-          className="flex flex-col items-center gap-0.5 text-gray-700 hover:text-brand-orange py-1 px-2 rounded-xl transition-colors cursor-pointer"
+          className="flex flex-col items-center gap-0.5 text-gray-700 hover:text-brand-orange py-1 px-1.5 rounded-xl transition-colors cursor-pointer"
         >
           <Send className="w-4 h-4 text-[#204c8e]" />
-          <span className="text-[10px] font-black">צרי קשר</span>
+          <span className="text-[10px] font-black">קשר</span>
         </button>
 
         <button
           type="button"
           onClick={() => openWaPicker('any')}
-          className="flex flex-col items-center gap-0.5 bg-[#25D366] text-white py-1 px-2.5 rounded-xl shadow-xs transition-transform active:scale-95 cursor-pointer"
+          className="flex flex-col items-center gap-0.5 bg-[#25D366] text-white py-1 px-2 rounded-xl shadow-xs transition-transform active:scale-95 cursor-pointer"
           title="וואטסאפ"
         >
           <WhatsAppIcon className="w-4 h-4 fill-white" />
@@ -1883,7 +2097,7 @@ export const MainWebsite: React.FC = () => {
         </button>
       </nav>
 
-      {/* מודאל בחירת תוכנית חובה לפני פנייה בוואטסאפ מאתר הבית */}
+      {/* חלון בחירת תוכנית לפני פנייה בוואטסאפ */}
       {isWaPickerOpen && (
         <div
           className="fixed inset-0 z-[160] bg-black/60 backdrop-blur-sm flex items-center justify-center p-4"
@@ -1891,7 +2105,7 @@ export const MainWebsite: React.FC = () => {
           onClick={() => setIsWaPickerOpen(false)}
         >
           <div
-            className="bg-white rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl border-2 border-brand-orange/30 text-right space-y-5 relative animate-in fade-in duration-200"
+            className="bg-white rounded-3xl p-6 sm:p-7 max-w-md w-full shadow-2xl border-2 border-brand-orange/30 text-right space-y-5 relative max-h-[90vh] overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
             <button
@@ -1918,18 +2132,15 @@ export const MainWebsite: React.FC = () => {
 
             <div className="space-y-3">
               <div>
-                <p className="text-[11px] font-black text-brand-orange mb-1.5">תוכניות לנשים פרטיות</p>
+                <p className="text-[11px] font-black text-brand-orange mb-1.5">
+                  תוכניות לנשים פרטיות
+                </p>
                 <div className="grid grid-cols-2 gap-2">
-                  {[
-                    'סדנת אמצע החיים (45–60)',
-                    'עוד לפנייך (60+)',
-                    'עד 180° (סדנת שינוי)',
-                    'FLOWTRIPS וריטריטים',
-                  ].map((prog) => {
+                  {PRIVATE_PROGRAM_OPTIONS.map((prog) => {
                     const active = waSelectedProgram === prog;
                     return (
                       <button
-                        key={prog}
+                        key={`p-${prog}`}
                         type="button"
                         onClick={() => setWaSelectedProgram(prog)}
                         className={`p-2.5 rounded-xl text-xs font-bold border transition-all text-right cursor-pointer flex items-center justify-between gap-1 ${
@@ -1947,17 +2158,15 @@ export const MainWebsite: React.FC = () => {
               </div>
 
               <div>
-                <p className="text-[11px] font-black text-[#204c8e] mb-1.5">קהילות, ארגונים והתאמה אישית</p>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                  {[
-                    'היילייטס (לארגונים)',
-                    'האוהל (קהילות ויישובים)',
-                    'ייעוץ והתאמה כללית',
-                  ].map((prog) => {
+                <p className="text-[11px] font-black text-[#204c8e] mb-1.5">
+                  קהילות וארגונים
+                </p>
+                <div className="grid grid-cols-2 gap-2">
+                  {ORG_PROGRAM_OPTIONS.map((prog) => {
                     const active = waSelectedProgram === prog;
                     return (
                       <button
-                        key={prog}
+                        key={`o-${prog}`}
                         type="button"
                         onClick={() => setWaSelectedProgram(prog)}
                         className={`p-2.5 rounded-xl text-xs font-bold border transition-all text-right cursor-pointer flex items-center justify-between gap-1 ${
@@ -2018,7 +2227,6 @@ export const MainWebsite: React.FC = () => {
           </div>
         </div>
       )}
-
     </div>
   );
 };

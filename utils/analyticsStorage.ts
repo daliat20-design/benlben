@@ -22,6 +22,7 @@ export type TrackedPageKey =
   | 'up-to-180'
   | 'the-tent'
   | 'highlights'
+  | 'ma-niftach'
   | 'midlife-mini'
   | 'home-landing'
   | 'mwm'
@@ -103,6 +104,13 @@ export const TRACKED_PAGES: TrackedPageMeta[] = [
     subtitle: 'הרצאות ומפגשים ממוקדים',
     routePath: '/p/highlights',
     accentColor: '#d97706',
+  },
+  {
+    key: 'ma-niftach',
+    title: 'מה נפתח?',
+    subtitle: 'משחק קבוצתי מקורי',
+    routePath: '/p/ma-niftach',
+    accentColor: '#54634f',
   },
   {
     key: 'midlife-mini',
@@ -249,6 +257,9 @@ export function resolveTrackedPageKey(pathname: string): TrackedPageKey | null {
   }
   if (p === '/p/highlights' || p === '/highlights') {
     return 'highlights';
+  }
+  if (p === '/p/ma-niftach' || p === '/ma-niftach' || p === '/p/whats-opening' || p === '/whats-opening') {
+    return 'ma-niftach';
   }
   if (p === '/p/midlife' || p === '/midlife') {
     return 'midlife-mini';

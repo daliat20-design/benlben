@@ -6,6 +6,7 @@ import { HighlightsMiniPage } from './HighlightsMiniPage';
 import { TheTentMiniPage } from './TheTentMiniPage';
 import { AheadOfYouMiniPage } from './AheadOfYouMiniPage';
 import { FlowTripsMiniPage } from './FlowTripsMiniPage';
+import { WhatsOpeningMiniPage } from './WhatsOpeningMiniPage';
 import { SoulTrainingPage } from '../SoulTrainingPage';
 import LandingPage from '../LandingPage';
 import { MainWebsite } from '../MainWebsite';
@@ -142,6 +143,16 @@ export const MiniPagesManager: React.FC = () => {
       inMainWebsite: true,
       filePath: 'pages/mini/HighlightsMiniPage.tsx',
       component: HighlightsMiniPage
+    },
+    {
+      id: 'ma-niftach',
+      name: 'מה נפתח?',
+      subtitle: 'מיני־דף · משחק קבוצתי מקורי מבית בין לבין (מקושר גם באתר הבית)',
+      category: 'mini',
+      slug: '/p/ma-niftach',
+      inMainWebsite: true,
+      filePath: 'pages/mini/WhatsOpeningMiniPage.tsx',
+      component: WhatsOpeningMiniPage
     }
   ];
 
