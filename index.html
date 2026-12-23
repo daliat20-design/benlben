@@ -28,7 +28,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Heebo:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
     
     <script>
         (function() {
@@ -235,7 +235,10 @@
         tailwind.config = {
             theme: {
                 extend: {
-                    fontFamily: { sans: ['Heebo', 'sans-serif'] },
+                    fontFamily: {
+                        sans: ['Heebo', 'sans-serif'],
+                        display: ['"Frank Ruhl Libre"', 'Heebo', 'serif']
+                    },
                     colors: {
                         brand: {
                             green: '#54634f',
@@ -312,6 +315,46 @@
         }
         .animate-notice-blink {
             animation: notice-blink 2s ease-in-out infinite;
+        }
+
+        @keyframes butterfly-glide {
+            0%, 100% { transform: translate(0px, 0px) rotate(-4deg) scale(1); }
+            33% { transform: translate(-8px, -10px) rotate(3deg) scale(1.03); }
+            66% { transform: translate(6px, -5px) rotate(-2deg) scale(0.99); }
+        }
+        .animate-butterfly-glide {
+            animation: butterfly-glide 7s ease-in-out infinite;
+        }
+
+        @keyframes butterfly-glide-alt {
+            0%, 100% { transform: translate(0px, 0px) rotate(6deg) scale(1); }
+            50% { transform: translate(10px, -12px) rotate(-4deg) scale(1.04); }
+        }
+        .animate-butterfly-glide-alt {
+            animation: butterfly-glide-alt 8.5s ease-in-out infinite;
+        }
+
+        @keyframes marquee-track {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-marquee-track {
+            display: flex;
+            width: max-content;
+            animation: marquee-track 32s linear infinite;
+        }
+        .marquee-wrapper:hover .animate-marquee-track {
+            animation-play-state: paused;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .animate-butterfly-glide,
+            .animate-butterfly-glide-alt,
+            .animate-marquee-track,
+            .animate-float,
+            .animate-drift {
+                animation: none !important;
+            }
         }
     </style>
 </head>

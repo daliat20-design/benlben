@@ -20,14 +20,28 @@ export const GALLERY_PHOTO_URLS: string[] = [
 interface BrandGallerySliderProps {
   badge?: string;
   title?: string;
+  variant?: 'default' | 'editorial';
 }
 
-export const BrandGallerySlider: React.FC<BrandGallerySliderProps> = ({ badge, title }) => {
+const EDITORIAL_FRAME_STYLES = [
+  'h-64 sm:h-80 md:h-[22rem] rounded-t-[130px] rounded-b-3xl border-4 border-[#C56B3E]/75',
+  'h-56 sm:h-72 md:h-[19rem] rounded-[2rem] border-4 border-[#D98C45]/75',
+  'h-72 sm:h-[21rem] md:h-[23rem] rounded-t-[140px] rounded-b-3xl border-4 border-[#2D5043]/65',
+  'h-60 sm:h-76 md:h-[20rem] rounded-[2rem] border-4 border-[#B23A5F]/65',
+];
+
+export const BrandGallerySlider: React.FC<BrandGallerySliderProps> = ({
+  badge,
+  title,
+  variant = 'default',
+}) => {
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const [lightboxImg, setLightboxImg] = useState<string | null>(null);
   const [isDragging, setIsDragging] = useState(false);
   const [startX, setStartX] = useState(0);
   const [scrollLeftState, setScrollLeftState] = useState(0);
+
+  const isEditorial = variant === 'editorial';
 
   const handleScroll = (direction: 'left' | 'right') => {
     if (!scrollContainerRef.current) return;
@@ -68,14 +82,9 @@ export const BrandGallerySlider: React.FC<BrandGallerySliderProps> = ({ badge, t
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
-  return (
-    <section 
-      id="gallery" 
-      className="py-12 sm:py-16 bg-[#fbf8f4] border-b border-brand-beige/80 relative overflow-hidden scroll-mt-20"
-      dir="rtl"
-    >
+  const innerContent = (
+    <>
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
-        
         {(badge || title) && (
           <div className="text-center mb-6 space-y-2">
             {badge && (
@@ -93,21 +102,36 @@ export const BrandGallerySlider: React.FC<BrandGallerySliderProps> = ({ badge, t
         )}
 
         {/* Frame / Window container for the single continuous scrollable gallery */}
-        <div className="relative bg-white/70 backdrop-blur-xs rounded-3xl border-2 border-brand-orange/25 p-3 sm:p-5 shadow-[0_10px_30px_rgba(203,119,69,0.08)]">
-          
+        <div
+          className={
+            isEditorial
+              ? 'relative bg-[#FFFDF8]/90 backdrop-blur-xs rounded-[2rem] border-2 border-[#D98C45]/40 p-4 sm:p-6 shadow-[0_14px_40px_rgba(197,107,62,0.10)]'
+              : 'relative bg-white/70 backdrop-blur-xs rounded-3xl border-2 border-brand-orange/25 p-3 sm:p-5 shadow-[0_10px_30px_rgba(203,119,69,0.08)]'
+          }
+        >
           {/* Side navigation arrows embedded on the frame */}
           <button
+            type="button"
             onClick={() => handleScroll('right')}
             aria-label="גלול ימינה"
-            className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white/95 hover:bg-brand-orange text-gray-800 hover:text-white shadow-lg border border-brand-orange/30 flex items-center justify-center transition-all duration-200 active:scale-95 cursor-pointer backdrop-blur-xs"
+            className={
+              isEditorial
+                ? 'absolute right-2.5 sm:right-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#FAF3E8] hover:bg-[#C56B3E] text-[#1F3A2F] hover:text-white shadow-lg border-2 border-[#D98C45]/50 flex items-center justify-center transition-all duration-200 active:scale-95 cursor-pointer'
+                : 'absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white/95 hover:bg-brand-orange text-gray-800 hover:text-white shadow-lg border border-brand-orange/30 flex items-center justify-center transition-all duration-200 active:scale-95 cursor-pointer backdrop-blur-xs'
+            }
           >
             <ChevronRight className="w-6 h-6 sm:w-7 sm:h-7" />
           </button>
 
           <button
+            type="button"
             onClick={() => handleScroll('left')}
             aria-label="גלול שמאלה"
-            className="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white/95 hover:bg-brand-orange text-gray-800 hover:text-white shadow-lg border border-brand-orange/30 flex items-center justify-center transition-all duration-200 active:scale-95 cursor-pointer backdrop-blur-xs"
+            className={
+              isEditorial
+                ? 'absolute left-2.5 sm:left-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#FAF3E8] hover:bg-[#C56B3E] text-[#1F3A2F] hover:text-white shadow-lg border-2 border-[#D98C45]/50 flex items-center justify-center transition-all duration-200 active:scale-95 cursor-pointer'
+                : 'absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white/95 hover:bg-brand-orange text-gray-800 hover:text-white shadow-lg border border-brand-orange/30 flex items-center justify-center transition-all duration-200 active:scale-95 cursor-pointer backdrop-blur-xs'
+            }
           >
             <ChevronLeft className="w-6 h-6 sm:w-7 sm:h-7" />
           </button>
@@ -119,7 +143,7 @@ export const BrandGallerySlider: React.FC<BrandGallerySliderProps> = ({ badge, t
             onMouseMove={handleMouseMove}
             onMouseUp={handleMouseUp}
             onMouseLeave={handleMouseUp}
-            className={`flex items-center gap-3 sm:gap-4 overflow-x-auto py-2 px-6 sm:px-12 scroll-smooth select-none cursor-grab active:cursor-grabbing no-scrollbar ${
+            className={`flex ${isEditorial ? 'items-end gap-4 sm:gap-5 py-3 px-6 sm:px-14' : 'items-center gap-3 sm:gap-4 py-2 px-6 sm:px-12'} overflow-x-auto scroll-smooth select-none cursor-grab active:cursor-grabbing no-scrollbar ${
               isDragging ? 'scroll-auto' : ''
             }`}
             style={{
@@ -132,25 +156,34 @@ export const BrandGallerySlider: React.FC<BrandGallerySliderProps> = ({ badge, t
               <div
                 key={index}
                 onClick={() => setLightboxImg(url)}
-                className="flex-none h-64 sm:h-80 md:h-96 rounded-2xl overflow-hidden bg-gray-100 shadow-xs hover:shadow-xl transition-all duration-300 hover:scale-[1.02] cursor-pointer border border-black/5"
+                className={
+                  isEditorial
+                    ? `flex-none overflow-hidden bg-[#F3E7D6] shadow-md hover:shadow-xl transition-all duration-300 hover:scale-[1.03] cursor-pointer ${EDITORIAL_FRAME_STYLES[index % EDITORIAL_FRAME_STYLES.length]}`
+                    : 'flex-none h-64 sm:h-80 md:h-96 rounded-2xl overflow-hidden bg-gray-100 shadow-xs hover:shadow-xl transition-all duration-300 hover:scale-[1.02] cursor-pointer border border-black/5'
+                }
               >
                 <img
                   src={url}
                   alt=""
                   loading="lazy"
                   referrerPolicy="no-referrer"
-                  className="h-full w-auto object-cover block pointer-events-none"
+                  className="h-full w-auto object-cover block pointer-events-none transition-transform duration-500 hover:scale-105"
                 />
               </div>
             ))}
           </div>
 
           {/* Gentle subtle scroll hint at the bottom */}
-          <div className="text-center pt-3 pb-1 text-xs text-gray-500 font-medium select-none">
+          <div
+            className={
+              isEditorial
+                ? 'text-center pt-3 pb-1 text-sm text-[#4A5A4E] font-bold select-none'
+                : 'text-center pt-3 pb-1 text-xs text-gray-500 font-medium select-none'
+            }
+          >
             גלילה לצדדים &bull; לחצי על תמונה להגדלה
           </div>
         </div>
-
       </div>
 
       {/* Lightbox when clicked to view clean image in full size */}
@@ -160,6 +193,7 @@ export const BrandGallerySlider: React.FC<BrandGallerySliderProps> = ({ badge, t
           onClick={() => setLightboxImg(null)}
         >
           <button
+            type="button"
             onClick={() => setLightboxImg(null)}
             className="absolute top-5 right-5 z-60 w-11 h-11 rounded-full bg-white/20 hover:bg-white/40 text-white flex items-center justify-center transition-all cursor-pointer"
             aria-label="סגור תמונה"
@@ -175,6 +209,24 @@ export const BrandGallerySlider: React.FC<BrandGallerySliderProps> = ({ badge, t
           />
         </div>
       )}
+    </>
+  );
+
+  if (isEditorial) {
+    return (
+      <div className="pt-6 pb-12 sm:pt-8 sm:pb-16 relative overflow-hidden" dir="rtl">
+        {innerContent}
+      </div>
+    );
+  }
+
+  return (
+    <section
+      id="gallery"
+      className="py-12 sm:py-16 bg-[#fbf8f4] border-b border-brand-beige/80 relative overflow-hidden scroll-mt-20"
+      dir="rtl"
+    >
+      {innerContent}
     </section>
   );
 };

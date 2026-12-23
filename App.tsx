@@ -19,7 +19,7 @@ const FlowTripsMiniPage = lazy(() => import('./pages/mini/FlowTripsMiniPage'));
 const WhatsOpeningMiniPage = lazy(() => import('./pages/mini/WhatsOpeningMiniPage'));
 const MiniPagesManager = lazy(() => import('./pages/mini/MiniPagesManager'));
 const BrandLandingPage = lazy(() => import('./pages/BrandLandingPage'));
-const MainWebsite = lazy(() => import('./pages/MainWebsite'));
+import MainWebsite from './pages/MainWebsite';
 const MidlifeMovementPage = lazy(() => import('./pages/MidlifeMovementPage'));
 const SoulTrainingPage = lazy(() => import('./pages/SoulTrainingPage'));
 
@@ -321,10 +321,10 @@ const ScrollToTop: React.FC = () => {
 const PageLoader: React.FC = () => (
   <div
     dir="rtl"
-    className="min-h-screen bg-[#F9F1EA] flex flex-col items-center justify-center p-6 text-center font-sans"
+    className="min-h-screen bg-[#faf9f6] flex flex-col items-center justify-center p-6 text-center font-sans"
   >
-    <div className="w-10 h-10 rounded-full border-4 border-[#982D49]/20 border-t-[#982D49] animate-spin mb-3" />
-    <p className="text-base font-bold text-[#982D49]">טוען את הדף...</p>
+    <div className="w-10 h-10 rounded-full border-4 border-[#54634f]/20 border-t-[#54634f] animate-spin mb-3" />
+    <p className="text-base font-bold text-[#54634f]">טוען את הדף...</p>
   </div>
 );
 
