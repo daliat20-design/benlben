@@ -73,8 +73,10 @@ export const FLOWTRIPS_LOGO_URL =
   "https://i.postimg.cc/D0CqwDT0/ms'-nsy-bsqy'h-tht-flow-Trip.png";
 
 /**
- * Local embedded intro video of "מה נפתח?".
+ * Local embedded intro videos of "מה נפתח?" (separate video for private vs. organizations).
  */
+const WHATS_OPENING_PRIVATE_VIDEO_URL =
+  '/assets/aistudio/WhatsApp_Video_2026-12-25_at_00.03.02_0de74d0c.mp4';
 const WHATS_OPENING_VIDEO_URL =
   '/assets/aistudio/WhatsApp_Video_2026-12-23_at_15.26.27_e8b58a2c.mp4';
 const WHATS_OPENING_BOARD_PHOTO_URL =
@@ -1702,7 +1704,12 @@ export const MainWebsite: React.FC = () => {
                 <div className="w-full max-w-[210px] sm:max-w-[250px] rounded-[1.75rem] overflow-hidden border-4 border-[#FAF3E8] shadow-xl bg-[#16201b]">
                   <div className="relative aspect-[9/16] max-h-[380px] sm:max-h-[400px] w-full">
                     <video
-                      src={`${WHATS_OPENING_VIDEO_URL}#t=0.1`}
+                      key={activeCatalog}
+                      src={`${
+                        activeCatalog === 'private'
+                          ? WHATS_OPENING_PRIVATE_VIDEO_URL
+                          : WHATS_OPENING_VIDEO_URL
+                      }#t=0.1`}
                       controls
                       playsInline
                       preload="metadata"
