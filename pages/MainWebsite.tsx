@@ -12,10 +12,6 @@ import {
   Building2,
   User,
   Share2,
-  Users,
-  Flower2,
-  Send,
-  Sparkles,
 } from 'lucide-react';
 import { WhatsAppIcon } from '../components/WhatsAppIcon';
 import { BrandGallerySlider } from '../components/BrandGallerySlider';
@@ -875,7 +871,7 @@ export const MainWebsite: React.FC = () => {
             <div className="grid grid-cols-1 md:grid-cols-12 items-center gap-4 sm:gap-6 md:gap-10">
               {/* תמונת הנשים מהרולאפ + הלוגו העגול של בין לבין במרכז התחתון — ראשונה בנייד, שמאל במחשב */}
               <div className="order-1 md:order-2 md:col-span-6 flex flex-col items-center">
-                <div className="relative w-full max-w-[230px] sm:max-w-[285px] md:max-w-[360px] lg:max-w-[400px] mx-auto">
+                <div className="relative w-full max-w-[215px] sm:max-w-[285px] md:max-w-[360px] lg:max-w-[400px] mx-auto">
                   <img
                     src="/assets/aistudio/Two_women__woven_through_color_1be016c2.png"
                     alt="נשות בין לבין — מרחבים לנשים"
@@ -905,7 +901,7 @@ export const MainWebsite: React.FC = () => {
               {/* טקסט וכפתורים — מיד מתחת בנייד, צד ימין במחשב */}
               <div className="order-2 md:order-1 md:col-span-6 text-center md:text-right">
                 {/* כותרת משנה בשתי שורות רצופות בירוק בקבוק עם המילה "לטובתנו" בבורדו */}
-                <h2 className="font-display text-[23px] sm:text-[32px] md:text-[38px] lg:text-[44px] font-medium tracking-tight leading-[1.24] mb-3 sm:mb-4 md:mb-5 text-[#1F3D2B]">
+                <h2 className="font-display text-[29px] sm:text-[36px] md:text-[40px] lg:text-[46px] font-semibold tracking-tight leading-[1.22] mb-3.5 sm:mb-4 md:mb-5 text-[#1F3D2B]">
                   <span className="block">לא סופרות שנים.</span>
                   <span className="block mt-0.5">
                     משתמשות בהן <span className="text-[#9E2B25]">לטובתנו</span>.
@@ -914,28 +910,28 @@ export const MainWebsite: React.FC = () => {
 
                 {/* תיאור קצר */}
                 <div className="mb-5 sm:mb-6 md:mb-7 max-w-md md:max-w-lg mx-auto md:mx-0">
-                  <p className="font-sans text-[14.5px] sm:text-lg text-[#4A5D52] leading-relaxed">
+                  <p className="font-sans text-[17px] sm:text-[19px] md:text-[20px] font-medium text-[#2A4236] leading-[1.52]">
                     סדנאות, תוכניות וחוויות לנשים, סביב מה שמעסיק אותנו בכל תקופת חיים.
                   </p>
                 </div>
 
                 {/* שני כפתורי בחירה זה לצד זה ברוחב שווה גם בנייד */}
-                <div className="grid grid-cols-2 gap-2.5 sm:gap-3.5 max-w-md mx-auto md:mx-0">
+                <div className="grid grid-cols-2 gap-2.5 sm:gap-3.5 max-w-lg mx-auto md:mx-0">
                   <button
                     type="button"
                     onClick={() => scrollToSection('programs')}
                     aria-pressed={activeCatalog === 'private'}
-                    className="w-full py-2.5 px-3 sm:py-3.5 sm:px-5 rounded-full bg-[#1F3D2B] hover:bg-[#162C1F] text-[#FFF7EA] font-sans font-bold text-[14px] sm:text-base transition-colors cursor-pointer whitespace-nowrap"
+                    className="w-full py-2.5 px-3 sm:py-3.5 sm:px-5 rounded-[24px] bg-[#1F3D2B] hover:bg-[#162C1F] text-[#FFF7EA] font-sans font-bold text-[14px] sm:text-[15px] leading-snug flex items-center justify-center text-center transition-colors cursor-pointer"
                   >
-                    להצטרף לפעילות
+                    אני מחפשת פעילות לעצמי
                   </button>
                   <button
                     type="button"
                     onClick={() => scrollToSection('organizations')}
                     aria-pressed={activeCatalog === 'organization'}
-                    className="w-full py-2.5 px-3 sm:py-3.5 sm:px-5 rounded-full bg-transparent hover:bg-[#9E2B25]/8 text-[#9E2B25] border border-[#9E2B25] font-sans font-bold text-[14px] sm:text-base transition-colors cursor-pointer whitespace-nowrap"
+                    className="w-full py-2.5 px-3 sm:py-3.5 sm:px-5 rounded-[24px] bg-transparent hover:bg-[#9E2B25]/8 text-[#9E2B25] border border-[#9E2B25] font-sans font-bold text-[14px] sm:text-[15px] leading-snug flex items-center justify-center text-center transition-colors cursor-pointer"
                   >
-                    לקהילות וארגונים
+                    אני מחפשת פעילות לקהילה או לארגון
                   </button>
                 </div>
               </div>
@@ -2258,7 +2254,7 @@ export const MainWebsite: React.FC = () => {
       <SoftWaveDivider fill="#1F3A2F" bg="#FAF3E8" />
 
       {/* 11. תחתית האתר */}
-      <footer className="bg-[#1F3A2F] text-[#EAE2D3] py-10 pb-24 lg:pb-12 px-4 text-center text-sm space-y-3.5">
+      <footer className="bg-[#1F3A2F] text-[#EAE2D3] py-10 pb-12 px-4 text-center text-sm space-y-3.5">
         <p className="font-display font-semibold text-2xl text-[#FAF3E6]">
           בין לבין | מרחבים לנשים
         </p>
@@ -2300,86 +2296,17 @@ export const MainWebsite: React.FC = () => {
         </p>
       </footer>
 
-      {/* כפתור וואטסאפ צף ובולט במחשב */}
+      {/* כפתור וואטסאפ צף עדין בנייד ומלא במחשב */}
       <button
         type="button"
         onClick={() => openWaPicker('any')}
-        className="hidden lg:inline-flex fixed bottom-6 left-6 z-50 items-center gap-2.5 bg-[#25D366] hover:bg-[#1FB857] text-white font-black text-base px-5 py-3.5 rounded-full shadow-[0_12px_32px_rgba(31,58,47,0.32)] border-2 border-[#FAF3E8] transition-all hover:scale-105 cursor-pointer"
+        className="inline-flex fixed bottom-4 left-4 lg:bottom-6 lg:left-6 z-50 items-center justify-center lg:gap-2.5 bg-[#25D366] hover:bg-[#1FB857] text-white font-black text-base w-12 h-12 lg:w-auto lg:h-auto lg:px-5 lg:py-3.5 rounded-full shadow-[0_8px_24px_rgba(31,58,47,0.28)] border-2 border-[#FAF3E8] transition-all hover:scale-105 active:scale-95 cursor-pointer"
         aria-label="שיחה בוואטסאפ"
+        title="שיחה בוואטסאפ"
       >
-        <WhatsAppIcon className="w-5 h-5 fill-white shrink-0" />
-        <span>שיחה בוואטסאפ</span>
+        <WhatsAppIcon className="w-6 h-6 lg:w-5 lg:h-5 fill-white shrink-0" />
+        <span className="hidden lg:inline">שיחה בוואטסאפ</span>
       </button>
-
-      {/* סרגל ניווט תחתון בנייד — בגוון קרם חם תואם */}
-      <nav
-        aria-label="סרגל ניווט תחתון מהיר"
-        className="lg:hidden fixed bottom-0 left-0 right-0 z-50 bg-[#FAF3E8]/95 backdrop-blur-md border-t border-[#DFCCB0] py-1.5 px-1 shadow-xl flex items-center justify-around text-center"
-      >
-        <button
-          type="button"
-          onClick={() => scrollToSection('programs')}
-          className="flex flex-col items-center gap-0.5 text-[#1F3A2F] hover:text-[#9E2B25] py-1 px-1 rounded-xl transition-colors cursor-pointer"
-        >
-          <Sparkles className="w-4 h-4 text-[#9E2B25]" />
-          <span className="text-[10px] font-black leading-tight whitespace-nowrap">המרחבים</span>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => scrollToSection('organizations')}
-          className="flex flex-col items-center gap-0.5 text-[#1F3A2F] hover:text-[#9E2B25] py-1 px-1 rounded-xl transition-colors cursor-pointer"
-        >
-          <Building2 className="w-4 h-4 text-[#1F3A2F]" />
-          <span className="text-[10px] font-black leading-tight whitespace-nowrap">ארגונים</span>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => scrollToSection('team')}
-          className="flex flex-col items-center gap-0.5 text-[#1F3A2F] hover:text-[#9E2B25] py-1 px-1 rounded-xl transition-colors cursor-pointer"
-        >
-          <Users className="w-4 h-4 text-[#1F3A2F]" />
-          <span className="text-[10px] font-black leading-tight whitespace-nowrap">הצוות</span>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => scrollToSection('gallery')}
-          className="flex flex-col items-center gap-0.5 text-[#1F3A2F] hover:text-[#9E2B25] py-1 px-1 rounded-xl transition-colors cursor-pointer"
-        >
-          <Flower2 className="w-4 h-4 text-[#1F3A2F]" />
-          <span className="text-[10px] font-black leading-tight whitespace-nowrap">רגעים</span>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => scrollToSection('testimonials')}
-          className="flex flex-col items-center gap-0.5 text-[#1F3A2F] hover:text-[#9E2B25] py-1 px-1 rounded-xl transition-colors cursor-pointer"
-        >
-          <Quote className="w-4 h-4 text-[#1F3A2F]" />
-          <span className="text-[10px] font-black leading-tight whitespace-nowrap">המלצות</span>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => scrollToSection('contact')}
-          className="flex flex-col items-center gap-0.5 text-[#1F3A2F] hover:text-[#9E2B25] py-1 px-1 rounded-xl transition-colors cursor-pointer"
-        >
-          <Send className="w-4 h-4 text-[#9E2B25]" />
-          <span className="text-[10px] font-black leading-tight whitespace-nowrap">קשר</span>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => openWaPicker('any')}
-          className="flex flex-col items-center gap-0.5 bg-[#25D366] text-white py-1 px-2 rounded-full shadow-xs transition-transform active:scale-95 cursor-pointer"
-          title="וואטסאפ"
-        >
-          <WhatsAppIcon className="w-4 h-4 fill-white" />
-          <span className="text-[10px] font-black leading-tight whitespace-nowrap">וואטסאפ</span>
-        </button>
-      </nav>
 
       {/* חלון בחירת תוכנית לפני פנייה בוואטסאפ */}
       {isWaPickerOpen && (
