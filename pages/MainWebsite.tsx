@@ -111,6 +111,7 @@ interface WebsiteProduct {
   buttonStyle: string;
   cardBg: string;
   hideWhatsappButton?: boolean;
+  isLightCard?: boolean;
 }
 
 // 5 תוכניות לנשים פרטיות (ללא מספרי מפגשים, תאריכים, מחירים או מבצעים)
@@ -121,7 +122,7 @@ export const WOMEN_PROGRAMS: WebsiteProduct[] = [
     tabSubtitle: 'סדנת הדגל | נשים 45-60',
     subtitle: 'סדנת הדגל | נשים 45-60',
     tabInactiveStyle:
-      'bg-[#FDF1E8] text-[#9A4720] border-2 border-[#C56B3E]/50 hover:bg-[#F9DFCE] shadow-xs',
+      'bg-[#FDF1E8] text-[#9A4720] border-2 border-[#9E2B25]/45 hover:bg-[#F9DFCE] shadow-xs',
     tabActiveStyle:
       'bg-[#C56B3E] text-[#FFFDF9] border-2 border-[#8F3F1A] shadow-md ring-2 ring-offset-2 ring-[#C56B3E]',
     hook: 'את נכנסת לחדר ולא זוכרת למה. מתעוררת בשלוש בלילה עם רשימת משימות. רגע, מתי כל זה התחיל?',
@@ -134,7 +135,7 @@ export const WOMEN_PROGRAMS: WebsiteProduct[] = [
     link: '/midlife-workshop?from=programs',
     accentColor: '#C56B3E',
     borderStyle:
-      'border-2 border-[#C56B3E] shadow-[0_18px_45px_rgba(197,107,62,0.28)]',
+      'border-2 border-[#9E2B25] shadow-[0_18px_45px_rgba(158,43,37,0.24)]',
     buttonStyle:
       'bg-[#FAF3E8] hover:bg-white text-[#8E3F19]',
     cardBg: 'bg-gradient-to-br from-[#C56B3E] via-[#B85E33] to-[#9E4B23]',
@@ -191,9 +192,9 @@ export const WOMEN_PROGRAMS: WebsiteProduct[] = [
     tabSubtitle: 'משחק קבוצתי מקורי',
     subtitle: 'משחק קבוצתי מקורי',
     tabInactiveStyle:
-      'bg-[#FBF3E0] text-[#7A4E0B] border-2 border-[#B3761A]/50 hover:bg-[#F5E4BE] shadow-xs',
+      'bg-[#EDF2FA] text-[#2B4A80] border-2 border-[#5F77AA]/50 hover:bg-[#DCE6F5] shadow-xs',
     tabActiveStyle:
-      'bg-[#9C6615] text-[#FFFDF9] border-2 border-[#6E450A] shadow-md ring-2 ring-offset-2 ring-[#9C6615]',
+      'bg-[#4B6CA6] text-[#FFFDF9] border-2 border-[#324D7D] shadow-md ring-2 ring-offset-2 ring-[#4B6CA6]',
     hook: 'מה קורה כשקובייה, קלפים וכמה נשים נפגשים סביב שולחן אחד?',
     bodyParagraphs: [
       'משחק של שיחות, שיתופים, צחוק וגילויים קטנים. אף פעם לא באמת יודעים לאן השיחה תתפתח.',
@@ -202,11 +203,12 @@ export const WOMEN_PROGRAMS: WebsiteProduct[] = [
     logoUrl: '/logos/brand-main.webp',
     logoFallback: '/logos/brand-main.png',
     link: '/p/ma-niftach?from=programs',
-    accentColor: '#9C6615',
+    accentColor: '#4B6CA6',
     borderStyle:
-      'border-2 border-[#9C6615] shadow-[0_18px_45px_rgba(156,102,21,0.28)]',
-    buttonStyle: 'bg-[#FAF3E8] hover:bg-white text-[#6D4408]',
-    cardBg: 'bg-gradient-to-br from-[#A66E19] via-[#945F12] to-[#7A4C0C]',
+      'border-2 border-[#5F77AA] shadow-[0_18px_45px_rgba(75,108,166,0.22)]',
+    buttonStyle: 'bg-[#4B6CA6] hover:bg-[#3A578B] text-[#FFFDF9]',
+    cardBg: 'bg-gradient-to-br from-[#F4E7DA] via-[#EEDCD0] to-[#DFE5E8]',
+    isLightCard: true,
   },
   {
     id: 'flowtrips',
@@ -269,9 +271,9 @@ export const ORG_PROGRAMS: WebsiteProduct[] = [
     name: 'מה נפתח?',
     tabSubtitle: 'ערב משחק קבוצתי',
     tabInactiveStyle:
-      'bg-[#FBF3E0] text-[#7A4E0B] border-2 border-[#B3761A]/50 hover:bg-[#F5E4BE] shadow-xs',
+      'bg-[#EDF2FA] text-[#2B4A80] border-2 border-[#5F77AA]/50 hover:bg-[#DCE6F5] shadow-xs',
     tabActiveStyle:
-      'bg-[#9C6615] text-[#FFFDF9] border-2 border-[#6E450A] shadow-md ring-2 ring-offset-2 ring-[#9C6615]',
+      'bg-[#4B6CA6] text-[#FFFDF9] border-2 border-[#324D7D] shadow-md ring-2 ring-offset-2 ring-[#4B6CA6]',
     hook: 'רוצים להכיר אותנו לפני שבוחרים תוכנית?',
     bodyParagraphs: [
       'ערב חווייתי סביב משחק מקורי שפיתחנו. פעילות קבוצתית בפני עצמה והזדמנות להכיר את אופי המרחבים שלנו.',
@@ -280,11 +282,12 @@ export const ORG_PROGRAMS: WebsiteProduct[] = [
     logoUrl: '/logos/brand-main.webp',
     logoFallback: '/logos/brand-main.png',
     link: '/p/ma-niftach?from=programs',
-    accentColor: '#9C6615',
+    accentColor: '#4B6CA6',
     borderStyle:
-      'border-2 border-[#9C6615] shadow-[0_18px_45px_rgba(156,102,21,0.28)]',
-    buttonStyle: 'bg-[#FAF3E8] hover:bg-white text-[#6D4408]',
-    cardBg: 'bg-gradient-to-br from-[#A66E19] via-[#945F12] to-[#7A4C0C]',
+      'border-2 border-[#5F77AA] shadow-[0_18px_45px_rgba(75,108,166,0.22)]',
+    buttonStyle: 'bg-[#4B6CA6] hover:bg-[#3A578B] text-[#FFFDF9]',
+    cardBg: 'bg-gradient-to-br from-[#F4E7DA] via-[#EEDCD0] to-[#DFE5E8]',
+    isLightCard: true,
   },
   {
     id: 'highlights',
@@ -335,7 +338,7 @@ export const ORG_PROGRAMS: WebsiteProduct[] = [
     name: 'מרחב בהתאמה אישית',
     tabSubtitle: 'פיתוח פעילות ייחודית',
     tabInactiveStyle:
-      'bg-[#FDF1E8] text-[#9A4720] border-2 border-[#C56B3E]/50 hover:bg-[#F9DFCE] shadow-xs',
+      'bg-[#FDF1E8] text-[#9A4720] border-2 border-[#9E2B25]/45 hover:bg-[#F9DFCE] shadow-xs',
     tabActiveStyle:
       'bg-[#C56B3E] text-[#FFFDF9] border-2 border-[#8F3F1A] shadow-md ring-2 ring-offset-2 ring-[#C56B3E]',
     bodyParagraphs: [
@@ -345,7 +348,7 @@ export const ORG_PROGRAMS: WebsiteProduct[] = [
     scrollToContactOrg: true,
     accentColor: '#C56B3E',
     borderStyle:
-      'border-2 border-[#C56B3E] shadow-[0_18px_45px_rgba(197,107,62,0.28)]',
+      'border-2 border-[#9E2B25] shadow-[0_18px_45px_rgba(158,43,37,0.24)]',
     buttonStyle:
       'bg-[#FAF3E8] hover:bg-white text-[#8E3F19]',
     cardBg: 'bg-gradient-to-br from-[#C56B3E] via-[#B85E33] to-[#9E4B23]',
@@ -793,12 +796,12 @@ export const MainWebsite: React.FC = () => {
     >
       {/* 1. תפריט ניווט עליון */}
       <header className="sticky top-0 z-50 bg-[#FAF3E8]/95 backdrop-blur-md border-b border-[#E6D7C1] shadow-xs">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between gap-3">
+        <div className="max-w-6xl mx-auto px-3 sm:px-6 py-2 sm:py-3 flex items-center justify-between gap-2 sm:gap-3">
           <Link
             to="/"
-            className="flex items-center gap-2.5 hover:opacity-95 transition-opacity group shrink-0"
+            className="flex items-center gap-2 sm:gap-2.5 hover:opacity-95 transition-opacity group shrink-0"
           >
-            <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full border-2 border-[#D98C45]/60 shadow-xs flex items-center justify-center overflow-hidden bg-[#FFFDF8] p-1 group-hover:scale-105 transition-transform">
+            <div className="w-9 h-9 sm:w-12 sm:h-12 rounded-full border-2 border-[#D98C45]/60 shadow-xs flex items-center justify-center overflow-hidden bg-[#FFFDF8] p-1 group-hover:scale-105 transition-transform">
               <img
                 src={MAIN_BRAND_LOGO_URL}
                 alt="לוגו בין לבין"
@@ -812,10 +815,10 @@ export const MainWebsite: React.FC = () => {
               />
             </div>
             <div className="flex flex-col text-right">
-              <span className="font-display text-2xl sm:text-[26px] font-black text-[#1F3A2F] tracking-tight leading-none">
+              <span className="font-display text-xl sm:text-[26px] font-semibold text-[#1F3A2F] tracking-tight leading-none">
                 בין לבין
               </span>
-              <span className="text-xs font-bold text-[#B86327] tracking-normal mt-0.5">
+              <span className="text-[11px] sm:text-xs font-bold text-[#9E2B25] tracking-normal mt-0.5">
                 מרחבים לנשים
               </span>
             </div>
@@ -834,11 +837,11 @@ export const MainWebsite: React.FC = () => {
             ))}
           </nav>
 
-          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
             <button
               type="button"
               onClick={handleShareSite}
-              className="inline-flex items-center gap-1.5 text-sm font-bold bg-[#F3E4CE] hover:bg-[#C56B3E] text-[#9A4720] hover:text-white border border-[#D98C45]/50 py-2 px-3.5 rounded-full transition-all cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-sm font-bold bg-[#F3E4CE] hover:bg-[#C56B3E] text-[#9A4720] hover:text-white border border-[#D98C45]/50 py-1.5 px-2.5 sm:py-2 sm:px-3.5 rounded-full transition-all cursor-pointer"
               title="שיתוף אתר הבית"
             >
               <Share2 className="w-4 h-4" />
@@ -850,9 +853,9 @@ export const MainWebsite: React.FC = () => {
             <button
               type="button"
               onClick={() => openWaPicker('any')}
-              className="inline-flex items-center gap-1.5 text-sm font-bold bg-[#1F3A2F] hover:bg-[#25D366] text-[#FAF3E8] hover:text-white border border-[#1F3A2F] py-2 px-3.5 rounded-full transition-all cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold bg-[#1F3A2F] hover:bg-[#25D366] text-[#FAF3E8] hover:text-white border border-[#1F3A2F] py-1.5 px-2.5 sm:py-2 sm:px-3.5 rounded-full transition-all cursor-pointer whitespace-nowrap"
             >
-              <WhatsAppIcon className="w-4 h-4 fill-current" />
+              <WhatsAppIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-current" />
               <span className="hidden sm:inline">שיחה בוואטסאפ</span>
               <span className="sm:hidden">וואטסאפ</span>
             </button>
@@ -860,7 +863,7 @@ export const MainWebsite: React.FC = () => {
             <button
               type="button"
               onClick={() => setIsNavOpen(!isNavOpen)}
-              className="lg:hidden p-2 rounded-full border border-[#D9C7AE] text-[#1F3A2F] hover:text-[#C56B3E] hover:bg-[#F3E6D3] transition-colors cursor-pointer"
+              className="lg:hidden p-1.5 sm:p-2 rounded-full border border-[#D9C7AE] text-[#1F3A2F] hover:text-[#C56B3E] hover:bg-[#F3E6D3] transition-colors cursor-pointer"
               aria-label="תפריט"
             >
               {isNavOpen ? (
@@ -906,7 +909,7 @@ export const MainWebsite: React.FC = () => {
 
       <main>
         {/* 2. הפתיח הראשי — ירוק עמוק, קרם וזהב עם פרפר מרחף ומסלול נקודות */}
-        <section className="relative pt-10 sm:pt-14 pb-12 sm:pb-16 px-4 sm:px-6 overflow-hidden bg-gradient-to-b from-[#1C362B] via-[#244437] to-[#2B5041] text-[#FAF3E6]">
+        <section className="relative pt-7 sm:pt-14 pb-10 sm:pb-16 px-4 sm:px-6 overflow-hidden bg-gradient-to-b from-[#1C362B] via-[#244437] to-[#2B5041] text-[#FAF3E6]">
           {/* הילה זהובה רכה ברקע */}
           <div
             aria-hidden="true"
@@ -932,40 +935,40 @@ export const MainWebsite: React.FC = () => {
           {/* הפרפר המקורי שלנו במעוף רך */}
           <FlyingButterfly
             size={84}
-            className="absolute top-5 right-3 sm:top-10 sm:right-12 md:right-20 animate-butterfly-glide w-14 sm:w-20 md:w-24 opacity-95"
+            className="absolute top-3 right-2 sm:top-10 sm:right-12 md:right-20 animate-butterfly-glide w-11 sm:w-20 md:w-24 opacity-95"
           />
           <FlyingButterfly
             size={64}
             flip
-            className="absolute bottom-8 left-4 sm:bottom-12 sm:left-14 md:left-24 animate-butterfly-glide-alt w-12 sm:w-16 md:w-20 opacity-90"
+            className="absolute bottom-4 left-2 sm:bottom-12 sm:left-14 md:left-24 animate-butterfly-glide-alt w-9 sm:w-16 md:w-20 opacity-90"
           />
 
           <div className="max-w-2xl mx-auto text-center relative z-10">
             {/* שם העסק */}
-            <div className="mb-5 sm:mb-6">
-              <p className="font-display text-4xl sm:text-5xl font-black text-[#FAF3E6] tracking-tight leading-none">
+            <div className="mb-4 sm:mb-6">
+              <p className="font-display text-3xl sm:text-5xl font-semibold text-[#FAF3E6] tracking-tight leading-none">
                 בין לבין
               </p>
-              <p className="text-base sm:text-lg font-bold text-[#F0BD68] mt-1.5 tracking-wide">
+              <p className="text-sm sm:text-lg font-bold text-[#F0BD68] mt-1 sm:mt-1.5 tracking-wide">
                 מרחבים לנשים
               </p>
             </div>
 
             {/* כותרת ראשית ענקית ובולטת בשתי שורות: קרם וזהב */}
-            <h1 className="font-display text-[40px] sm:text-6xl md:text-[66px] font-black tracking-tight leading-[1.12] mb-6">
+            <h1 className="font-display text-[28px] sm:text-6xl md:text-[66px] font-semibold tracking-tight leading-[1.18] sm:leading-[1.12] mb-5 sm:mb-6 text-balance">
               <span className="block text-[#FAF3E6]">לא סופרות שנים.</span>
-              <span className="block text-[#F0BD68] mt-1">
+              <span className="inline-block bg-[#FAF3E8]/95 text-[#9E2B25] px-3 sm:px-6 py-1 sm:py-1.5 rounded-2xl shadow-[0_10px_28px_rgba(0,0,0,0.22)] mt-2 sm:mt-2.5">
                 משתמשות בהן לטובתנו.
               </span>
             </h1>
 
             {/* תוכן חם, קריא ומרווח */}
-            <div className="space-y-4 text-base sm:text-lg text-[#ECE4D5] leading-relaxed mb-8 max-w-xl mx-auto">
+            <div className="space-y-3 sm:space-y-4 text-[15px] sm:text-lg text-[#ECE4D5] leading-relaxed mb-6 sm:mb-8 max-w-xl mx-auto">
               <p>
                 סדנאות, תוכניות עומק וחוויות לנשים, סביב השאלות, השינויים והאפשרויות שמביאה איתה כל תקופת חיים.
               </p>
 
-              <p className="font-display font-black text-xl sm:text-2xl text-[#F0BD68] tracking-wide py-0.5">
+              <p className="font-display font-medium text-lg sm:text-2xl text-[#F0BD68] tracking-wide py-0.5">
                 מפגש. תוכן. חוויה.
               </p>
 
@@ -975,17 +978,17 @@ export const MainWebsite: React.FC = () => {
             </div>
 
             {/* שני כפתורי בחירה עגולים ומלאים */}
-            <div className="space-y-3.5 pt-5 border-t border-[#F0BD68]/25">
-              <p className="text-base font-bold text-[#F3DFBC]">
+            <div className="space-y-3 sm:space-y-3.5 pt-4 sm:pt-5 border-t border-[#F0BD68]/25">
+              <p className="text-sm sm:text-base font-bold text-[#F3DFBC]">
                 לנשים פרטיות, לקהילות ולארגונים
               </p>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3.5">
                 <button
                   type="button"
                   onClick={() => scrollToSection('programs')}
                   aria-pressed={activeCatalog === 'private'}
-                  className={`w-full py-4 px-6 bg-[#D9843B] hover:bg-[#C56B3E] text-[#FFFDF9] font-black text-base sm:text-[17px] rounded-full shadow-[0_10px_28px_rgba(0,0,0,0.22)] transition-all duration-200 hover:-translate-y-0.5 cursor-pointer ${
+                  className={`w-full py-3.5 px-5 sm:py-4 sm:px-6 bg-[#D9843B] hover:bg-[#C56B3E] text-[#FFFDF9] font-black text-[15px] sm:text-[17px] rounded-full shadow-[0_10px_28px_rgba(0,0,0,0.22)] transition-all duration-200 hover:-translate-y-0.5 cursor-pointer ${
                     activeCatalog === 'private'
                       ? 'ring-2 ring-offset-2 ring-offset-[#264739] ring-[#F0BD68]'
                       : 'opacity-95 hover:opacity-100'
@@ -997,7 +1000,7 @@ export const MainWebsite: React.FC = () => {
                   type="button"
                   onClick={() => scrollToSection('organizations')}
                   aria-pressed={activeCatalog === 'organization'}
-                  className={`w-full py-4 px-6 bg-[#FAF3E8] hover:bg-white text-[#1F3A2F] font-black text-base sm:text-[17px] rounded-full shadow-[0_10px_28px_rgba(0,0,0,0.2)] transition-all duration-200 hover:-translate-y-0.5 cursor-pointer ${
+                  className={`w-full py-3.5 px-5 sm:py-4 sm:px-6 bg-[#FAF3E8] hover:bg-white text-[#1F3A2F] font-black text-[15px] sm:text-[17px] rounded-full shadow-[0_10px_28px_rgba(0,0,0,0.2)] transition-all duration-200 hover:-translate-y-0.5 cursor-pointer ${
                     activeCatalog === 'organization'
                       ? 'ring-2 ring-offset-2 ring-offset-[#264739] ring-[#F0BD68]'
                       : 'opacity-95 hover:opacity-100'
@@ -1016,14 +1019,14 @@ export const MainWebsite: React.FC = () => {
         {/* סרט נע אופקי עם המילים מפגש, תוכן, חוויה */}
         <div
           aria-hidden="true"
-          className="bg-[#F3E6D3] border-b border-[#E3CFAF] py-3.5 overflow-hidden marquee-wrapper"
+          className="bg-[#F3E6D3] border-b border-[#E3CFAF] py-2.5 sm:py-3.5 overflow-hidden marquee-wrapper"
           dir="ltr"
         >
-          <div className="animate-marquee-track items-center gap-8 text-[#1F3A2F] font-display text-lg sm:text-2xl font-black tracking-wide select-none">
+          <div className="animate-marquee-track items-center gap-6 sm:gap-8 text-[#1F3A2F] font-display text-base sm:text-2xl font-medium tracking-wide select-none">
             {[0, 1].map((dup) => (
               <div key={dup} className="flex items-center gap-8 shrink-0 pr-8" dir="rtl">
                 <span>מפגש</span>
-                <span className="text-[#C56B3E] text-base">✦</span>
+                <span className="text-[#9E2B25] text-base">✦</span>
                 <span>תוכן</span>
                 <span className="text-[#B23A5F] text-base">✦</span>
                 <span>חוויה</span>
@@ -1033,7 +1036,7 @@ export const MainWebsite: React.FC = () => {
                 <span>תוכן</span>
                 <span className="text-[#387F58] text-base">✦</span>
                 <span>חוויה</span>
-                <span className="text-[#C56B3E] text-base">✦</span>
+                <span className="text-[#9E2B25] text-base">✦</span>
                 <span>מפגש</span>
                 <span className="text-[#B23A5F] text-base">✦</span>
                 <span>תוכן</span>
@@ -1049,23 +1052,23 @@ export const MainWebsite: React.FC = () => {
         {activeCatalog === 'private' && (
         <section
           id="programs"
-          className="py-12 sm:py-16 px-4 sm:px-6 bg-[#FAF3E8] relative scroll-mt-20"
+          className="py-10 sm:py-16 px-3.5 sm:px-6 bg-[#FAF3E8] relative scroll-mt-20"
         >
           <div className="max-w-5xl mx-auto">
-            <div className="text-center mb-8 sm:mb-10 max-w-3xl mx-auto space-y-3.5 relative">
+            <div className="text-center mb-6 sm:mb-10 max-w-3xl mx-auto space-y-2.5 sm:space-y-3.5 relative">
               <div className="inline-flex items-center justify-center gap-3">
                 <FlyingButterfly
                   size={44}
                   className="animate-butterfly-glide w-10 sm:w-12 shrink-0 hidden sm:block"
                 />
-                <h2 className="font-display text-4xl sm:text-5xl md:text-[54px] font-black text-[#1F3A2F] tracking-tight leading-[1.12]">
+                <h2 className="font-display text-[26px] sm:text-5xl md:text-[54px] font-semibold text-[#1F3A2F] tracking-tight leading-[1.18] sm:leading-[1.12] text-balance">
                   לכל אחת יש את הבין לבין שלה
                 </h2>
               </div>
-              <p className="text-xl sm:text-2xl font-black text-[#C56B3E]">
+              <p className="text-[17px] sm:text-2xl font-black text-[#9E2B25]">
                 מה מעסיק אותך בתקופה הזו בחיים?
               </p>
-              <ul className="max-w-2xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2.5 text-right text-base text-[#2D453B] font-medium pt-1">
+              <ul className="max-w-2xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2 sm:gap-y-2.5 text-right text-[15px] sm:text-base text-[#2D453B] font-medium pt-1">
                 <li className="flex items-center gap-2.5">
                   <span className="w-2.5 h-2.5 rounded-full bg-[#C56B3E] shrink-0" />
                   <span>להבין את השינויים של אמצע החיים</span>
@@ -1083,7 +1086,7 @@ export const MainWebsite: React.FC = () => {
                   <span>פשוט לצאת מהשגרה ולחוות משהו אחר</span>
                 </li>
               </ul>
-              <p className="text-lg sm:text-xl font-bold text-[#1F3A2F] pt-1">
+              <p className="text-base sm:text-xl font-bold text-[#1F3A2F] pt-1">
                 מוזמנת להכיר את המרחבים שיצרנו.
               </p>
             </div>
@@ -1104,10 +1107,10 @@ export const MainWebsite: React.FC = () => {
               )}`;
 
               return (
-                <div className={`relative max-w-4xl mx-auto rounded-[2rem] bg-[#FFFDF8] ${prod.borderStyle} overflow-hidden transition-all duration-300`}>
+                <div className={`relative max-w-4xl mx-auto rounded-[1.65rem] sm:rounded-[2rem] bg-[#FFFDF8] ${prod.borderStyle} overflow-hidden transition-all duration-300`}>
                   {/* לשוניות בחירה בתוך חלון הגלריה */}
-                  <div className="bg-[#FAF3E8] border-b border-[#E4D4BE] p-3 sm:p-4">
-                    <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
+                  <div className="bg-[#FAF3E8] border-b border-[#E4D4BE] p-2.5 sm:p-4">
+                    <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2 sm:gap-2.5">
                       {WOMEN_PROGRAMS.map((item, idx) => {
                         const isActive = activeWomenProductIdx === idx;
                         return (
@@ -1115,15 +1118,15 @@ export const MainWebsite: React.FC = () => {
                             key={item.id}
                             type="button"
                             onClick={() => setActiveWomenProductIdx(idx)}
-                            className={`p-2.5 sm:py-3 sm:px-2.5 rounded-2xl text-center transition-all flex flex-col justify-center cursor-pointer ${
+                            className={`p-2 sm:py-3 sm:px-2.5 rounded-2xl text-center transition-all flex flex-col justify-center cursor-pointer ${
                               isActive ? item.tabActiveStyle : item.tabInactiveStyle
                             } ${idx === WOMEN_PROGRAMS.length - 1 ? 'col-span-2 sm:col-span-1' : ''}`}
                           >
-                            <span className="text-sm sm:text-[15px] font-black tracking-tight">
+                            <span className="text-[13px] sm:text-[15px] font-black tracking-tight leading-tight">
                               {item.nameNode || item.name}
                             </span>
                             <span
-                              className={`text-xs font-bold leading-tight mt-0.5 ${
+                              className={`text-[11px] sm:text-xs font-bold leading-tight mt-0.5 ${
                                 isActive ? 'text-[#FFFDF9]/95' : 'opacity-90'
                               }`}
                             >
@@ -1141,13 +1144,27 @@ export const MainWebsite: React.FC = () => {
                     onTouchMove={handleWomenTouchMove}
                     onTouchEnd={handleWomenTouchEnd}
                     style={{ touchAction: 'pan-y' }}
-                    className={`${prod.cardBg} text-[#FFFDF9] p-6 sm:p-9 text-right relative select-none`}
+                    className={`${prod.cardBg} ${
+                      prod.isLightCard ? 'text-[#1F3A2F]' : 'text-[#FFFDF9]'
+                    } p-4 sm:p-9 text-right relative select-none`}
                   >
                     {/* סרגל מעבר בין כרטיסים */}
-                    <div className="flex items-center justify-between gap-3 mb-6 pb-4 border-b border-white/25">
-                      <div className="flex items-center gap-3.5 min-w-0">
+                    <div
+                      className={`flex items-center justify-between gap-2 sm:gap-3 mb-4 sm:mb-6 pb-3 sm:pb-4 border-b ${
+                        prod.isLightCard
+                          ? 'border-[#5F77AA]/30'
+                          : 'border-white/25'
+                      }`}
+                    >
+                      <div className="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
                         {prod.logoUrl && (
-                          <div className="w-14 h-14 sm:w-18 sm:h-18 rounded-full bg-[#FFFDF9] p-1.5 border-2 border-[#FDE8C4]/80 shadow-md flex items-center justify-center shrink-0 overflow-hidden">
+                          <div
+                            className={`w-12 h-12 sm:w-18 sm:h-18 rounded-full bg-[#FFFDF9] p-1 sm:p-1.5 border-2 ${
+                              prod.isLightCard
+                                ? 'border-[#5F77AA]/50'
+                                : 'border-[#FDE8C4]/80'
+                            } shadow-md flex items-center justify-center shrink-0 overflow-hidden`}
+                          >
                             <img
                               src={prod.logoUrl}
                               alt={`לוגו ${prod.name}`}
@@ -1165,22 +1182,38 @@ export const MainWebsite: React.FC = () => {
                           </div>
                         )}
                         <div className="min-w-0">
-                          <h3 className="font-display text-3xl sm:text-4xl font-black text-[#FFFDF9] tracking-tight leading-tight">
+                          <h3
+                            className={`font-display text-2xl sm:text-4xl font-semibold tracking-tight leading-tight ${
+                              prod.isLightCard
+                                ? 'text-[#1F3A2F]'
+                                : 'text-[#FFFDF9]'
+                            }`}
+                          >
                             {prod.nameNode || prod.name}
                           </h3>
                           {prod.subtitle && (
-                            <p className="text-sm sm:text-base font-bold text-[#FDE8C4] mt-0.5">
+                            <p
+                              className={`text-xs sm:text-base font-bold mt-0.5 ${
+                                prod.isLightCard
+                                  ? 'text-[#3B5B96]'
+                                  : 'text-[#FDE8C4]'
+                              }`}
+                            >
                               {prod.subtitle}
                             </p>
                           )}
                         </div>
                       </div>
 
-                      <div className="flex items-center gap-2 shrink-0">
+                      <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
                         <button
                           type="button"
                           onClick={() => setActiveWomenProductIdx(prevIdx)}
-                          className="p-2 sm:px-3.5 sm:py-2 rounded-full bg-white/15 hover:bg-white/25 text-[#FFFDF9] border border-white/35 shadow-xs transition-all cursor-pointer flex items-center gap-1 text-sm font-bold"
+                          className={`p-1.5 sm:px-3.5 sm:py-2 rounded-full border shadow-xs transition-all cursor-pointer flex items-center gap-1 text-sm font-bold ${
+                            prod.isLightCard
+                              ? 'bg-white/75 hover:bg-white text-[#1F3A2F] border-[#5F77AA]/40'
+                              : 'bg-white/15 hover:bg-white/25 text-[#FFFDF9] border-white/35'
+                          }`}
                           title="לתוכנית הקודמת"
                           aria-label="לתוכנית הקודמת"
                         >
@@ -1190,7 +1223,11 @@ export const MainWebsite: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => setActiveWomenProductIdx(nextIdx)}
-                          className="p-2 sm:px-3.5 sm:py-2 rounded-full bg-white/15 hover:bg-white/25 text-[#FFFDF9] border border-white/35 shadow-xs transition-all cursor-pointer flex items-center gap-1 text-sm font-bold"
+                          className={`p-1.5 sm:px-3.5 sm:py-2 rounded-full border shadow-xs transition-all cursor-pointer flex items-center gap-1 text-sm font-bold ${
+                            prod.isLightCard
+                              ? 'bg-white/75 hover:bg-white text-[#1F3A2F] border-[#5F77AA]/40'
+                              : 'bg-white/15 hover:bg-white/25 text-[#FFFDF9] border-white/35'
+                          }`}
                           title="לתוכנית הבאה"
                           aria-label="לתוכנית הבאה"
                         >
@@ -1201,23 +1238,47 @@ export const MainWebsite: React.FC = () => {
                     </div>
 
                     {prod.hook && (
-                      <div className="mb-5 bg-white/15 backdrop-blur-xs p-4 sm:p-5 rounded-2xl border border-white/25">
-                        <p className="font-display text-lg sm:text-2xl text-[#FFFDF9] font-bold leading-snug">
+                      <div
+                        className={`mb-4 sm:mb-5 backdrop-blur-xs p-3.5 sm:p-5 rounded-2xl border ${
+                          prod.isLightCard
+                            ? 'bg-white/65 border-[#B55745]/30'
+                            : 'bg-white/15 border-white/25'
+                        }`}
+                      >
+                        <p
+                          className={`font-display text-[17px] sm:text-2xl font-medium leading-snug ${
+                            prod.isLightCard
+                              ? 'text-[#1F3A2F]'
+                              : 'text-[#FFFDF9]'
+                          }`}
+                        >
                           {prod.hook}
                         </p>
                       </div>
                     )}
 
-                    <div className="space-y-3 text-base sm:text-lg text-[#FAF3E8] leading-relaxed font-medium mb-7">
+                    <div
+                      className={`space-y-2.5 sm:space-y-3 text-[15px] sm:text-lg leading-relaxed font-medium mb-5 sm:mb-7 ${
+                        prod.isLightCard
+                          ? 'text-[#2D453B]'
+                          : 'text-[#FAF3E8]'
+                      }`}
+                    >
                       {prod.bodyParagraphs.map((paragraph, pIdx) => (
                         <p key={pIdx}>{paragraph}</p>
                       ))}
                     </div>
 
-                    <div className="pt-5 border-t border-white/25 flex flex-col sm:flex-row items-center gap-3.5">
+                    <div
+                      className={`pt-4 sm:pt-5 border-t flex flex-col sm:flex-row items-center gap-2.5 sm:gap-3.5 ${
+                        prod.isLightCard
+                          ? 'border-[#5F77AA]/30'
+                          : 'border-white/25'
+                      }`}
+                    >
                       <Link
                         to={prod.link || '/'}
-                        className={`w-full sm:flex-1 inline-flex items-center justify-center gap-2 ${prod.buttonStyle} py-4 px-6 rounded-full text-base sm:text-lg font-black transition-all shadow-md hover:shadow-xl hover:-translate-y-0.5 cursor-pointer text-center`}
+                        className={`w-full sm:flex-1 inline-flex items-center justify-center gap-2 ${prod.buttonStyle} py-3.5 px-4 sm:py-4 sm:px-6 rounded-full text-[15px] sm:text-lg font-black transition-all shadow-md hover:shadow-xl hover:-translate-y-0.5 cursor-pointer text-center`}
                       >
                         <span>{prod.actionButtonNode || prod.actionButtonText}</span>
                         <ArrowLeft className="w-4 h-4 shrink-0" />
@@ -1227,7 +1288,11 @@ export const MainWebsite: React.FC = () => {
                         href={productWhatsappUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="w-full sm:w-auto inline-flex items-center justify-center gap-2 py-4 px-6 rounded-full bg-white/15 hover:bg-white/25 text-[#FFFDF9] font-bold text-base border-2 border-white/45 transition-all cursor-pointer"
+                        className={`w-full sm:w-auto inline-flex items-center justify-center gap-2 py-3 px-4 sm:py-4 sm:px-6 rounded-full font-bold text-[15px] sm:text-base border-2 transition-all cursor-pointer ${
+                          prod.isLightCard
+                            ? 'bg-white/80 hover:bg-white text-[#1F3A2F] border-[#5F77AA]/45'
+                            : 'bg-white/15 hover:bg-white/25 text-[#FFFDF9] border-white/45'
+                        }`}
                       >
                         <WhatsAppIcon className="w-4 h-4 fill-current" />
                         <span>שאלי אותנו על תוכנית זו</span>
@@ -1235,7 +1300,7 @@ export const MainWebsite: React.FC = () => {
                     </div>
 
                     {/* נקודות דפדוף בתחתית חלון הגלריה */}
-                    <div className="flex items-center justify-center gap-2.5 mt-6 pt-2">
+                    <div className="flex items-center justify-center gap-2.5 mt-4 sm:mt-6 pt-2">
                       {WOMEN_PROGRAMS.map((p, dotIdx) => (
                         <button
                           key={p.id}
@@ -1243,8 +1308,12 @@ export const MainWebsite: React.FC = () => {
                           onClick={() => setActiveWomenProductIdx(dotIdx)}
                           className={`h-2.5 rounded-full transition-all cursor-pointer ${
                             activeWomenProductIdx === dotIdx
-                              ? 'w-9 bg-[#F0BD68]'
-                              : 'w-2.5 bg-white/40 hover:bg-white/70'
+                              ? prod.isLightCard
+                                ? 'w-9 bg-[#4B6CA6]'
+                                : 'w-9 bg-[#F0BD68]'
+                              : prod.isLightCard
+                                ? 'w-2.5 bg-[#5F77AA]/30 hover:bg-[#5F77AA]/55'
+                                : 'w-2.5 bg-white/40 hover:bg-white/70'
                           }`}
                           title={p.name}
                           aria-label={p.name}
@@ -1263,23 +1332,23 @@ export const MainWebsite: React.FC = () => {
         {activeCatalog === 'organization' && (
         <section
           id="organizations"
-          className="py-12 sm:py-16 px-4 sm:px-6 bg-[#FAF3E8] relative scroll-mt-20"
+          className="py-10 sm:py-16 px-3.5 sm:px-6 bg-[#FAF3E8] relative scroll-mt-20"
         >
           <div className="max-w-5xl mx-auto">
-            <div className="text-center mb-8 sm:mb-10 max-w-3xl mx-auto space-y-3">
+            <div className="text-center mb-6 sm:mb-10 max-w-3xl mx-auto space-y-2.5 sm:space-y-3">
               <div className="inline-flex items-center justify-center gap-3">
                 <FlyingButterfly
                   size={44}
                   className="animate-butterfly-glide w-10 sm:w-12 shrink-0 hidden sm:block"
                 />
-                <h2 className="font-display text-4xl sm:text-5xl md:text-[54px] font-black text-[#1F3A2F] tracking-tight leading-[1.12]">
+                <h2 className="font-display text-[26px] sm:text-5xl md:text-[54px] font-semibold text-[#1F3A2F] tracking-tight leading-[1.18] sm:leading-[1.12] text-balance">
                   את המרחבים שלנו אנחנו מביאות גם אליכם
                 </h2>
               </div>
-              <p className="text-lg sm:text-xl font-black text-[#204C8E]">
+              <p className="text-[16px] sm:text-xl font-black text-[#204C8E]">
                 למועצות, עיריות, מרכזים קהילתיים, קהילות, חברות וארגונים.
               </p>
-              <p className="text-base sm:text-lg text-[#2D453B] leading-relaxed">
+              <p className="text-[15px] sm:text-lg text-[#2D453B] leading-relaxed">
                 מחפשים תוכן איכותי לנשות הקהילה או הארגון? מתוך מגוון המרחבים שפיתחנו, נבחר יחד את התכנים ואת מבנה הפעילות בהתאם לקהל, לצרכים ולמטרות שתרצו לקדם.
               </p>
             </div>
@@ -1300,10 +1369,10 @@ export const MainWebsite: React.FC = () => {
               )}`;
 
               return (
-                <div className={`relative max-w-4xl mx-auto rounded-[2rem] bg-[#FFFDF8] ${prod.borderStyle} overflow-hidden transition-all duration-300`}>
+                <div className={`relative max-w-4xl mx-auto rounded-[1.65rem] sm:rounded-[2rem] bg-[#FFFDF8] ${prod.borderStyle} overflow-hidden transition-all duration-300`}>
                   {/* לשוניות בחירה בתוך חלון הגלריה */}
-                  <div className="bg-[#FAF3E8] border-b border-[#E4D4BE] p-3 sm:p-4">
-                    <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
+                  <div className="bg-[#FAF3E8] border-b border-[#E4D4BE] p-2.5 sm:p-4">
+                    <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2 sm:gap-2.5">
                       {ORG_PROGRAMS.map((item, idx) => {
                         const isActive = activeOrgProductIdx === idx;
                         return (
@@ -1311,15 +1380,15 @@ export const MainWebsite: React.FC = () => {
                             key={item.id}
                             type="button"
                             onClick={() => setActiveOrgProductIdx(idx)}
-                            className={`p-2.5 sm:py-3 sm:px-2.5 rounded-2xl text-center transition-all flex flex-col justify-center cursor-pointer ${
+                            className={`p-2 sm:py-3 sm:px-2.5 rounded-2xl text-center transition-all flex flex-col justify-center cursor-pointer ${
                               isActive ? item.tabActiveStyle : item.tabInactiveStyle
                             } ${idx === ORG_PROGRAMS.length - 1 ? 'col-span-2 sm:col-span-1' : ''}`}
                           >
-                            <span className="text-sm sm:text-[15px] font-black tracking-tight leading-snug">
+                            <span className="text-[13px] sm:text-[15px] font-black tracking-tight leading-tight">
                               {item.nameNode || item.name}
                             </span>
                             <span
-                              className={`text-xs font-bold leading-tight mt-0.5 ${
+                              className={`text-[11px] sm:text-xs font-bold leading-tight mt-0.5 ${
                                 isActive ? 'text-[#FFFDF9]/95' : 'opacity-90'
                               }`}
                             >
@@ -1337,13 +1406,27 @@ export const MainWebsite: React.FC = () => {
                     onTouchMove={handleOrgTouchMove}
                     onTouchEnd={handleOrgTouchEnd}
                     style={{ touchAction: 'pan-y' }}
-                    className={`${prod.cardBg} text-[#FFFDF9] p-6 sm:p-9 text-right relative select-none`}
+                    className={`${prod.cardBg} ${
+                      prod.isLightCard ? 'text-[#1F3A2F]' : 'text-[#FFFDF9]'
+                    } p-4 sm:p-9 text-right relative select-none`}
                   >
                     {/* סרגל מעבר בין כרטיסים */}
-                    <div className="flex items-center justify-between gap-3 mb-6 pb-4 border-b border-white/25">
-                      <div className="flex items-center gap-3.5 min-w-0">
+                    <div
+                      className={`flex items-center justify-between gap-2 sm:gap-3 mb-4 sm:mb-6 pb-3 sm:pb-4 border-b ${
+                        prod.isLightCard
+                          ? 'border-[#5F77AA]/30'
+                          : 'border-white/25'
+                      }`}
+                    >
+                      <div className="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
                         {prod.logoUrl && (
-                          <div className="w-14 h-14 sm:w-18 sm:h-18 rounded-full bg-[#FFFDF9] p-1.5 border-2 border-[#FDE8C4]/80 shadow-md flex items-center justify-center shrink-0 overflow-hidden">
+                          <div
+                            className={`w-12 h-12 sm:w-18 sm:h-18 rounded-full bg-[#FFFDF9] p-1 sm:p-1.5 border-2 ${
+                              prod.isLightCard
+                                ? 'border-[#5F77AA]/50'
+                                : 'border-[#FDE8C4]/80'
+                            } shadow-md flex items-center justify-center shrink-0 overflow-hidden`}
+                          >
                             <img
                               src={prod.logoUrl}
                               alt={`לוגו ${prod.name}`}
@@ -1361,22 +1444,38 @@ export const MainWebsite: React.FC = () => {
                           </div>
                         )}
                         <div className="min-w-0">
-                          <h3 className="font-display text-3xl sm:text-4xl font-black text-[#FFFDF9] tracking-tight leading-tight">
+                          <h3
+                            className={`font-display text-2xl sm:text-4xl font-semibold tracking-tight leading-tight ${
+                              prod.isLightCard
+                                ? 'text-[#1F3A2F]'
+                                : 'text-[#FFFDF9]'
+                            }`}
+                          >
                             {prod.nameNode || prod.name}
                           </h3>
                           {prod.subtitle && (
-                            <p className="text-sm sm:text-base font-bold text-[#FDE8C4] mt-0.5">
+                            <p
+                              className={`text-xs sm:text-base font-bold mt-0.5 ${
+                                prod.isLightCard
+                                  ? 'text-[#3B5B96]'
+                                  : 'text-[#FDE8C4]'
+                              }`}
+                            >
                               {prod.subtitle}
                             </p>
                           )}
                         </div>
                       </div>
 
-                      <div className="flex items-center gap-2 shrink-0">
+                      <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
                         <button
                           type="button"
                           onClick={() => setActiveOrgProductIdx(prevIdx)}
-                          className="p-2 sm:px-3.5 sm:py-2 rounded-full bg-white/15 hover:bg-white/25 text-[#FFFDF9] border border-white/35 shadow-xs transition-all cursor-pointer flex items-center gap-1 text-sm font-bold"
+                          className={`p-1.5 sm:px-3.5 sm:py-2 rounded-full border shadow-xs transition-all cursor-pointer flex items-center gap-1 text-sm font-bold ${
+                            prod.isLightCard
+                              ? 'bg-white/75 hover:bg-white text-[#1F3A2F] border-[#5F77AA]/40'
+                              : 'bg-white/15 hover:bg-white/25 text-[#FFFDF9] border-white/35'
+                          }`}
                           title="לתוכנית הקודמת"
                           aria-label="לתוכנית הקודמת"
                         >
@@ -1386,7 +1485,11 @@ export const MainWebsite: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => setActiveOrgProductIdx(nextIdx)}
-                          className="p-2 sm:px-3.5 sm:py-2 rounded-full bg-white/15 hover:bg-white/25 text-[#FFFDF9] border border-white/35 shadow-xs transition-all cursor-pointer flex items-center gap-1 text-sm font-bold"
+                          className={`p-1.5 sm:px-3.5 sm:py-2 rounded-full border shadow-xs transition-all cursor-pointer flex items-center gap-1 text-sm font-bold ${
+                            prod.isLightCard
+                              ? 'bg-white/75 hover:bg-white text-[#1F3A2F] border-[#5F77AA]/40'
+                              : 'bg-white/15 hover:bg-white/25 text-[#FFFDF9] border-white/35'
+                          }`}
                           title="לתוכנית הבאה"
                           aria-label="לתוכנית הבאה"
                         >
@@ -1397,14 +1500,32 @@ export const MainWebsite: React.FC = () => {
                     </div>
 
                     {prod.hook && (
-                      <div className="mb-5 bg-white/15 backdrop-blur-xs p-4 sm:p-5 rounded-2xl border border-white/25">
-                        <p className="font-display text-lg sm:text-2xl text-[#FFFDF9] font-bold leading-snug">
+                      <div
+                        className={`mb-4 sm:mb-5 backdrop-blur-xs p-3.5 sm:p-5 rounded-2xl border ${
+                          prod.isLightCard
+                            ? 'bg-white/65 border-[#B55745]/30'
+                            : 'bg-white/15 border-white/25'
+                        }`}
+                      >
+                        <p
+                          className={`font-display text-[17px] sm:text-2xl font-medium leading-snug ${
+                            prod.isLightCard
+                              ? 'text-[#1F3A2F]'
+                              : 'text-[#FFFDF9]'
+                          }`}
+                        >
                           {prod.hook}
                         </p>
                       </div>
                     )}
 
-                    <div className="space-y-3 text-base sm:text-lg text-[#FAF3E8] leading-relaxed font-medium mb-6">
+                    <div
+                      className={`space-y-2.5 sm:space-y-3 text-[15px] sm:text-lg leading-relaxed font-medium mb-5 sm:mb-6 ${
+                        prod.isLightCard
+                          ? 'text-[#2D453B]'
+                          : 'text-[#FAF3E8]'
+                      }`}
+                    >
                       {prod.bodyParagraphs.map((paragraph, pIdx) => (
                         <p key={pIdx}>{paragraph}</p>
                       ))}
@@ -1412,12 +1533,12 @@ export const MainWebsite: React.FC = () => {
 
                     {/* רשימת קישורים ישירים ל-4 התוכניות הקיימות בכרטיס 1 */}
                     {prod.directLinks && (
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3 mb-5 sm:mb-6">
                         {prod.directLinks.map((dl) => (
                           <Link
                             key={dl.to}
                             to={dl.to}
-                            className="flex items-center justify-between gap-2 px-5 py-3.5 rounded-full bg-[#FAF3E8]/95 hover:bg-white text-[#1F3A2F] font-bold text-base shadow-sm transition-all group"
+                            className="flex items-center justify-between gap-2 px-4 py-3 sm:px-5 sm:py-3.5 rounded-full bg-[#FAF3E8]/95 hover:bg-white text-[#1F3A2F] font-bold text-[15px] sm:text-base shadow-sm transition-all group"
                           >
                             <span>{dl.label}</span>
                             <ArrowLeft className="w-4 h-4 shrink-0 text-[#C56B3E] group-hover:-translate-x-1 transition-transform" />
@@ -1426,7 +1547,13 @@ export const MainWebsite: React.FC = () => {
                       </div>
                     )}
 
-                    <div className="pt-5 border-t border-white/25 flex flex-col sm:flex-row items-center gap-3.5">
+                    <div
+                      className={`pt-4 sm:pt-5 border-t flex flex-col sm:flex-row items-center gap-2.5 sm:gap-3.5 ${
+                        prod.isLightCard
+                          ? 'border-[#5F77AA]/30'
+                          : 'border-white/25'
+                      }`}
+                    >
                       {prod.scrollToContactOrg ? (
                         <button
                           type="button"
@@ -1437,7 +1564,7 @@ export const MainWebsite: React.FC = () => {
                                 : undefined
                             )
                           }
-                          className={`w-full sm:flex-1 inline-flex items-center justify-center gap-2 ${prod.buttonStyle} py-4 px-6 rounded-full text-base sm:text-lg font-black transition-all shadow-md hover:shadow-xl hover:-translate-y-0.5 cursor-pointer text-center`}
+                          className={`w-full sm:flex-1 inline-flex items-center justify-center gap-2 ${prod.buttonStyle} py-3.5 px-4 sm:py-4 sm:px-6 rounded-full text-[15px] sm:text-lg font-black transition-all shadow-md hover:shadow-xl hover:-translate-y-0.5 cursor-pointer text-center`}
                         >
                           <span>{prod.actionButtonText}</span>
                           <ArrowLeft className="w-4 h-4 shrink-0" />
@@ -1445,7 +1572,7 @@ export const MainWebsite: React.FC = () => {
                       ) : (
                         <Link
                           to={prod.link || '/'}
-                          className={`w-full sm:flex-1 inline-flex items-center justify-center gap-2 ${prod.buttonStyle} py-4 px-6 rounded-full text-base sm:text-lg font-black transition-all shadow-md hover:shadow-xl hover:-translate-y-0.5 cursor-pointer text-center`}
+                          className={`w-full sm:flex-1 inline-flex items-center justify-center gap-2 ${prod.buttonStyle} py-3.5 px-4 sm:py-4 sm:px-6 rounded-full text-[15px] sm:text-lg font-black transition-all shadow-md hover:shadow-xl hover:-translate-y-0.5 cursor-pointer text-center`}
                         >
                           <span>{prod.actionButtonText}</span>
                           <ArrowLeft className="w-4 h-4 shrink-0" />
@@ -1457,7 +1584,11 @@ export const MainWebsite: React.FC = () => {
                           href={productWhatsappUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 py-4 px-6 rounded-full bg-white/15 hover:bg-white/25 text-[#FFFDF9] font-bold text-base border-2 border-white/45 transition-all cursor-pointer"
+                          className={`w-full sm:w-auto inline-flex items-center justify-center gap-2 py-3 px-4 sm:py-4 sm:px-6 rounded-full font-bold text-[15px] sm:text-base border-2 transition-all cursor-pointer ${
+                            prod.isLightCard
+                              ? 'bg-white/80 hover:bg-white text-[#1F3A2F] border-[#5F77AA]/45'
+                              : 'bg-white/15 hover:bg-white/25 text-[#FFFDF9] border-white/45'
+                          }`}
                         >
                           <WhatsAppIcon className="w-4 h-4 fill-current" />
                           <span>דברו איתנו על תוכנית זו</span>
@@ -1466,7 +1597,7 @@ export const MainWebsite: React.FC = () => {
                     </div>
 
                     {/* נקודות דפדוף בתחתית חלון הגלריה */}
-                    <div className="flex items-center justify-center gap-2.5 mt-6 pt-2">
+                    <div className="flex items-center justify-center gap-2.5 mt-4 sm:mt-6 pt-2">
                       {ORG_PROGRAMS.map((p, dotIdx) => (
                         <button
                           key={p.id}
@@ -1474,8 +1605,12 @@ export const MainWebsite: React.FC = () => {
                           onClick={() => setActiveOrgProductIdx(dotIdx)}
                           className={`h-2.5 rounded-full transition-all cursor-pointer ${
                             activeOrgProductIdx === dotIdx
-                              ? 'w-9 bg-[#F0BD68]'
-                              : 'w-2.5 bg-white/40 hover:bg-white/70'
+                              ? prod.isLightCard
+                                ? 'w-9 bg-[#4B6CA6]'
+                                : 'w-9 bg-[#F0BD68]'
+                              : prod.isLightCard
+                                ? 'w-2.5 bg-[#5F77AA]/30 hover:bg-[#5F77AA]/55'
+                                : 'w-2.5 bg-white/40 hover:bg-white/70'
                           }`}
                           title={p.name}
                           aria-label={p.name}
@@ -1493,9 +1628,9 @@ export const MainWebsite: React.FC = () => {
         {/* 6.5. ערב היכרות "מה נפתח?" + סרטון מוטמע — מוצג מתחת לתוכניות גם לפרטיות וגם לארגונים */}
         <section
           id="intro-video"
-          className="py-12 sm:py-16 px-4 sm:px-6 bg-[#F2E6D4] border-y border-[#E3CFAF]/70 scroll-mt-20"
+          className="py-10 sm:py-16 px-3.5 sm:px-6 bg-[#F2E6D4] border-y border-[#E3CFAF]/70 scroll-mt-20"
         >
-          <div className="max-w-4xl mx-auto relative rounded-[2rem] overflow-hidden border-2 border-[#C56B3E]/30 shadow-[0_14px_40px_rgba(148,95,18,0.12)] bg-[#FAF3E8]">
+          <div className="max-w-4xl mx-auto relative rounded-[1.75rem] sm:rounded-[2rem] overflow-hidden border-2 border-[#9E2B25]/35 shadow-[0_14px_40px_rgba(158,43,37,0.12)] bg-[#FAF3E8]">
             {/* תמונת לוח המשחק כרקע דהוי */}
             <img
               src={WHATS_OPENING_BOARD_PHOTO_URL}
@@ -1509,19 +1644,19 @@ export const MainWebsite: React.FC = () => {
               className="absolute inset-0 bg-[#FAF3E8]/30 pointer-events-none"
             />
 
-            <div className="relative z-10 p-5 sm:p-8 grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 items-center">
-              {/* קובייה חמה למלל */}
-              <div className="md:col-span-7 bg-[#FFFDF8]/95 rounded-[1.75rem] p-6 sm:p-8 border-2 border-[#D98C45]/35 shadow-md text-right space-y-4">
-                <p className="text-sm sm:text-base font-black text-[#A66E19]">
+            <div className="relative z-10 p-4 sm:p-8 grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-8 items-center">
+              {/* קובייה בגוונים דהויים מלוח המשחק למלל */}
+              <div className="md:col-span-7 bg-gradient-to-br from-[#F7EFE7]/95 via-[#F2E3D7]/95 to-[#E6ECEF]/95 backdrop-blur-xs rounded-[1.5rem] sm:rounded-[1.75rem] p-4 sm:p-8 border-2 border-[#5F77AA]/40 shadow-md text-right space-y-3 sm:space-y-4">
+                <p className="text-xs sm:text-base font-black text-[#3B5B96]">
                   מה נפתח? | ערב היכרות חווייתי
                 </p>
-                <h2 className="font-display text-3xl sm:text-4xl font-black text-[#1F3A2F] tracking-tight leading-snug">
+                <h2 className="font-display text-[24px] sm:text-4xl font-semibold text-[#1F3A2F] tracking-tight leading-[1.2] sm:leading-snug text-balance">
                   רוצה להכיר אותנו קצת יותר מקרוב?
                 </h2>
-                <p className="text-base sm:text-[17px] text-[#2D453B] leading-relaxed">
+                <p className="text-[15px] sm:text-[17px] text-[#2D453B] leading-relaxed">
                   בואי לערב קליל ומהנה סביב משחק השיחות והשיתופים שפיתחנו. הזדמנות לפגוש נשים מעניינות, לצחוק, לשתף ולקבל טעימה קטנה מעולם התוכן של בין לבין.
                 </p>
-                <div className="flex flex-wrap items-center gap-3 pt-1">
+                <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3 pt-1">
                   <button
                     type="button"
                     onClick={() => {
@@ -1537,10 +1672,10 @@ export const MainWebsite: React.FC = () => {
                         .getElementById('contact')
                         ?.scrollIntoView({ behavior: 'smooth' });
                     }}
-                    className={`px-6 py-3 rounded-full font-black text-base text-[#FFFDF9] shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all cursor-pointer ${
+                    className={`w-full sm:w-auto px-5 py-3 sm:px-6 rounded-full font-black text-[15px] sm:text-base text-[#FFFDF9] shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all cursor-pointer text-center ${
                       activeCatalog === 'organization'
                         ? 'bg-[#1F3A2F] hover:bg-[#2D5043]'
-                        : 'bg-[#C56B3E] hover:bg-[#A6532B]'
+                        : 'bg-[#4B6CA6] hover:bg-[#3A578B]'
                     }`}
                   >
                     {activeCatalog === 'private'
@@ -1549,7 +1684,7 @@ export const MainWebsite: React.FC = () => {
                   </button>
                   <Link
                     to="/p/ma-niftach?from=programs"
-                    className="px-5 py-3 rounded-full font-bold text-base text-[#1F3A2F] bg-[#FAF3E8] hover:bg-[#EFE1CC] border-2 border-[#1F3A2F]/25 transition-colors"
+                    className="w-full sm:w-auto text-center px-5 py-3 rounded-full font-bold text-[15px] sm:text-base text-[#1F3A2F] bg-white/80 hover:bg-white border-2 border-[#5F77AA]/35 transition-colors"
                   >
                     לפרטים על המשחק
                   </Link>
@@ -1558,8 +1693,8 @@ export const MainWebsite: React.FC = () => {
 
               {/* מסגרת סרטון קומפקטית — מוטמעת בדף בלבד, ללא הפעלה אוטומטית וללא יציאה מהאתר */}
               <div className="md:col-span-5 flex justify-center">
-                <div className="w-full max-w-[235px] sm:max-w-[250px] rounded-[1.75rem] overflow-hidden border-4 border-[#FAF3E8] shadow-xl bg-[#16201b]">
-                  <div className="relative aspect-[9/16] max-h-[400px] w-full">
+                <div className="w-full max-w-[210px] sm:max-w-[250px] rounded-[1.75rem] overflow-hidden border-4 border-[#FAF3E8] shadow-xl bg-[#16201b]">
+                  <div className="relative aspect-[9/16] max-h-[380px] sm:max-h-[400px] w-full">
                     <video
                       src={`${WHATS_OPENING_VIDEO_URL}#t=0.1`}
                       controls
@@ -1577,10 +1712,10 @@ export const MainWebsite: React.FC = () => {
         {/* 7. גלריית התמונות */}
         <section
           id="gallery"
-          className="pt-12 sm:pt-16 bg-[#FAF5EC] scroll-mt-20"
+          className="pt-10 sm:pt-16 bg-[#FAF5EC] scroll-mt-20"
         >
           <div className="max-w-6xl mx-auto px-4 sm:px-6 text-center">
-            <h2 className="font-display text-4xl sm:text-5xl md:text-[52px] font-black text-[#1F3A2F] tracking-tight">
+            <h2 className="font-display text-[26px] sm:text-5xl md:text-[52px] font-semibold text-[#1F3A2F] tracking-tight leading-[1.18] text-balance">
               רגעים מתוך המרחבים שלנו
             </h2>
           </div>
@@ -1593,28 +1728,28 @@ export const MainWebsite: React.FC = () => {
         {/* 8. נעים להכיר — כרטיס משותף אחד עם מסגרת קשת חמה */}
         <section
           id="team"
-          className="py-10 sm:py-14 px-4 sm:px-6 bg-[#EDE7DA] scroll-mt-20"
+          className="py-8 sm:py-14 px-3.5 sm:px-6 bg-[#EDE7DA] scroll-mt-20"
         >
           <div className="max-w-3xl mx-auto">
             {/* כרטיס היכרות משותף אחד — נקי, אישי וקומפקטי */}
-            <div className="bg-[#FFFDF8] rounded-[2.25rem] p-6 sm:p-9 border-2 border-[#D98C45]/35 shadow-[0_14px_40px_rgba(31,58,47,0.08)] space-y-6 relative overflow-hidden">
-              <div className="text-center space-y-2.5 max-w-2xl mx-auto">
-                <div className="inline-flex items-center justify-center gap-2.5">
+            <div className="bg-[#FFFDF8] rounded-[1.75rem] sm:rounded-[2.25rem] p-4 sm:p-9 border-2 border-[#9E2B25]/35 shadow-[0_14px_40px_rgba(31,58,47,0.08)] space-y-5 sm:space-y-6 relative overflow-hidden">
+              <div className="text-center space-y-2 sm:space-y-2.5 max-w-2xl mx-auto">
+                <div className="inline-flex items-center justify-center gap-2 sm:gap-2.5">
                   <FlyingButterfly
                     size={40}
-                    className="animate-butterfly-glide w-9 sm:w-11 shrink-0"
+                    className="animate-butterfly-glide w-7 sm:w-11 shrink-0"
                   />
-                  <h2 className="font-display text-4xl sm:text-5xl font-black text-[#1F3A2F] tracking-tight">
+                  <h2 className="font-display text-[28px] sm:text-5xl font-semibold text-[#1F3A2F] tracking-tight leading-[1.15]">
                     נעים להכיר
                   </h2>
                 </div>
-                <p className="text-base sm:text-lg text-[#2D453B] leading-relaxed">
+                <p className="text-[15px] sm:text-lg text-[#2D453B] leading-relaxed">
                   אנחנו דלית ואלסי, מייסדות בין לבין. שנים של הובלת קהילות נשים, יכולות משלימות וסקרנות משותפת הן הבסיס לכל מה שאנחנו יוצרות.
                 </p>
               </div>
 
               {/* התמונה המשותפת בתוך קשת חמה ללא חיתוך פנים (דלית מימין, אלסי משמאל) */}
-              <div className="max-w-[280px] sm:max-w-[330px] mx-auto rounded-t-[165px] rounded-b-3xl overflow-hidden shadow-lg border-4 border-[#D98C45]/75 bg-[#FAF3E8]">
+              <div className="max-w-[240px] sm:max-w-[330px] mx-auto rounded-t-[165px] rounded-b-3xl overflow-hidden shadow-lg border-4 border-[#9E2B25]/75 bg-[#FAF3E8]">
                 <img
                   src={JOINT_FOUNDERS_PHOTO_URL}
                   alt="דלית כורה ואלסי זיסלמן - בין לבין"
@@ -1628,17 +1763,17 @@ export const MainWebsite: React.FC = () => {
               </div>
 
               {/* שני טורים קצרים בהתאם למיקומן בתמונה המשותפת: דלית בימין, אלסי בשמאל */}
-              <div className="grid grid-cols-2 gap-4 sm:gap-8 pt-5 border-t border-[#E6D7C1] text-right">
+              <div className="grid grid-cols-2 gap-3 sm:gap-8 pt-4 sm:pt-5 border-t border-[#E6D7C1] text-right">
                 {/* טור ימין — דלית כורה */}
-                <div className="flex flex-col justify-between gap-4 pl-2 sm:pl-5 border-l border-[#E6D7C1]">
-                  <div className="space-y-1.5">
-                    <h3 className="font-display text-xl sm:text-2xl font-black text-[#1F3A2F] leading-tight">
+                <div className="flex flex-col justify-between gap-3 sm:gap-4 pl-2.5 sm:pl-5 border-l border-[#E6D7C1]">
+                  <div className="space-y-1 sm:space-y-1.5">
+                    <h3 className="font-display text-lg sm:text-2xl font-medium text-[#1F3A2F] leading-tight">
                       דלית כורה
                     </h3>
-                    <p className="text-sm font-bold text-[#387F58] leading-snug">
+                    <p className="text-xs sm:text-sm font-bold text-[#387F58] leading-snug">
                       פיתוח תוכן, קהילות והפקת חוויות
                     </p>
-                    <p className="text-base text-[#2D453B] leading-relaxed pt-0.5">
+                    <p className="text-[13px] sm:text-base text-[#2D453B] leading-snug sm:leading-relaxed pt-0.5">
                       מחברת בין רעיונות ואנשים והופכת מחשבות לתוכניות ולחוויות.
                     </p>
                   </div>
@@ -1646,24 +1781,24 @@ export const MainWebsite: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => openWaPicker('dalit')}
-                      className="inline-flex items-center gap-1.5 px-4 sm:px-5 py-2.5 rounded-full bg-[#1F3A2F] hover:bg-[#387F58] text-[#FFFDF9] font-bold text-sm shadow-sm transition-all cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3 sm:px-5 py-2 sm:py-2.5 rounded-full bg-[#1F3A2F] hover:bg-[#387F58] text-[#FFFDF9] font-bold text-[12px] sm:text-sm shadow-sm transition-all cursor-pointer whitespace-nowrap"
                     >
-                      <WhatsAppIcon className="w-4 h-4 fill-current shrink-0" />
+                      <WhatsAppIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-current shrink-0" />
                       <span>שיחה עם דלית</span>
                     </button>
                   </div>
                 </div>
 
                 {/* טור שמאל — אלסי זיסלמן */}
-                <div className="flex flex-col justify-between gap-4">
-                  <div className="space-y-1.5">
-                    <h3 className="font-display text-xl sm:text-2xl font-black text-[#1F3A2F] leading-tight">
+                <div className="flex flex-col justify-between gap-3 sm:gap-4">
+                  <div className="space-y-1 sm:space-y-1.5">
+                    <h3 className="font-display text-lg sm:text-2xl font-medium text-[#1F3A2F] leading-tight">
                       אלסי זיסלמן
                     </h3>
-                    <p className="text-sm font-bold text-[#C56B3E] leading-snug">
+                    <p className="text-xs sm:text-sm font-bold text-[#C56B3E] leading-snug">
                       הנחיה, הרצאות וליווי תהליכים
                     </p>
-                    <p className="text-base text-[#2D453B] leading-relaxed pt-0.5">
+                    <p className="text-[13px] sm:text-base text-[#2D453B] leading-snug sm:leading-relaxed pt-0.5">
                       מנחה, מרצה וטריינרית NLP, משלבת כלים מעשיים וזוויות מבט חדשות.
                     </p>
                   </div>
@@ -1671,9 +1806,9 @@ export const MainWebsite: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => openWaPicker('elsie')}
-                      className="inline-flex items-center gap-1.5 px-4 sm:px-5 py-2.5 rounded-full bg-[#C56B3E] hover:bg-[#A6532B] text-[#FFFDF9] font-bold text-sm shadow-sm transition-all cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3 sm:px-5 py-2 sm:py-2.5 rounded-full bg-[#C56B3E] hover:bg-[#A6532B] text-[#FFFDF9] font-bold text-[12px] sm:text-sm shadow-sm transition-all cursor-pointer whitespace-nowrap"
                     >
-                      <WhatsAppIcon className="w-4 h-4 fill-current shrink-0" />
+                      <WhatsAppIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-current shrink-0" />
                       <span>שיחה עם אלסי</span>
                     </button>
                   </div>
@@ -1689,7 +1824,7 @@ export const MainWebsite: React.FC = () => {
         {/* 9. גלריית ההמלצות — רצועה עשירה בירוק עמוק עם כרטיס קרם חם */}
         <section
           id="testimonials"
-          className="py-12 sm:py-16 px-4 sm:px-6 bg-[#233E32] text-[#FAF3E8] relative overflow-hidden scroll-mt-20"
+          className="py-10 sm:py-16 px-3.5 sm:px-6 bg-[#233E32] text-[#FAF3E8] relative overflow-hidden scroll-mt-20"
         >
           <FlyingButterfly
             size={64}
@@ -1698,12 +1833,12 @@ export const MainWebsite: React.FC = () => {
           />
 
           <div className="max-w-4xl mx-auto relative z-10">
-            <div className="flex items-center justify-center gap-3 mb-8 sm:mb-10">
+            <div className="flex items-center justify-center gap-2 sm:gap-3 mb-6 sm:mb-10">
               <FlyingButterfly
                 size={46}
-                className="animate-butterfly-glide w-10 sm:w-12 shrink-0"
+                className="animate-butterfly-glide w-7 sm:w-12 shrink-0"
               />
-              <h2 className="font-display text-4xl sm:text-5xl md:text-[54px] font-black text-[#FAF3E6] tracking-tight text-center">
+              <h2 className="font-display text-[26px] sm:text-5xl md:text-[54px] font-semibold text-[#FAF3E6] tracking-tight text-center leading-[1.18] text-balance">
                 משתתפות ממליצות מהלב
               </h2>
             </div>
@@ -1726,18 +1861,18 @@ export const MainWebsite: React.FC = () => {
                     onTouchMove={handleTestTouchMove}
                     onTouchEnd={handleTestTouchEnd}
                     style={{ touchAction: 'pan-y' }}
-                    className="bg-[#FAF3E8] rounded-[2rem] p-6 sm:p-9 border-2 border-[#F0BD68]/55 shadow-[0_18px_48px_rgba(0,0,0,0.28)] text-right relative flex flex-col justify-between min-h-[250px] sm:min-h-[270px] select-none"
+                    className="bg-[#FAF3E8] rounded-[1.65rem] sm:rounded-[2rem] p-4 sm:p-9 border-2 border-[#F0BD68]/55 shadow-[0_18px_48px_rgba(0,0,0,0.28)] text-right relative flex flex-col justify-between min-h-[220px] sm:min-h-[270px] select-none"
                   >
-                    <div className="flex items-center justify-between gap-2 mb-5 pb-3.5 border-b border-[#E3D3BC]">
-                      <div className="flex items-center gap-2.5 flex-wrap">
+                    <div className="flex items-center justify-between gap-2 mb-4 sm:mb-5 pb-3 sm:pb-3.5 border-b border-[#E3D3BC]">
+                      <div className="flex items-center gap-2 sm:gap-2.5 flex-wrap">
                         <span
-                          className={`text-sm font-black px-3.5 py-1 rounded-full border ${currentT.programColor}`}
+                          className={`text-xs sm:text-sm font-black px-2.5 sm:px-3.5 py-1 rounded-full border ${currentT.programColor}`}
                         >
                           {currentT.program}
                         </span>
                         <div className="flex items-center gap-0.5 text-[#D98C45]">
                           {[...Array(5)].map((_, idx) => (
-                            <Star key={idx} className="w-4 h-4 fill-current" />
+                            <Star key={idx} className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-current" />
                           ))}
                         </div>
                       </div>
@@ -1746,20 +1881,20 @@ export const MainWebsite: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => setActiveTestimonialIdx(prevTIdx)}
-                          className="p-2 rounded-full bg-[#EFE3D0] hover:bg-[#C56B3E] text-[#1F3A2F] hover:text-white transition-colors cursor-pointer"
+                          className="p-1.5 sm:p-2 rounded-full bg-[#EFE3D0] hover:bg-[#C56B3E] text-[#1F3A2F] hover:text-white transition-colors cursor-pointer"
                           title="המלצה קודמת"
                           aria-label="המלצה קודמת"
                         >
                           <ChevronRight className="w-4 h-4" />
                         </button>
-                        <span className="text-sm font-black text-[#4A5A4E] px-1.5">
+                        <span className="text-xs sm:text-sm font-black text-[#4A5A4E] px-1 sm:px-1.5">
                           {activeTestimonialIdx + 1}/
                           {WEBSITE_TESTIMONIALS.length}
                         </span>
                         <button
                           type="button"
                           onClick={() => setActiveTestimonialIdx(nextTIdx)}
-                          className="p-2 rounded-full bg-[#EFE3D0] hover:bg-[#C56B3E] text-[#1F3A2F] hover:text-white transition-colors cursor-pointer"
+                          className="p-1.5 sm:p-2 rounded-full bg-[#EFE3D0] hover:bg-[#C56B3E] text-[#1F3A2F] hover:text-white transition-colors cursor-pointer"
                           title="המלצה הבאה"
                           aria-label="המלצה הבאה"
                         >
@@ -1768,21 +1903,21 @@ export const MainWebsite: React.FC = () => {
                       </div>
                     </div>
 
-                    <div className="mb-6 space-y-2.5">
-                      <Quote className="w-7 h-7 text-[#C56B3E]/55 rotate-180" />
-                      <p className="font-display text-xl sm:text-2xl text-[#1F3A2F] leading-relaxed font-medium">
+                    <div className="mb-5 sm:mb-6 space-y-2 sm:space-y-2.5">
+                      <Quote className="w-6 h-6 sm:w-7 sm:h-7 text-[#9E2B25]/55 rotate-180" />
+                      <p className="font-display text-[17px] sm:text-2xl text-[#1F3A2F] leading-relaxed font-medium">
                         &quot;{currentT.quote}&quot;
                       </p>
                     </div>
 
-                    <div className="pt-3.5 border-t border-[#E3D3BC] flex items-center justify-end">
-                      <span className="text-lg sm:text-xl font-black text-[#C56B3E]">
+                    <div className="pt-3 sm:pt-3.5 border-t border-[#E3D3BC] flex items-center justify-end">
+                      <span className="text-base sm:text-xl font-black text-[#9E2B25]">
                         {currentT.author}
                       </span>
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-center gap-2.5 mt-6">
+                  <div className="flex items-center justify-center gap-2.5 mt-5 sm:mt-6">
                     {WEBSITE_TESTIMONIALS.map((_, dotIdx) => (
                       <button
                         key={dotIdx}
@@ -1810,27 +1945,27 @@ export const MainWebsite: React.FC = () => {
         {/* 10. יצירת קשר */}
         <section
           id="contact"
-          className="py-12 sm:py-16 px-4 sm:px-6 bg-[#FAF3E8] relative scroll-mt-20"
+          className="py-10 sm:py-16 px-3.5 sm:px-6 bg-[#FAF3E8] relative scroll-mt-20"
         >
-          <div className="max-w-3xl mx-auto bg-[#FFFDF8] rounded-[2.25rem] p-6 sm:p-10 border-2 border-[#D98C45]/40 shadow-[0_14px_40px_rgba(197,107,62,0.10)] text-right space-y-6">
-            <h2 className="font-display text-4xl sm:text-5xl md:text-[54px] font-black text-[#1F3A2F] tracking-tight text-center">
+          <div className="max-w-3xl mx-auto bg-[#FFFDF8] rounded-[1.75rem] sm:rounded-[2.25rem] p-5 sm:p-10 border-2 border-[#9E2B25]/40 shadow-[0_14px_40px_rgba(158,43,37,0.10)] text-right space-y-5 sm:space-y-6">
+            <h2 className="font-display text-[26px] sm:text-5xl md:text-[54px] font-semibold text-[#1F3A2F] tracking-tight text-center leading-[1.18] text-balance">
               אז איפה נפגשות?
             </h2>
 
-            <div className="grid grid-cols-2 gap-2 p-1.5 bg-[#F2E6D4] rounded-full border border-[#DFC9AA] max-w-lg mx-auto">
+            <div className="grid grid-cols-2 gap-1.5 sm:gap-2 p-1 sm:p-1.5 bg-[#F2E6D4] rounded-full border border-[#DFC9AA] max-w-lg mx-auto">
               <button
                 type="button"
                 onClick={() => {
                   setAudienceType('private');
                   setErrorMessage(null);
                 }}
-                className={`py-3 px-3 sm:px-4 rounded-full font-black text-sm transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+                className={`py-2.5 px-2 sm:py-3 sm:px-4 rounded-full font-black text-[12px] sm:text-sm leading-tight text-center transition-all flex items-center justify-center gap-1 sm:gap-1.5 cursor-pointer ${
                   audienceType === 'private'
                     ? 'bg-[#C56B3E] text-[#FFFDF9] shadow-sm'
                     : 'text-[#1F3A2F] hover:text-[#C56B3E]'
                 }`}
               >
-                <User className="w-4 h-4 shrink-0" />
+                <User className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
                 <span>אני מתעניינת לעצמי</span>
               </button>
 
@@ -1840,34 +1975,34 @@ export const MainWebsite: React.FC = () => {
                   setAudienceType('organization');
                   setErrorMessage(null);
                 }}
-                className={`py-3 px-3 sm:px-4 rounded-full font-black text-sm transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+                className={`py-2.5 px-2 sm:py-3 sm:px-4 rounded-full font-black text-[12px] sm:text-sm leading-tight text-center transition-all flex items-center justify-center gap-1 sm:gap-1.5 cursor-pointer ${
                   audienceType === 'organization'
                     ? 'bg-[#1F3A2F] text-[#FFFDF9] shadow-sm'
                     : 'text-[#1F3A2F] hover:bg-white/60'
                 }`}
               >
-                <Building2 className="w-4 h-4 shrink-0" />
+                <Building2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
                 <span>אני פונה מטעם קהילה או ארגון</span>
               </button>
             </div>
 
             {audienceType === 'private' ? (
-              <div className="bg-[#FAF3E8] p-4 sm:p-5 rounded-2xl border border-[#D98C45]/35 text-center">
-                <p className="text-base sm:text-lg font-bold text-[#1F3A2F] leading-relaxed">
+              <div className="bg-[#FAF3E8] p-3.5 sm:p-5 rounded-2xl border border-[#9E2B25]/35 text-center">
+                <p className="text-[15px] sm:text-lg font-bold text-[#1F3A2F] leading-relaxed">
                   מצאת משהו שמעניין אותך? נשמח להכיר ולספר לך עוד.
                 </p>
               </div>
             ) : (
-              <div className="bg-[#EDE7DA] p-4 sm:p-5 rounded-2xl border border-[#1F3A2F]/20 text-center">
-                <p className="text-base sm:text-lg font-bold text-[#1F3A2F] leading-relaxed">
+              <div className="bg-[#EDE7DA] p-3.5 sm:p-5 rounded-2xl border border-[#1F3A2F]/20 text-center">
+                <p className="text-[15px] sm:text-lg font-bold text-[#1F3A2F] leading-relaxed">
                   ספרי לנו על הקבוצה, הנושאים שתרצו לקדם והפעילות שאת מחפשת. נחשוב יחד מה יכול להתאים.
                 </p>
               </div>
             )}
 
             {isSubmitted ? (
-              <div className="bg-[#FDF1E8] border-2 border-[#C56B3E]/45 rounded-2xl p-8 text-center space-y-3">
-                <h3 className="font-display text-3xl font-black text-[#1F3A2F]">
+              <div className="bg-[#FDF1E8] border-2 border-[#9E2B25]/45 rounded-2xl p-8 text-center space-y-3">
+                <h3 className="font-display text-3xl font-semibold text-[#1F3A2F]">
                   תודה רבה, הפרטים נשלחו בהצלחה!
                 </h3>
                 <p className="text-base text-[#2D453B]">
@@ -1876,7 +2011,7 @@ export const MainWebsite: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setIsSubmitted(false)}
-                  className="text-sm font-bold text-[#C56B3E] underline cursor-pointer pt-2"
+                  className="text-sm font-bold text-[#9E2B25] underline cursor-pointer pt-2"
                 >
                   שליחת פנייה נוספת
                 </button>
@@ -1903,7 +2038,7 @@ export const MainWebsite: React.FC = () => {
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
                     placeholder="השם שלך"
-                    className="w-full px-4 py-3.5 rounded-2xl border border-[#D8C5AC] focus:border-[#C56B3E] focus:ring-1 focus:ring-[#C56B3E] bg-[#FAF5EC] text-base outline-none text-right transition-colors"
+                    className="w-full px-4 py-3.5 rounded-2xl border border-[#D8C5AC] focus:border-[#9E2B25] focus:ring-1 focus:ring-[#9E2B25] bg-[#FAF5EC] text-base outline-none text-right transition-colors"
                   />
                 </div>
 
@@ -1962,7 +2097,7 @@ export const MainWebsite: React.FC = () => {
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       placeholder="050-0000000"
-                      className="w-full px-4 py-3.5 rounded-2xl border border-[#D8C5AC] focus:border-[#C56B3E] focus:ring-1 focus:ring-[#C56B3E] bg-[#FAF5EC] text-base outline-none text-right transition-colors"
+                      className="w-full px-4 py-3.5 rounded-2xl border border-[#D8C5AC] focus:border-[#9E2B25] focus:ring-1 focus:ring-[#9E2B25] bg-[#FAF5EC] text-base outline-none text-right transition-colors"
                     />
                   </div>
 
@@ -1980,7 +2115,7 @@ export const MainWebsite: React.FC = () => {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="your@email.com"
-                      className="w-full px-4 py-3.5 rounded-2xl border border-[#D8C5AC] focus:border-[#C56B3E] focus:ring-1 focus:ring-[#C56B3E] bg-[#FAF5EC] text-base outline-none text-right transition-colors"
+                      className="w-full px-4 py-3.5 rounded-2xl border border-[#D8C5AC] focus:border-[#9E2B25] focus:ring-1 focus:ring-[#9E2B25] bg-[#FAF5EC] text-base outline-none text-right transition-colors"
                     />
                   </div>
                 </div>
@@ -1999,10 +2134,10 @@ export const MainWebsite: React.FC = () => {
                             setPrivateProgram(option);
                             setErrorMessage(null);
                           }}
-                          className={`py-2.5 px-3.5 rounded-full text-sm font-bold border transition-all text-center cursor-pointer ${
+                          className={`py-2 px-2.5 sm:py-2.5 sm:px-3.5 rounded-full text-[13px] sm:text-sm font-bold border transition-all text-center cursor-pointer ${
                             privateProgram === option
                               ? 'bg-[#C56B3E] text-[#FFFDF9] border-[#C56B3E] shadow-xs'
-                              : 'bg-[#FAF5EC] text-[#2D453B] border-[#DFCBB0] hover:border-[#C56B3E]'
+                              : 'bg-[#FAF5EC] text-[#2D453B] border-[#DFCBB0] hover:border-[#9E2B25]'
                           }`}
                         >
                           {option}
@@ -2015,7 +2150,7 @@ export const MainWebsite: React.FC = () => {
                     <label className="block text-base font-bold text-[#1F3A2F]">
                       מה מעניין אתכן? *
                     </label>
-                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-2.5">
                       {ORG_PROGRAM_OPTIONS.map((option) => (
                         <button
                           key={option}
@@ -2024,7 +2159,7 @@ export const MainWebsite: React.FC = () => {
                             setOrgInterest(option);
                             setErrorMessage(null);
                           }}
-                          className={`py-2.5 px-3.5 rounded-full text-sm font-bold border transition-all text-right cursor-pointer flex items-center justify-between gap-1 ${
+                          className={`py-2 px-2.5 sm:py-2.5 sm:px-3.5 rounded-full text-[13px] sm:text-sm font-bold border transition-all text-right cursor-pointer flex items-center justify-between gap-1 ${
                             orgInterest === option
                               ? 'bg-[#1F3A2F] text-[#FFFDF9] border-[#1F3A2F] shadow-xs'
                               : 'bg-[#FAF5EC] text-[#2D453B] border-[#DFCBB0] hover:border-[#1F3A2F]'
@@ -2059,7 +2194,7 @@ export const MainWebsite: React.FC = () => {
                         ? 'נשמח לשמוע מה מביא אותך אלינו...'
                         : 'ספרי לנו על הקבוצה, הצרכים, מסגרת הזמן או המטרות...'
                     }
-                    className="w-full px-4 py-3.5 rounded-2xl border border-[#D8C5AC] focus:border-[#C56B3E] focus:ring-1 focus:ring-[#C56B3E] bg-[#FAF5EC] text-base outline-none text-right transition-colors"
+                    className="w-full px-4 py-3.5 rounded-2xl border border-[#D8C5AC] focus:border-[#9E2B25] focus:ring-1 focus:ring-[#9E2B25] bg-[#FAF5EC] text-base outline-none text-right transition-colors"
                   />
                 </div>
 
@@ -2067,7 +2202,7 @@ export const MainWebsite: React.FC = () => {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className={`w-full py-4 px-6 text-[#FFFDF9] font-black text-lg rounded-full shadow-md hover:shadow-xl hover:-translate-y-0.5 transition-all cursor-pointer disabled:opacity-50 ${
+                    className={`w-full py-3.5 sm:py-4 px-6 text-[#FFFDF9] font-black text-base sm:text-lg rounded-full shadow-md hover:shadow-xl hover:-translate-y-0.5 transition-all cursor-pointer disabled:opacity-50 ${
                       audienceType === 'private'
                         ? 'bg-[#C56B3E] hover:bg-[#A6532B]'
                         : 'bg-[#1F3A2F] hover:bg-[#2D5043]'
@@ -2121,10 +2256,10 @@ export const MainWebsite: React.FC = () => {
 
       {/* 11. תחתית האתר */}
       <footer className="bg-[#1F3A2F] text-[#EAE2D3] py-10 pb-24 lg:pb-12 px-4 text-center text-sm space-y-3.5">
-        <p className="font-display font-black text-2xl text-[#FAF3E6]">
+        <p className="font-display font-semibold text-2xl text-[#FAF3E6]">
           בין לבין | מרחבים לנשים
         </p>
-        <p className="font-display text-lg font-bold text-[#F0BD68]">
+        <p className="font-display text-lg font-medium text-[#F0BD68]">
           מפגש. תוכן. חוויה.
         </p>
         <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
@@ -2176,70 +2311,70 @@ export const MainWebsite: React.FC = () => {
       {/* סרגל ניווט תחתון בנייד — בגוון קרם חם תואם */}
       <nav
         aria-label="סרגל ניווט תחתון מהיר"
-        className="lg:hidden fixed bottom-0 left-0 right-0 z-50 bg-[#FAF3E8]/95 backdrop-blur-md border-t border-[#DFCCB0] py-1.5 px-1.5 shadow-xl flex items-center justify-around text-center"
+        className="lg:hidden fixed bottom-0 left-0 right-0 z-50 bg-[#FAF3E8]/95 backdrop-blur-md border-t border-[#DFCCB0] py-1.5 px-1 shadow-xl flex items-center justify-around text-center"
       >
         <button
           type="button"
           onClick={() => scrollToSection('programs')}
-          className="flex flex-col items-center gap-0.5 text-[#1F3A2F] hover:text-[#C56B3E] py-1 px-1.5 rounded-xl transition-colors cursor-pointer"
+          className="flex flex-col items-center gap-0.5 text-[#1F3A2F] hover:text-[#C56B3E] py-1 px-1 rounded-xl transition-colors cursor-pointer"
         >
           <Sparkles className="w-4 h-4 text-[#C56B3E]" />
-          <span className="text-[11px] font-black">המרחבים</span>
+          <span className="text-[10px] font-black leading-tight whitespace-nowrap">המרחבים</span>
         </button>
 
         <button
           type="button"
           onClick={() => scrollToSection('organizations')}
-          className="flex flex-col items-center gap-0.5 text-[#1F3A2F] hover:text-[#C56B3E] py-1 px-1.5 rounded-xl transition-colors cursor-pointer"
+          className="flex flex-col items-center gap-0.5 text-[#1F3A2F] hover:text-[#C56B3E] py-1 px-1 rounded-xl transition-colors cursor-pointer"
         >
           <Building2 className="w-4 h-4 text-[#1F3A2F]" />
-          <span className="text-[11px] font-black">ארגונים</span>
+          <span className="text-[10px] font-black leading-tight whitespace-nowrap">ארגונים</span>
         </button>
 
         <button
           type="button"
           onClick={() => scrollToSection('team')}
-          className="flex flex-col items-center gap-0.5 text-[#1F3A2F] hover:text-[#C56B3E] py-1 px-1.5 rounded-xl transition-colors cursor-pointer"
+          className="flex flex-col items-center gap-0.5 text-[#1F3A2F] hover:text-[#C56B3E] py-1 px-1 rounded-xl transition-colors cursor-pointer"
         >
           <Users className="w-4 h-4 text-[#1F3A2F]" />
-          <span className="text-[11px] font-black">הצוות</span>
+          <span className="text-[10px] font-black leading-tight whitespace-nowrap">הצוות</span>
         </button>
 
         <button
           type="button"
           onClick={() => scrollToSection('gallery')}
-          className="flex flex-col items-center gap-0.5 text-[#1F3A2F] hover:text-[#C56B3E] py-1 px-1.5 rounded-xl transition-colors cursor-pointer"
+          className="flex flex-col items-center gap-0.5 text-[#1F3A2F] hover:text-[#C56B3E] py-1 px-1 rounded-xl transition-colors cursor-pointer"
         >
           <Flower2 className="w-4 h-4 text-[#1F3A2F]" />
-          <span className="text-[11px] font-black">רגעים</span>
+          <span className="text-[10px] font-black leading-tight whitespace-nowrap">רגעים</span>
         </button>
 
         <button
           type="button"
           onClick={() => scrollToSection('testimonials')}
-          className="flex flex-col items-center gap-0.5 text-[#1F3A2F] hover:text-[#C56B3E] py-1 px-1.5 rounded-xl transition-colors cursor-pointer"
+          className="flex flex-col items-center gap-0.5 text-[#1F3A2F] hover:text-[#C56B3E] py-1 px-1 rounded-xl transition-colors cursor-pointer"
         >
           <Quote className="w-4 h-4 text-[#1F3A2F]" />
-          <span className="text-[11px] font-black">המלצות</span>
+          <span className="text-[10px] font-black leading-tight whitespace-nowrap">המלצות</span>
         </button>
 
         <button
           type="button"
           onClick={() => scrollToSection('contact')}
-          className="flex flex-col items-center gap-0.5 text-[#1F3A2F] hover:text-[#C56B3E] py-1 px-1.5 rounded-xl transition-colors cursor-pointer"
+          className="flex flex-col items-center gap-0.5 text-[#1F3A2F] hover:text-[#C56B3E] py-1 px-1 rounded-xl transition-colors cursor-pointer"
         >
           <Send className="w-4 h-4 text-[#1F3A2F]" />
-          <span className="text-[11px] font-black">קשר</span>
+          <span className="text-[10px] font-black leading-tight whitespace-nowrap">קשר</span>
         </button>
 
         <button
           type="button"
           onClick={() => openWaPicker('any')}
-          className="flex flex-col items-center gap-0.5 bg-[#25D366] text-white py-1 px-2.5 rounded-full shadow-xs transition-transform active:scale-95 cursor-pointer"
+          className="flex flex-col items-center gap-0.5 bg-[#25D366] text-white py-1 px-2 rounded-full shadow-xs transition-transform active:scale-95 cursor-pointer"
           title="וואטסאפ"
         >
           <WhatsAppIcon className="w-4 h-4 fill-white" />
-          <span className="text-[11px] font-black">וואטסאפ</span>
+          <span className="text-[10px] font-black leading-tight whitespace-nowrap">וואטסאפ</span>
         </button>
       </nav>
 

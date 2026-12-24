@@ -24,10 +24,10 @@ interface BrandGallerySliderProps {
 }
 
 const EDITORIAL_FRAME_STYLES = [
-  'h-64 sm:h-80 md:h-[22rem] rounded-t-[130px] rounded-b-3xl border-4 border-[#C56B3E]/75',
-  'h-56 sm:h-72 md:h-[19rem] rounded-[2rem] border-4 border-[#D98C45]/75',
-  'h-72 sm:h-[21rem] md:h-[23rem] rounded-t-[140px] rounded-b-3xl border-4 border-[#2D5043]/65',
-  'h-60 sm:h-76 md:h-[20rem] rounded-[2rem] border-4 border-[#B23A5F]/65',
+  'h-52 sm:h-80 md:h-[22rem] rounded-t-[110px] sm:rounded-t-[130px] rounded-b-3xl border-4 border-[#9E2B25]/75',
+  'h-48 sm:h-72 md:h-[19rem] rounded-[1.75rem] sm:rounded-[2rem] border-4 border-[#9E2B25]/60',
+  'h-56 sm:h-[21rem] md:h-[23rem] rounded-t-[120px] sm:rounded-t-[140px] rounded-b-3xl border-4 border-[#2D5043]/65',
+  'h-[12.5rem] sm:h-[19rem] md:h-[20rem] rounded-[1.75rem] sm:rounded-[2rem] border-4 border-[#B23A5F]/65',
 ];
 
 export const BrandGallerySlider: React.FC<BrandGallerySliderProps> = ({
@@ -105,7 +105,7 @@ export const BrandGallerySlider: React.FC<BrandGallerySliderProps> = ({
         <div
           className={
             isEditorial
-              ? 'relative bg-[#FFFDF8]/90 backdrop-blur-xs rounded-[2rem] border-2 border-[#D98C45]/40 p-4 sm:p-6 shadow-[0_14px_40px_rgba(197,107,62,0.10)]'
+              ? 'relative bg-[#FFFDF8]/90 backdrop-blur-xs rounded-[1.75rem] sm:rounded-[2rem] border-2 border-[#9E2B25]/35 p-3 sm:p-6 shadow-[0_14px_40px_rgba(158,43,37,0.10)]'
               : 'relative bg-white/70 backdrop-blur-xs rounded-3xl border-2 border-brand-orange/25 p-3 sm:p-5 shadow-[0_10px_30px_rgba(203,119,69,0.08)]'
           }
         >
@@ -116,11 +116,11 @@ export const BrandGallerySlider: React.FC<BrandGallerySliderProps> = ({
             aria-label="גלול ימינה"
             className={
               isEditorial
-                ? 'absolute right-2.5 sm:right-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#FAF3E8] hover:bg-[#C56B3E] text-[#1F3A2F] hover:text-white shadow-lg border-2 border-[#D98C45]/50 flex items-center justify-center transition-all duration-200 active:scale-95 cursor-pointer'
-                : 'absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white/95 hover:bg-brand-orange text-gray-800 hover:text-white shadow-lg border border-brand-orange/30 flex items-center justify-center transition-all duration-200 active:scale-95 cursor-pointer backdrop-blur-xs'
+                ? 'absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-12 sm:h-12 rounded-full bg-[#FAF3E8] hover:bg-[#C56B3E] text-[#1F3A2F] hover:text-white shadow-lg border-2 border-[#9E2B25]/45 flex items-center justify-center transition-all duration-200 active:scale-95 cursor-pointer'
+                : 'absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/95 hover:bg-brand-orange text-gray-800 hover:text-white shadow-lg border border-brand-orange/30 flex items-center justify-center transition-all duration-200 active:scale-95 cursor-pointer backdrop-blur-xs'
             }
           >
-            <ChevronRight className="w-6 h-6 sm:w-7 sm:h-7" />
+            <ChevronRight className="w-5 h-5 sm:w-7 sm:h-7" />
           </button>
 
           <button
@@ -129,11 +129,11 @@ export const BrandGallerySlider: React.FC<BrandGallerySliderProps> = ({
             aria-label="גלול שמאלה"
             className={
               isEditorial
-                ? 'absolute left-2.5 sm:left-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#FAF3E8] hover:bg-[#C56B3E] text-[#1F3A2F] hover:text-white shadow-lg border-2 border-[#D98C45]/50 flex items-center justify-center transition-all duration-200 active:scale-95 cursor-pointer'
-                : 'absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white/95 hover:bg-brand-orange text-gray-800 hover:text-white shadow-lg border border-brand-orange/30 flex items-center justify-center transition-all duration-200 active:scale-95 cursor-pointer backdrop-blur-xs'
+                ? 'absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-12 sm:h-12 rounded-full bg-[#FAF3E8] hover:bg-[#C56B3E] text-[#1F3A2F] hover:text-white shadow-lg border-2 border-[#9E2B25]/45 flex items-center justify-center transition-all duration-200 active:scale-95 cursor-pointer'
+                : 'absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/95 hover:bg-brand-orange text-gray-800 hover:text-white shadow-lg border border-brand-orange/30 flex items-center justify-center transition-all duration-200 active:scale-95 cursor-pointer backdrop-blur-xs'
             }
           >
-            <ChevronLeft className="w-6 h-6 sm:w-7 sm:h-7" />
+            <ChevronLeft className="w-5 h-5 sm:w-7 sm:h-7" />
           </button>
 
           {/* Continuous Filmstrip / Horizontal scroll track inside one single screen/frame */}
@@ -143,7 +143,7 @@ export const BrandGallerySlider: React.FC<BrandGallerySliderProps> = ({
             onMouseMove={handleMouseMove}
             onMouseUp={handleMouseUp}
             onMouseLeave={handleMouseUp}
-            className={`flex ${isEditorial ? 'items-end gap-4 sm:gap-5 py-3 px-6 sm:px-14' : 'items-center gap-3 sm:gap-4 py-2 px-6 sm:px-12'} overflow-x-auto scroll-smooth select-none cursor-grab active:cursor-grabbing no-scrollbar ${
+            className={`flex ${isEditorial ? 'items-end gap-3.5 sm:gap-5 py-2.5 sm:py-3 px-10 sm:px-14' : 'items-center gap-3 sm:gap-4 py-2 px-6 sm:px-12'} overflow-x-auto scroll-smooth select-none cursor-grab active:cursor-grabbing no-scrollbar ${
               isDragging ? 'scroll-auto' : ''
             }`}
             style={{

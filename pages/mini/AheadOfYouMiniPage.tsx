@@ -630,7 +630,7 @@ export const AheadOfYouMiniPage: React.FC<{ embedded?: boolean; id?: string }> =
                 }}
               />
             </div>
-            <span className="text-xl sm:text-2xl font-bold tracking-tight text-[#982D49] font-display whitespace-nowrap">
+            <span className="text-xl sm:text-2xl font-semibold tracking-tight text-[#982D49] font-display whitespace-nowrap">
               עוֹד לְפָנַיִךְ
             </span>
           </button>
@@ -761,14 +761,14 @@ export const AheadOfYouMiniPage: React.FC<{ embedded?: boolean; id?: string }> =
                     </span>{' '}
                     מבית בין לבין
                   </p>
-                  <h1 className="text-4xl sm:text-5xl md:text-6xl font-black text-[#982D49] font-display leading-[1.05] tracking-tight">
+                  <h1 className="text-4xl sm:text-5xl md:text-6xl font-semibold text-[#982D49] font-display leading-[1.05] tracking-tight">
                     עוֹד לְפָנַיִךְ
                   </h1>
                 </div>
 
                 {/* Rhythmic Three-Part Headline */}
                 <div className="space-y-3.5 text-center lg:text-right">
-                  <h2 className="text-xl sm:text-2xl md:text-[26px] font-black font-display leading-snug text-balance">
+                  <h2 className="text-xl sm:text-2xl md:text-[26px] font-medium font-display leading-snug text-balance">
                     <span className="inline-block text-[#2C2422]">נשים שעוד לא הכרת.</span>{' '}
                     <span className="inline-block text-[#476653]">רעיונות שעוד לא בחנת.</span>{' '}
                     <span className="inline-block text-[#982D49]">
@@ -846,7 +846,7 @@ export const AheadOfYouMiniPage: React.FC<{ embedded?: boolean; id?: string }> =
         >
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center max-w-3xl mx-auto mb-7 sm:mb-9 space-y-3.5">
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#982D49] font-display leading-tight text-balance">
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-semibold text-[#982D49] font-display leading-tight text-balance">
                 מה מחכה לך במפגשים?
               </h2>
               <p className="text-base sm:text-lg font-medium text-[#2C2422]/90 leading-relaxed">
@@ -898,7 +898,7 @@ export const AheadOfYouMiniPage: React.FC<{ embedded?: boolean; id?: string }> =
                   {/* Session Title & Short Description */}
                   <div className="space-y-4 text-right my-auto">
                     <h3
-                      className={`text-2xl sm:text-3xl font-bold font-display leading-snug ${currentSessionTheme.titleText}`}
+                      className={`text-2xl sm:text-3xl font-medium font-display leading-snug ${currentSessionTheme.titleText}`}
                     >
                       {currentSession.title}
                     </h3>
@@ -959,7 +959,7 @@ export const AheadOfYouMiniPage: React.FC<{ embedded?: boolean; id?: string }> =
 
                 {/* Short Shared Narrative Text */}
                 <div className="lg:col-span-7 text-right space-y-4">
-                  <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#982D49] font-display leading-tight">
+                  <h2 className="text-2xl sm:text-3xl md:text-4xl font-semibold text-[#982D49] font-display leading-tight">
                     נעים להכיר, אנחנו דלית ואלסי
                   </h2>
 
@@ -995,7 +995,7 @@ export const AheadOfYouMiniPage: React.FC<{ embedded?: boolean; id?: string }> =
         >
           <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center max-w-2xl mx-auto mb-7 sm:mb-9 space-y-2">
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#982D49] font-display">
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-semibold text-[#982D49] font-display">
                 משתתפות ממליצות מהלב
               </h2>
               <p className="text-sm sm:text-base text-[#476653] font-semibold">
@@ -1079,14 +1079,14 @@ export const AheadOfYouMiniPage: React.FC<{ embedded?: boolean; id?: string }> =
         >
           <div className="max-w-3xl mx-auto">
             <div className="text-center mb-8">
-              <h2 className="text-3xl sm:text-4xl font-bold text-[#982D49] font-display">
+              <h2 className="text-3xl sm:text-4xl font-semibold text-[#982D49] font-display">
                 איפה ומתי ניפגש?
               </h2>
               <div className="w-16 h-0.5 bg-[#D68B98] mx-auto mt-3 rounded-full" />
             </div>
 
             <div className="bg-white rounded-3xl p-6 sm:p-9 border border-[#D68B98]/35 shadow-sm space-y-5">
-              <h3 className="text-2xl sm:text-3xl font-bold text-[#982D49] font-display">
+              <h3 className="text-2xl sm:text-3xl font-medium text-[#982D49] font-display">
                 המחזור הקרוב | כפר סבא
               </h3>
 
@@ -1126,7 +1126,7 @@ export const AheadOfYouMiniPage: React.FC<{ embedded?: boolean; id?: string }> =
                   <div className="bg-[#FFFCF8] rounded-3xl p-5 sm:p-9 border-2 border-[#982D49]/35 shadow-lg space-y-6">
                     {/* Card Header */}
                     <div className="text-center space-y-1.5 pb-4 border-b border-[#D68B98]/25">
-                      <h3 className="text-2xl sm:text-3xl font-bold text-[#982D49] font-display">
+                      <h3 className="text-2xl sm:text-3xl font-medium text-[#982D49] font-display">
                         הרשמה ל״עוד לפנייך 60+״
                       </h3>
                       <p className="text-lg sm:text-xl font-bold text-[#476653]">
@@ -1140,7 +1140,7 @@ export const AheadOfYouMiniPage: React.FC<{ embedded?: boolean; id?: string }> =
                         <p className="text-sm sm:text-lg font-bold text-[#476653] leading-snug">
                           הרשמה אישית
                         </p>
-                        <div className="mt-2 text-3xl sm:text-5xl font-black text-[#982D49] font-display tracking-tight whitespace-nowrap">
+                        <div className="mt-2 text-3xl sm:text-5xl font-semibold text-[#982D49] font-display tracking-tight whitespace-nowrap">
                           600 ₪
                         </div>
                       </div>
@@ -1149,7 +1149,7 @@ export const AheadOfYouMiniPage: React.FC<{ embedded?: boolean; id?: string }> =
                         <p className="text-sm sm:text-lg font-bold text-[#982D49] leading-snug">
                           הרשמה עם חברה
                         </p>
-                        <div className="mt-2 text-3xl sm:text-5xl font-black text-[#982D49] font-display tracking-tight whitespace-nowrap">
+                        <div className="mt-2 text-3xl sm:text-5xl font-semibold text-[#982D49] font-display tracking-tight whitespace-nowrap">
                           550 ₪
                         </div>
                         <p className="mt-0.5 text-xs sm:text-base font-bold text-[#982D49]">
@@ -1216,7 +1216,7 @@ export const AheadOfYouMiniPage: React.FC<{ embedded?: boolean; id?: string }> =
         >
           <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center max-w-2xl mx-auto mb-6 sm:mb-8">
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#982D49] font-display">
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-semibold text-[#982D49] font-display">
                 המעטפת שמחכה לך
               </h2>
               <div className="w-16 h-0.5 bg-[#D68B98] mx-auto mt-3 rounded-full" />
@@ -1252,7 +1252,7 @@ export const AheadOfYouMiniPage: React.FC<{ embedded?: boolean; id?: string }> =
                   <div className="w-16 h-16 rounded-full bg-[#EEF4F0] text-[#476653] mx-auto flex items-center justify-center">
                     <CheckCircle2 size={36} />
                   </div>
-                  <h3 className="text-2xl font-bold text-[#982D49] font-display">
+                  <h3 className="text-2xl font-medium text-[#982D49] font-display">
                     פרטייך נקלטו, {submittedLead?.fullName}!
                   </h3>
                   <div className="p-4 bg-[#FAF1F3] rounded-2xl border border-[#982D49]/30 text-center space-y-1">
@@ -1274,7 +1274,7 @@ export const AheadOfYouMiniPage: React.FC<{ embedded?: boolean; id?: string }> =
 
                   {/* PayBox Payment Box */}
                   <div className="p-5 sm:p-6 bg-[#FAF1F3] rounded-2xl border-2 border-[#982D49]/35 max-w-md mx-auto space-y-3.5 text-center shadow-sm">
-                    <h4 className="text-lg sm:text-xl font-black text-[#982D49] font-display">
+                    <h4 className="text-lg sm:text-xl font-medium text-[#982D49] font-display">
                       השלמת הרשמה ותשלום בפייבוקס
                     </h4>
                     <div className="bg-white/95 rounded-xl p-3.5 border border-[#982D49]/25 text-right space-y-1.5">
@@ -1343,7 +1343,7 @@ export const AheadOfYouMiniPage: React.FC<{ embedded?: boolean; id?: string }> =
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-4 text-right" noValidate>
                   <div className="text-center pb-3 border-b border-[#D68B98]/20 space-y-1.5">
-                    <h3 className="text-2xl sm:text-3xl font-bold text-[#982D49] font-display">
+                    <h3 className="text-2xl sm:text-3xl font-medium text-[#982D49] font-display">
                       שמחות שאת מצטרפת אלינו!
                     </h3>
                     <p className="text-base text-[#2C2422]/85">
@@ -1618,7 +1618,7 @@ export const AheadOfYouMiniPage: React.FC<{ embedded?: boolean; id?: string }> =
         {/* 9. ENDING CTA */}
         <section id="ending-cta" className="py-12 sm:py-16 bg-[#982D49] text-white px-4 sm:px-6">
           <div className="max-w-2xl mx-auto text-center space-y-4">
-            <h2 className="text-3xl sm:text-4xl font-bold font-display text-white">
+            <h2 className="text-3xl sm:text-4xl font-semibold font-display text-white">
               אז מה עוד לפנייך?
             </h2>
             <p className="text-base sm:text-lg text-white/95 leading-relaxed">
@@ -1691,7 +1691,7 @@ export const AheadOfYouMiniPage: React.FC<{ embedded?: boolean; id?: string }> =
             className="mb-3 w-72 bg-[#FFFCF8] text-[#2C2422] rounded-3xl shadow-2xl border border-[#D68B98]/35 p-5 animate-in fade-in slide-in-from-bottom-3 duration-200"
           >
             <div className="flex items-center justify-between border-b border-[#D68B98]/20 pb-3 mb-3 text-right">
-              <h4 className="text-base sm:text-lg font-bold text-[#982D49] font-display">
+              <h4 className="text-base sm:text-lg font-medium text-[#982D49] font-display">
                 יש לך שאלה? נשמח לדבר
               </h4>
               <button
