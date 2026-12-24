@@ -908,107 +908,67 @@ export const MainWebsite: React.FC = () => {
       </header>
 
       <main>
-        {/* 2. הפתיח הראשי — ירוק עמוק, קרם וזהב עם פרפר מרחף ומסלול נקודות */}
-        <section className="relative pt-7 sm:pt-14 pb-10 sm:pb-16 px-4 sm:px-6 overflow-hidden bg-gradient-to-b from-[#1C362B] via-[#244437] to-[#2B5041] text-[#FAF3E6]">
-          {/* הילה זהובה רכה ברקע */}
+        {/* 2. הפתיח הראשי — ירוק עמוק, נקי, קומפקטי ואוורירי */}
+        <section className="relative pt-8 sm:pt-12 pb-8 sm:pb-12 px-4 sm:px-6 overflow-hidden bg-gradient-to-b from-[#1C362B] via-[#244437] to-[#2B5041] text-[#FAF3E6]">
+          {/* הילה זהובה עדינה ברקע */}
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(240,189,104,0.18),transparent_62%)] pointer-events-none"
+            className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(240,189,104,0.14),transparent_60%)] pointer-events-none"
           />
 
-          {/* מסלול נקודות מקווקו של מעוף הפרפר */}
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 900 320"
-            fill="none"
-            className="absolute top-6 left-1/2 -translate-x-1/2 w-[920px] max-w-none h-auto opacity-45 pointer-events-none select-none"
-          >
-            <path
-              d="M780,55 C690,15 620,125 530,90 C440,55 370,190 250,150 C165,120 110,205 60,255"
-              stroke="#F0BD68"
-              strokeWidth="2.2"
-              strokeDasharray="4 9"
-              strokeLinecap="round"
-            />
-          </svg>
-
-          {/* הפרפר המקורי שלנו במעוף רך */}
+          {/* פרפר דקורטיבי קטן ועדין */}
           <FlyingButterfly
-            size={84}
-            className="absolute top-3 right-2 sm:top-10 sm:right-12 md:right-20 animate-butterfly-glide w-11 sm:w-20 md:w-24 opacity-95"
-          />
-          <FlyingButterfly
-            size={64}
-            flip
-            className="absolute bottom-4 left-2 sm:bottom-12 sm:left-14 md:left-24 animate-butterfly-glide-alt w-9 sm:w-16 md:w-20 opacity-90"
+            size={48}
+            className="absolute top-3 right-3 sm:top-6 sm:right-10 md:right-16 animate-butterfly-glide w-9 sm:w-12 md:w-14 opacity-90"
           />
 
-          <div className="max-w-2xl mx-auto text-center relative z-10">
-            {/* שם העסק */}
-            <div className="mb-4 sm:mb-6">
-              <p className="font-display text-3xl sm:text-5xl font-semibold text-[#FAF3E6] tracking-tight leading-none">
+          <div className="max-w-xl mx-auto text-center relative z-10">
+            {/* שם המותג — האלמנט הטיפוגרפי הגדול ביותר בפתיח */}
+            <div className="mb-5 sm:mb-6">
+              <h1 className="font-display text-[44px] sm:text-6xl md:text-[68px] font-medium text-[#FAF3E6] tracking-tight leading-none">
                 בין לבין
-              </p>
-              <p className="text-sm sm:text-lg font-bold text-[#F0BD68] mt-1 sm:mt-1.5 tracking-wide">
+              </h1>
+              <p className="font-sans text-base sm:text-lg font-bold text-[#F0BD68] mt-1.5 tracking-wide">
                 מרחבים לנשים
               </p>
             </div>
 
-            {/* כותרת ראשית ענקית ובולטת בשתי שורות: קרם וזהב */}
-            <h1 className="font-display text-[28px] sm:text-6xl md:text-[66px] font-semibold tracking-tight leading-[1.18] sm:leading-[1.12] mb-5 sm:mb-6 text-balance">
+            {/* כותרת משנה בשתי שורות רצופות: שמנת וזהב בלבד ללא מסגרת */}
+            <h2 className="font-display text-[24px] sm:text-[32px] md:text-[36px] font-medium tracking-tight leading-[1.28] mb-4 sm:mb-5">
               <span className="block text-[#FAF3E6]">לא סופרות שנים.</span>
-              <span className="inline-block bg-[#FAF3E8]/95 text-[#9E2B25] px-3 sm:px-6 py-1 sm:py-1.5 rounded-2xl shadow-[0_10px_28px_rgba(0,0,0,0.22)] mt-2 sm:mt-2.5">
+              <span className="block text-[#F0BD68] mt-0.5">
                 משתמשות בהן לטובתנו.
               </span>
-            </h1>
+            </h2>
 
-            {/* תוכן חם, קריא ומרווח */}
-            <div className="space-y-3 sm:space-y-4 text-[15px] sm:text-lg text-[#ECE4D5] leading-relaxed mb-6 sm:mb-8 max-w-xl mx-auto">
-              <p>
-                סדנאות, תוכניות עומק וחוויות לנשים, סביב השאלות, השינויים והאפשרויות שמביאה איתה כל תקופת חיים.
+            {/* תיאור קצר ושורה מדגישה */}
+            <div className="space-y-2.5 sm:space-y-3 mb-6 sm:mb-7 max-w-md sm:max-w-lg mx-auto">
+              <p className="font-sans text-[15px] sm:text-lg text-[#ECE4D5] leading-relaxed">
+                סדנאות, תוכניות וחוויות לנשים, סביב מה שמעסיק אותנו בכל תקופת חיים.
               </p>
-
-              <p className="font-display font-medium text-lg sm:text-2xl text-[#F0BD68] tracking-wide py-0.5">
+              <p className="font-sans text-base sm:text-lg font-bold text-[#F0BD68] tracking-wide">
                 מפגש. תוכן. חוויה.
-              </p>
-
-              <p className="text-[#E1D8C7]">
-                כל מרחב קצת אחר. בכולם יש מקום לידע מקצועי שפותח את הראש, להתנסויות מפתיעות ולשיחות עם נשים מעניינות.
               </p>
             </div>
 
-            {/* שני כפתורי בחירה עגולים ומלאים */}
-            <div className="space-y-3 sm:space-y-3.5 pt-4 sm:pt-5 border-t border-[#F0BD68]/25">
-              <p className="text-sm sm:text-base font-bold text-[#F3DFBC]">
-                לנשים פרטיות, לקהילות ולארגונים
-              </p>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3.5">
-                <button
-                  type="button"
-                  onClick={() => scrollToSection('programs')}
-                  aria-pressed={activeCatalog === 'private'}
-                  className={`w-full py-3.5 px-5 sm:py-4 sm:px-6 bg-[#9E2B25] hover:bg-[#7F201B] text-[#FFFDF9] font-black text-[15px] sm:text-[17px] rounded-full shadow-[0_10px_28px_rgba(0,0,0,0.22)] transition-all duration-200 hover:-translate-y-0.5 cursor-pointer ${
-                    activeCatalog === 'private'
-                      ? 'ring-2 ring-offset-2 ring-offset-[#264739] ring-[#F0BD68]'
-                      : 'opacity-95 hover:opacity-100'
-                  }`}
-                >
-                  אני מחפשת חוויה לעצמי
-                </button>
-                <button
-                  type="button"
-                  onClick={() => scrollToSection('organizations')}
-                  aria-pressed={activeCatalog === 'organization'}
-                  className={`w-full py-3.5 px-5 sm:py-4 sm:px-6 bg-[#FAF3E8] hover:bg-white text-[#1F3A2F] font-black text-[15px] sm:text-[17px] rounded-full shadow-[0_10px_28px_rgba(0,0,0,0.2)] transition-all duration-200 hover:-translate-y-0.5 cursor-pointer ${
-                    activeCatalog === 'organization'
-                      ? 'ring-2 ring-offset-2 ring-offset-[#264739] ring-[#F0BD68]'
-                      : 'opacity-95 hover:opacity-100'
-                  }`}
-                >
-                  אני מחפשת פעילות לקהילה או לארגון
-                </button>
-              </div>
+            {/* שני כפתורי בחירה זה לצד זה ברוחב שווה גם בנייד */}
+            <div className="grid grid-cols-2 gap-2.5 sm:gap-3.5 max-w-md mx-auto">
+              <button
+                type="button"
+                onClick={() => scrollToSection('programs')}
+                aria-pressed={activeCatalog === 'private'}
+                className="w-full py-3 px-3 sm:py-3.5 sm:px-5 rounded-full bg-[#FAF3E8] hover:bg-white text-[#1F3A2F] font-sans font-bold text-[14px] sm:text-base transition-colors cursor-pointer whitespace-nowrap"
+              >
+                להצטרף לפעילות
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollToSection('organizations')}
+                aria-pressed={activeCatalog === 'organization'}
+                className="w-full py-3 px-3 sm:py-3.5 sm:px-5 rounded-full bg-transparent hover:bg-[#F0BD68]/15 text-[#FAF3E6] border border-[#F0BD68]/75 font-sans font-bold text-[14px] sm:text-base transition-colors cursor-pointer whitespace-nowrap"
+              >
+                לקהילות וארגונים
+              </button>
             </div>
           </div>
         </section>
