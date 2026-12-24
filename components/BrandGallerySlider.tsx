@@ -24,10 +24,10 @@ interface BrandGallerySliderProps {
 }
 
 const EDITORIAL_FRAME_STYLES = [
-  'h-52 sm:h-80 md:h-[22rem] rounded-t-[110px] sm:rounded-t-[130px] rounded-b-3xl border-4 border-[#9E2B25]/75',
-  'h-48 sm:h-72 md:h-[19rem] rounded-[1.75rem] sm:rounded-[2rem] border-4 border-[#9E2B25]/60',
-  'h-56 sm:h-[21rem] md:h-[23rem] rounded-t-[120px] sm:rounded-t-[140px] rounded-b-3xl border-4 border-[#2D5043]/65',
-  'h-[12.5rem] sm:h-[19rem] md:h-[20rem] rounded-[1.75rem] sm:rounded-[2rem] border-4 border-[#B23A5F]/65',
+  'h-44 sm:h-80 md:h-[22rem] rounded-t-[100px] sm:rounded-t-[130px] rounded-b-3xl border-4 border-[#9E2B25]/75',
+  'h-40 sm:h-72 md:h-[19rem] rounded-[1.5rem] sm:rounded-[2rem] border-4 border-[#9E2B25]/60',
+  'h-48 sm:h-[21rem] md:h-[23rem] rounded-t-[108px] sm:rounded-t-[140px] rounded-b-3xl border-4 border-[#2D5043]/65',
+  'h-[10.5rem] sm:h-[19rem] md:h-[20rem] rounded-[1.5rem] sm:rounded-[2rem] border-4 border-[#B23A5F]/65',
 ];
 
 export const BrandGallerySlider: React.FC<BrandGallerySliderProps> = ({
@@ -36,6 +36,9 @@ export const BrandGallerySlider: React.FC<BrandGallerySliderProps> = ({
   variant = 'default',
 }) => {
   const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const itemRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const activeIdxRef = useRef<number>(0);
+  const manualSyncRef = useRef<boolean>(false);
   const [lightboxImg, setLightboxImg] = useState<string | null>(null);
   const [isDragging, setIsDragging] = useState(false);
   const [startX, setStartX] = useState(0);
@@ -43,13 +46,55 @@ export const BrandGallerySlider: React.FC<BrandGallerySliderProps> = ({
 
   const isEditorial = variant === 'editorial';
 
+  const getClosestCenterIndex = (): number => {
+    const container = scrollContainerRef.current;
+    if (!container) return 0;
+    const containerRect = container.getBoundingClientRect();
+    const containerCenter = containerRect.left + containerRect.width / 2;
+    let closestIdx = 0;
+    let closestDist = Infinity;
+
+    itemRefs.current.forEach((el, idx) => {
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const itemCenter = rect.left + rect.width / 2;
+      const dist = Math.abs(itemCenter - containerCenter);
+      if (dist < closestDist) {
+        closestDist = dist;
+        closestIdx = idx;
+      }
+    });
+
+    return closestIdx;
+  };
+
+  const scrollToIndex = (targetIdx: number) => {
+    const container = scrollContainerRef.current;
+    const targetEl = itemRefs.current[targetIdx];
+    if (!container || !targetEl) return;
+    const containerRect = container.getBoundingClientRect();
+    const targetRect = targetEl.getBoundingClientRect();
+    const delta =
+      targetRect.left +
+      targetRect.width / 2 -
+      (containerRect.left + containerRect.width / 2);
+    container.scrollBy({ left: delta, behavior: 'smooth' });
+    activeIdxRef.current = targetIdx;
+    manualSyncRef.current = false;
+  };
+
   const handleScroll = (direction: 'left' | 'right') => {
     if (!scrollContainerRef.current) return;
-    const el = scrollContainerRef.current;
-    const scrollAmount = 450;
-    // In RTL, moving forward in the list scrolls towards negative or left
-    const delta = direction === 'left' ? -scrollAmount : scrollAmount;
-    el.scrollBy({ left: delta, behavior: 'smooth' });
+    const total = GALLERY_PHOTO_URLS.length;
+    const baseIdx = manualSyncRef.current
+      ? getClosestCenterIndex()
+      : activeIdxRef.current;
+    // In RTL, left arrow advances to the next photo and right arrow goes back
+    const nextIdx =
+      direction === 'left'
+        ? (baseIdx + 1) % total
+        : (baseIdx - 1 + total) % total;
+    scrollToIndex(nextIdx);
   };
 
   // Mouse drag-to-scroll support
@@ -63,6 +108,7 @@ export const BrandGallerySlider: React.FC<BrandGallerySliderProps> = ({
   const handleMouseMove = (e: React.MouseEvent) => {
     if (!isDragging || !scrollContainerRef.current) return;
     e.preventDefault();
+    manualSyncRef.current = true;
     const x = e.pageX - scrollContainerRef.current.offsetLeft;
     const walk = (x - startX) * 1.5;
     scrollContainerRef.current.scrollLeft = scrollLeftState - walk;
@@ -113,11 +159,11 @@ export const BrandGallerySlider: React.FC<BrandGallerySliderProps> = ({
           <button
             type="button"
             onClick={() => handleScroll('right')}
-            aria-label="גלול ימינה"
+            aria-label="לתמונה הקודמת"
             className={
               isEditorial
-                ? 'absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-12 sm:h-12 rounded-full bg-[#FAF3E8] hover:bg-[#C56B3E] text-[#1F3A2F] hover:text-white shadow-lg border-2 border-[#9E2B25]/45 flex items-center justify-center transition-all duration-200 active:scale-95 cursor-pointer'
-                : 'absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/95 hover:bg-brand-orange text-gray-800 hover:text-white shadow-lg border border-brand-orange/30 flex items-center justify-center transition-all duration-200 active:scale-95 cursor-pointer backdrop-blur-xs'
+                ? 'absolute right-1.5 sm:right-4 top-1/2 -translate-y-1/2 z-20 w-8 h-8 sm:w-12 sm:h-12 rounded-full bg-[#FAF3E8]/95 hover:bg-[#9E2B25] text-[#1F3A2F] hover:text-white shadow-lg border-2 border-[#9E2B25]/45 flex items-center justify-center transition-all duration-200 active:scale-95 cursor-pointer'
+                : 'absolute right-1.5 sm:right-4 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-12 sm:h-12 rounded-full bg-white/95 hover:bg-brand-orange text-gray-800 hover:text-white shadow-lg border border-brand-orange/30 flex items-center justify-center transition-all duration-200 active:scale-95 cursor-pointer backdrop-blur-xs'
             }
           >
             <ChevronRight className="w-5 h-5 sm:w-7 sm:h-7" />
@@ -126,11 +172,11 @@ export const BrandGallerySlider: React.FC<BrandGallerySliderProps> = ({
           <button
             type="button"
             onClick={() => handleScroll('left')}
-            aria-label="גלול שמאלה"
+            aria-label="לתמונה הבאה"
             className={
               isEditorial
-                ? 'absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-12 sm:h-12 rounded-full bg-[#FAF3E8] hover:bg-[#C56B3E] text-[#1F3A2F] hover:text-white shadow-lg border-2 border-[#9E2B25]/45 flex items-center justify-center transition-all duration-200 active:scale-95 cursor-pointer'
-                : 'absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/95 hover:bg-brand-orange text-gray-800 hover:text-white shadow-lg border border-brand-orange/30 flex items-center justify-center transition-all duration-200 active:scale-95 cursor-pointer backdrop-blur-xs'
+                ? 'absolute left-1.5 sm:left-4 top-1/2 -translate-y-1/2 z-20 w-8 h-8 sm:w-12 sm:h-12 rounded-full bg-[#FAF3E8]/95 hover:bg-[#9E2B25] text-[#1F3A2F] hover:text-white shadow-lg border-2 border-[#9E2B25]/45 flex items-center justify-center transition-all duration-200 active:scale-95 cursor-pointer'
+                : 'absolute left-1.5 sm:left-4 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-12 sm:h-12 rounded-full bg-white/95 hover:bg-brand-orange text-gray-800 hover:text-white shadow-lg border border-brand-orange/30 flex items-center justify-center transition-all duration-200 active:scale-95 cursor-pointer backdrop-blur-xs'
             }
           >
             <ChevronLeft className="w-5 h-5 sm:w-7 sm:h-7" />
@@ -143,8 +189,14 @@ export const BrandGallerySlider: React.FC<BrandGallerySliderProps> = ({
             onMouseMove={handleMouseMove}
             onMouseUp={handleMouseUp}
             onMouseLeave={handleMouseUp}
-            className={`flex ${isEditorial ? 'items-end gap-3.5 sm:gap-5 py-2.5 sm:py-3 px-10 sm:px-14' : 'items-center gap-3 sm:gap-4 py-2 px-6 sm:px-12'} overflow-x-auto scroll-smooth select-none cursor-grab active:cursor-grabbing no-scrollbar ${
-              isDragging ? 'scroll-auto' : ''
+            onTouchStart={() => {
+              manualSyncRef.current = true;
+            }}
+            onWheel={() => {
+              manualSyncRef.current = true;
+            }}
+            className={`flex ${isEditorial ? 'items-end gap-4 sm:gap-5 py-2.5 sm:py-3 px-[14%] sm:px-14' : 'items-center gap-3.5 sm:gap-4 py-2 px-[12%] sm:px-12'} overflow-x-auto scroll-smooth select-none cursor-grab active:cursor-grabbing no-scrollbar ${
+              isDragging ? 'scroll-auto' : 'snap-x snap-mandatory'
             }`}
             style={{
               scrollbarWidth: 'none',
@@ -155,11 +207,14 @@ export const BrandGallerySlider: React.FC<BrandGallerySliderProps> = ({
             {GALLERY_PHOTO_URLS.map((url, index) => (
               <div
                 key={index}
+                ref={(el) => {
+                  itemRefs.current[index] = el;
+                }}
                 onClick={() => setLightboxImg(url)}
                 className={
                   isEditorial
-                    ? `flex-none overflow-hidden bg-[#F3E7D6] shadow-md hover:shadow-xl transition-all duration-300 hover:scale-[1.03] cursor-pointer ${EDITORIAL_FRAME_STYLES[index % EDITORIAL_FRAME_STYLES.length]}`
-                    : 'flex-none h-64 sm:h-80 md:h-96 rounded-2xl overflow-hidden bg-gray-100 shadow-xs hover:shadow-xl transition-all duration-300 hover:scale-[1.02] cursor-pointer border border-black/5'
+                    ? `flex-none snap-center max-w-full overflow-hidden bg-[#F3E7D6] shadow-md hover:shadow-xl transition-all duration-300 hover:scale-[1.03] cursor-pointer ${EDITORIAL_FRAME_STYLES[index % EDITORIAL_FRAME_STYLES.length]}`
+                    : 'flex-none snap-center max-w-full h-48 sm:h-80 md:h-96 rounded-2xl overflow-hidden bg-gray-100 shadow-xs hover:shadow-xl transition-all duration-300 hover:scale-[1.02] cursor-pointer border border-black/5'
                 }
               >
                 <img
@@ -167,7 +222,7 @@ export const BrandGallerySlider: React.FC<BrandGallerySliderProps> = ({
                   alt=""
                   loading="lazy"
                   referrerPolicy="no-referrer"
-                  className="h-full w-auto object-cover block pointer-events-none transition-transform duration-500 hover:scale-105"
+                  className="h-full w-auto max-w-full object-cover block pointer-events-none transition-transform duration-500 hover:scale-105"
                 />
               </div>
             ))}

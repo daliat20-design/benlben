@@ -801,7 +801,7 @@ export const MainWebsite: React.FC = () => {
             to="/"
             className="flex items-center gap-2 sm:gap-2.5 hover:opacity-95 transition-opacity group shrink-0"
           >
-            <div className="w-9 h-9 sm:w-12 sm:h-12 rounded-full border-2 border-[#D98C45]/60 shadow-xs flex items-center justify-center overflow-hidden bg-[#FFFDF8] p-1 group-hover:scale-105 transition-transform">
+            <div className="w-9 h-9 sm:w-12 sm:h-12 rounded-full border-2 border-[#9E2B25]/55 shadow-xs flex items-center justify-center overflow-hidden bg-[#FFFDF8] p-1 group-hover:scale-105 transition-transform">
               <img
                 src={MAIN_BRAND_LOGO_URL}
                 alt="לוגו בין לבין"
@@ -830,7 +830,7 @@ export const MainWebsite: React.FC = () => {
                 key={item.id}
                 type="button"
                 onClick={() => scrollToSection(item.id)}
-                className="hover:text-[#C56B3E] transition-colors cursor-pointer whitespace-nowrap"
+                className="hover:text-[#9E2B25] transition-colors cursor-pointer whitespace-nowrap"
               >
                 {item.label}
               </button>
@@ -841,7 +841,7 @@ export const MainWebsite: React.FC = () => {
             <button
               type="button"
               onClick={handleShareSite}
-              className="inline-flex items-center gap-1.5 text-sm font-bold bg-[#F3E4CE] hover:bg-[#C56B3E] text-[#9A4720] hover:text-white border border-[#D98C45]/50 py-1.5 px-2.5 sm:py-2 sm:px-3.5 rounded-full transition-all cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-sm font-bold bg-[#F8EAE8] hover:bg-[#9E2B25] text-[#9E2B25] hover:text-white border border-[#9E2B25]/40 py-1.5 px-2.5 sm:py-2 sm:px-3.5 rounded-full transition-all cursor-pointer"
               title="שיתוף אתר הבית"
             >
               <Share2 className="w-4 h-4" />
@@ -853,7 +853,7 @@ export const MainWebsite: React.FC = () => {
             <button
               type="button"
               onClick={() => openWaPicker('any')}
-              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold bg-[#1F3A2F] hover:bg-[#25D366] text-[#FAF3E8] hover:text-white border border-[#1F3A2F] py-1.5 px-2.5 sm:py-2 sm:px-3.5 rounded-full transition-all cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold bg-[#25D366] hover:bg-[#1FB857] text-white border border-[#25D366] py-1.5 px-2.5 sm:py-2 sm:px-3.5 rounded-full transition-all cursor-pointer whitespace-nowrap"
             >
               <WhatsAppIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-current" />
               <span className="hidden sm:inline">שיחה בוואטסאפ</span>
@@ -863,7 +863,7 @@ export const MainWebsite: React.FC = () => {
             <button
               type="button"
               onClick={() => setIsNavOpen(!isNavOpen)}
-              className="lg:hidden p-1.5 sm:p-2 rounded-full border border-[#D9C7AE] text-[#1F3A2F] hover:text-[#C56B3E] hover:bg-[#F3E6D3] transition-colors cursor-pointer"
+              className="lg:hidden p-1.5 sm:p-2 rounded-full border border-[#D9C7AE] text-[#1F3A2F] hover:text-[#9E2B25] hover:bg-[#F3E6D3] transition-colors cursor-pointer"
               aria-label="תפריט"
             >
               {isNavOpen ? (
@@ -884,7 +884,7 @@ export const MainWebsite: React.FC = () => {
                 setIsNavOpen(false);
                 handleShareSite();
               }}
-              className="flex items-center gap-2 w-full py-2.5 text-base font-bold text-[#C56B3E] border-b border-[#E6D7C1] text-right cursor-pointer"
+              className="flex items-center gap-2 w-full py-2.5 text-base font-bold text-[#9E2B25] border-b border-[#E6D7C1] text-right cursor-pointer"
             >
               <Share2 className="w-4 h-4" />
               <span>{isSharedCopied ? 'הקישור הועתק!' : 'שיתוף האתר'}</span>
@@ -896,8 +896,8 @@ export const MainWebsite: React.FC = () => {
                 onClick={() => scrollToSection(item.id)}
                 className={`block w-full py-2.5 text-base font-bold text-right cursor-pointer ${
                   idx < navItems.length - 1
-                    ? 'text-[#1F3A2F] hover:text-[#C56B3E] border-b border-[#E6D7C1]'
-                    : 'text-[#1F3A2F] hover:text-[#C56B3E]'
+                    ? 'text-[#1F3A2F] hover:text-[#9E2B25] border-b border-[#E6D7C1]'
+                    : 'text-[#1F3A2F] hover:text-[#9E2B25]'
                 }`}
               >
                 {item.label}
@@ -988,7 +988,7 @@ export const MainWebsite: React.FC = () => {
                   type="button"
                   onClick={() => scrollToSection('programs')}
                   aria-pressed={activeCatalog === 'private'}
-                  className={`w-full py-3.5 px-5 sm:py-4 sm:px-6 bg-[#D9843B] hover:bg-[#C56B3E] text-[#FFFDF9] font-black text-[15px] sm:text-[17px] rounded-full shadow-[0_10px_28px_rgba(0,0,0,0.22)] transition-all duration-200 hover:-translate-y-0.5 cursor-pointer ${
+                  className={`w-full py-3.5 px-5 sm:py-4 sm:px-6 bg-[#9E2B25] hover:bg-[#7F201B] text-[#FFFDF9] font-black text-[15px] sm:text-[17px] rounded-full shadow-[0_10px_28px_rgba(0,0,0,0.22)] transition-all duration-200 hover:-translate-y-0.5 cursor-pointer ${
                     activeCatalog === 'private'
                       ? 'ring-2 ring-offset-2 ring-offset-[#264739] ring-[#F0BD68]'
                       : 'opacity-95 hover:opacity-100'
@@ -1781,7 +1781,7 @@ export const MainWebsite: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => openWaPicker('dalit')}
-                      className="inline-flex items-center gap-1.5 px-3 sm:px-5 py-2 sm:py-2.5 rounded-full bg-[#1F3A2F] hover:bg-[#387F58] text-[#FFFDF9] font-bold text-[12px] sm:text-sm shadow-sm transition-all cursor-pointer whitespace-nowrap"
+                      className="inline-flex items-center gap-1.5 px-3 sm:px-5 py-2 sm:py-2.5 rounded-full bg-[#9E2B25] hover:bg-[#7F201B] text-[#FFFDF9] font-bold text-[12px] sm:text-sm shadow-sm transition-all cursor-pointer whitespace-nowrap"
                     >
                       <WhatsAppIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-current shrink-0" />
                       <span>שיחה עם דלית</span>
@@ -1795,7 +1795,7 @@ export const MainWebsite: React.FC = () => {
                     <h3 className="font-display text-lg sm:text-2xl font-medium text-[#1F3A2F] leading-tight">
                       אלסי זיסלמן
                     </h3>
-                    <p className="text-xs sm:text-sm font-bold text-[#C56B3E] leading-snug">
+                    <p className="text-xs sm:text-sm font-bold text-[#9E2B25] leading-snug">
                       הנחיה, הרצאות וליווי תהליכים
                     </p>
                     <p className="text-[13px] sm:text-base text-[#2D453B] leading-snug sm:leading-relaxed pt-0.5">
@@ -1806,7 +1806,7 @@ export const MainWebsite: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => openWaPicker('elsie')}
-                      className="inline-flex items-center gap-1.5 px-3 sm:px-5 py-2 sm:py-2.5 rounded-full bg-[#C56B3E] hover:bg-[#A6532B] text-[#FFFDF9] font-bold text-[12px] sm:text-sm shadow-sm transition-all cursor-pointer whitespace-nowrap"
+                      className="inline-flex items-center gap-1.5 px-3 sm:px-5 py-2 sm:py-2.5 rounded-full bg-[#9E2B25] hover:bg-[#7F201B] text-[#FFFDF9] font-bold text-[12px] sm:text-sm shadow-sm transition-all cursor-pointer whitespace-nowrap"
                     >
                       <WhatsAppIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-current shrink-0" />
                       <span>שיחה עם אלסי</span>
@@ -1881,7 +1881,7 @@ export const MainWebsite: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => setActiveTestimonialIdx(prevTIdx)}
-                          className="p-1.5 sm:p-2 rounded-full bg-[#EFE3D0] hover:bg-[#C56B3E] text-[#1F3A2F] hover:text-white transition-colors cursor-pointer"
+                          className="p-1.5 sm:p-2 rounded-full bg-[#EFE3D0] hover:bg-[#9E2B25] text-[#1F3A2F] hover:text-white transition-colors cursor-pointer"
                           title="המלצה קודמת"
                           aria-label="המלצה קודמת"
                         >
@@ -1894,7 +1894,7 @@ export const MainWebsite: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => setActiveTestimonialIdx(nextTIdx)}
-                          className="p-1.5 sm:p-2 rounded-full bg-[#EFE3D0] hover:bg-[#C56B3E] text-[#1F3A2F] hover:text-white transition-colors cursor-pointer"
+                          className="p-1.5 sm:p-2 rounded-full bg-[#EFE3D0] hover:bg-[#9E2B25] text-[#1F3A2F] hover:text-white transition-colors cursor-pointer"
                           title="המלצה הבאה"
                           aria-label="המלצה הבאה"
                         >
@@ -1961,8 +1961,8 @@ export const MainWebsite: React.FC = () => {
                 }}
                 className={`py-2.5 px-2 sm:py-3 sm:px-4 rounded-full font-black text-[12px] sm:text-sm leading-tight text-center transition-all flex items-center justify-center gap-1 sm:gap-1.5 cursor-pointer ${
                   audienceType === 'private'
-                    ? 'bg-[#C56B3E] text-[#FFFDF9] shadow-sm'
-                    : 'text-[#1F3A2F] hover:text-[#C56B3E]'
+                    ? 'bg-[#9E2B25] text-[#FFFDF9] shadow-sm'
+                    : 'text-[#1F3A2F] hover:text-[#9E2B25]'
                 }`}
               >
                 <User className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
@@ -2136,7 +2136,7 @@ export const MainWebsite: React.FC = () => {
                           }}
                           className={`py-2 px-2.5 sm:py-2.5 sm:px-3.5 rounded-full text-[13px] sm:text-sm font-bold border transition-all text-center cursor-pointer ${
                             privateProgram === option
-                              ? 'bg-[#C56B3E] text-[#FFFDF9] border-[#C56B3E] shadow-xs'
+                              ? 'bg-[#9E2B25] text-[#FFFDF9] border-[#9E2B25] shadow-xs'
                               : 'bg-[#FAF5EC] text-[#2D453B] border-[#DFCBB0] hover:border-[#9E2B25]'
                           }`}
                         >
@@ -2202,11 +2202,7 @@ export const MainWebsite: React.FC = () => {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className={`w-full py-3.5 sm:py-4 px-6 text-[#FFFDF9] font-black text-base sm:text-lg rounded-full shadow-md hover:shadow-xl hover:-translate-y-0.5 transition-all cursor-pointer disabled:opacity-50 ${
-                      audienceType === 'private'
-                        ? 'bg-[#C56B3E] hover:bg-[#A6532B]'
-                        : 'bg-[#1F3A2F] hover:bg-[#2D5043]'
-                    }`}
+                    className="w-full py-3.5 sm:py-4 px-6 bg-[#9E2B25] hover:bg-[#7F201B] text-[#FFFDF9] font-black text-base sm:text-lg rounded-full shadow-md hover:shadow-xl hover:-translate-y-0.5 transition-all cursor-pointer disabled:opacity-50"
                   >
                     {isSubmitting ? 'שולח...' : 'בואי נדבר'}
                   </button>
@@ -2266,7 +2262,7 @@ export const MainWebsite: React.FC = () => {
           <button
             type="button"
             onClick={handleShareSite}
-            className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-white/10 hover:bg-[#D9843B] text-[#FAF3E6] font-bold text-sm border border-[#F0BD68]/45 transition-all cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-white/10 hover:bg-[#9E2B25] text-[#FAF3E6] font-bold text-sm border border-[#F0BD68]/45 transition-all cursor-pointer"
           >
             <Share2 className="w-4 h-4" />
             <span>
@@ -2316,16 +2312,16 @@ export const MainWebsite: React.FC = () => {
         <button
           type="button"
           onClick={() => scrollToSection('programs')}
-          className="flex flex-col items-center gap-0.5 text-[#1F3A2F] hover:text-[#C56B3E] py-1 px-1 rounded-xl transition-colors cursor-pointer"
+          className="flex flex-col items-center gap-0.5 text-[#1F3A2F] hover:text-[#9E2B25] py-1 px-1 rounded-xl transition-colors cursor-pointer"
         >
-          <Sparkles className="w-4 h-4 text-[#C56B3E]" />
+          <Sparkles className="w-4 h-4 text-[#9E2B25]" />
           <span className="text-[10px] font-black leading-tight whitespace-nowrap">המרחבים</span>
         </button>
 
         <button
           type="button"
           onClick={() => scrollToSection('organizations')}
-          className="flex flex-col items-center gap-0.5 text-[#1F3A2F] hover:text-[#C56B3E] py-1 px-1 rounded-xl transition-colors cursor-pointer"
+          className="flex flex-col items-center gap-0.5 text-[#1F3A2F] hover:text-[#9E2B25] py-1 px-1 rounded-xl transition-colors cursor-pointer"
         >
           <Building2 className="w-4 h-4 text-[#1F3A2F]" />
           <span className="text-[10px] font-black leading-tight whitespace-nowrap">ארגונים</span>
@@ -2334,7 +2330,7 @@ export const MainWebsite: React.FC = () => {
         <button
           type="button"
           onClick={() => scrollToSection('team')}
-          className="flex flex-col items-center gap-0.5 text-[#1F3A2F] hover:text-[#C56B3E] py-1 px-1 rounded-xl transition-colors cursor-pointer"
+          className="flex flex-col items-center gap-0.5 text-[#1F3A2F] hover:text-[#9E2B25] py-1 px-1 rounded-xl transition-colors cursor-pointer"
         >
           <Users className="w-4 h-4 text-[#1F3A2F]" />
           <span className="text-[10px] font-black leading-tight whitespace-nowrap">הצוות</span>
@@ -2343,7 +2339,7 @@ export const MainWebsite: React.FC = () => {
         <button
           type="button"
           onClick={() => scrollToSection('gallery')}
-          className="flex flex-col items-center gap-0.5 text-[#1F3A2F] hover:text-[#C56B3E] py-1 px-1 rounded-xl transition-colors cursor-pointer"
+          className="flex flex-col items-center gap-0.5 text-[#1F3A2F] hover:text-[#9E2B25] py-1 px-1 rounded-xl transition-colors cursor-pointer"
         >
           <Flower2 className="w-4 h-4 text-[#1F3A2F]" />
           <span className="text-[10px] font-black leading-tight whitespace-nowrap">רגעים</span>
@@ -2352,7 +2348,7 @@ export const MainWebsite: React.FC = () => {
         <button
           type="button"
           onClick={() => scrollToSection('testimonials')}
-          className="flex flex-col items-center gap-0.5 text-[#1F3A2F] hover:text-[#C56B3E] py-1 px-1 rounded-xl transition-colors cursor-pointer"
+          className="flex flex-col items-center gap-0.5 text-[#1F3A2F] hover:text-[#9E2B25] py-1 px-1 rounded-xl transition-colors cursor-pointer"
         >
           <Quote className="w-4 h-4 text-[#1F3A2F]" />
           <span className="text-[10px] font-black leading-tight whitespace-nowrap">המלצות</span>
@@ -2361,9 +2357,9 @@ export const MainWebsite: React.FC = () => {
         <button
           type="button"
           onClick={() => scrollToSection('contact')}
-          className="flex flex-col items-center gap-0.5 text-[#1F3A2F] hover:text-[#C56B3E] py-1 px-1 rounded-xl transition-colors cursor-pointer"
+          className="flex flex-col items-center gap-0.5 text-[#1F3A2F] hover:text-[#9E2B25] py-1 px-1 rounded-xl transition-colors cursor-pointer"
         >
-          <Send className="w-4 h-4 text-[#1F3A2F]" />
+          <Send className="w-4 h-4 text-[#9E2B25]" />
           <span className="text-[10px] font-black leading-tight whitespace-nowrap">קשר</span>
         </button>
 
@@ -2386,7 +2382,7 @@ export const MainWebsite: React.FC = () => {
           onClick={() => setIsWaPickerOpen(false)}
         >
           <div
-            className="bg-white rounded-3xl p-6 sm:p-7 max-w-md w-full shadow-2xl border-2 border-brand-orange/30 text-right space-y-5 relative max-h-[90vh] overflow-y-auto"
+            className="bg-white rounded-3xl p-6 sm:p-7 max-w-md w-full shadow-2xl border-2 border-[#9E2B25]/35 text-right space-y-5 relative max-h-[90vh] overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
             <button
@@ -2413,7 +2409,7 @@ export const MainWebsite: React.FC = () => {
 
             <div className="space-y-3">
               <div>
-                <p className="text-[11px] font-black text-brand-orange mb-1.5">
+                <p className="text-[11px] font-black text-[#9E2B25] mb-1.5">
                   תוכניות לנשים פרטיות
                 </p>
                 <div className="grid grid-cols-2 gap-2">
@@ -2426,8 +2422,8 @@ export const MainWebsite: React.FC = () => {
                         onClick={() => setWaSelectedProgram(prog)}
                         className={`p-2.5 rounded-xl text-xs font-bold border transition-all text-right cursor-pointer flex items-center justify-between gap-1 ${
                           active
-                            ? 'bg-brand-orange text-white border-brand-orange shadow-xs'
-                            : 'bg-brand-cream text-[#4a5547] border-brand-orange/20 hover:border-brand-orange/50'
+                            ? 'bg-[#9E2B25] text-white border-[#9E2B25] shadow-xs'
+                            : 'bg-brand-cream text-[#4a5547] border-[#9E2B25]/25 hover:border-[#9E2B25]/60'
                         }`}
                       >
                         <span>{prog}</span>
